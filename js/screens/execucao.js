@@ -127,7 +127,10 @@ function montarVisualAnilhas(anilhasPorLado, pesoBarra) {
 }
 
 export async function montarTelaExecucao(db, contexto, callbacks) {
-  const { exercicio, indice, total, todosExercicios, idsExerciciosHoje = [], protocolo, equipamento, hoje, mostrarExplicacaoAberta, semanaDoBloco = null, descansoInicialSegundos = 0, outrosExerciciosHoje = [], inicioSessaoTs = null } = contexto;
+  const { exercicio, indice, total, todosExercicios, idsExerciciosHoje = [], protocolo, equipamento, hoje, mostrarExplicacaoAberta, semanaDoBloco = null, descansoInicialSegundos = 0, outrosExerciciosHoje = [], inicioSessaoTs = null, diaAdaptado = false } = contexto;
+  // Marca a série como leve de propósito: fica no histórico, mas fora da
+  // progressão e dos alertas.
+  const marcaAdaptado = diaAdaptado && !exercicio.mantidoDaFicha ? { adaptado: true } : {};
   const { onFechar, onProximoExercicio, onSerieRegistrada, onPrsDetectados, onExercicioSubstituido, onExercicioAdiado, onExercicioPulado, onMinimizarSessao, onIrParaExercicio, onCriarSuperset, onDesfazerSuperset } = callbacks;
 
   const cfg = obterConfigExercicio(protocolo, exercicio);
@@ -172,16 +175,32 @@ export async function montarTelaExecucao(db, contexto, callbacks) {
     incremento: incrementoCarga,
   });
 
+  // Sessões feitas em treino adaptado não contam pra carga nem pro recado.
+  const sessoesNormais = sessoesAnteriores.filter((s) => s.series.some((x) => !x.adaptado));
+
   // Exercício de potência (salto): não segue a dupla progressão de carga —
   // o objetivo é velocidade e altura máximas com carga leve. Mantém a
   // carga da última vez e o motivo explica o critério.
   if (exercicio.prescricao?.potencia) {
-    const ultimaCarga = sessoesAnteriores[0]?.series.filter((s) => s.tipoSerie !== "aquecimento").reduce((max, s) => Math.max(max, s.carga ?? 0), 0);
+    const ultimaCarga = sessoesNormais[0]?.series.filter((s) => s.tipoSerie !== "aquecimento").reduce((max, s) => Math.max(max, s.carga ?? 0), 0);
     Object.assign(sugestao, {
       acao: "manter",
-      carga: sessoesAnteriores.length > 0 ? ultimaCarga : sugestao.carga,
+      carga: sessoesNormais.length > 0 ? ultimaCarga : sugestao.carga,
       repsAlvo: cfg.repsMax,
       motivo: "Explosivo: toda repetição no máximo de velocidade. Não é pra ficar pesado — pare a série se a velocidade (ou a altura do salto) cair.",
+    });
+  }
+
+  // Dia adaptado pelo Noah: quem manda é a carga dele. Exercício trocado na
+  // hora herda a prescrição, mas não a carga (é de outro movimento).
+  const doNoah = exercicio.prescricao?.adaptadoNoah && exercicio.prescricao.exercicioId === exercicio.id
+    ? exercicio.prescricao : null;
+  if (doNoah) {
+    Object.assign(sugestao, {
+      acao: "manter",
+      carga: doNoah.cargaAdaptada ?? sugestao.carga,
+      repsAlvo: cfg.repsMin,
+      motivo: `Noah: ${doNoah.notaNoah}`,
     });
   }
 
@@ -189,7 +208,8 @@ export async function montarTelaExecucao(db, contexto, callbacks) {
   // entrava 5 kg sem perguntar (até na prancha).
   const cargaPadrao = sugestao.carga
     ?? (exercicio.equipamento === "barra" ? equipamento.pesoBarra : 0);
-  let cargaSelecionada = Math.max(0, arredondarIncremento(cargaPadrao, incrementoCarga));
+  // A carga do Noah entra exata, sem arredondar pro incremento.
+  let cargaSelecionada = doNoah?.cargaAdaptada ?? Math.max(0, arredondarIncremento(cargaPadrao, incrementoCarga));
 
   // Reps começam na meta da série (vinda da progressão) e o RIR começa
   // vazio: é respondido na folha "Como foi a série?" ao terminar. Antes os
@@ -275,7 +295,7 @@ export async function montarTelaExecucao(db, contexto, callbacks) {
         totalSeries: totalSeriesAlvo,
         prescricao: exercicio.prescricao ?? {},
         aquecimento,
-        recado: recadoValido(recadoPersonal, sessoesAnteriores[0] ?? null) ? recadoPersonal : null,
+        recado: !diaAdaptado && recadoValido(recadoPersonal, sessoesNormais[0] ?? null) ? recadoPersonal : null,
       }),
     });
   }
@@ -1075,6 +1095,7 @@ export async function montarTelaExecucao(db, contexto, callbacks) {
       serieNumero: numero,
       registradaEm: Date.now(),
       semanaBloco: semanaDoBloco,
+      ...marcaAdaptado,
     };
     registro.id = await registrarSerie(db, registro);
     extrasHoje.push(registro);
@@ -1097,6 +1118,7 @@ export async function montarTelaExecucao(db, contexto, callbacks) {
       serieNumero: 0,
       registradaEm: Date.now(),
       semanaBloco: semanaDoBloco,
+      ...marcaAdaptado,
     });
     renderizarTudo();
     iniciarDescanso(DESCANSO_APOS_AQUECIMENTO_SEGUNDOS);
@@ -1203,6 +1225,7 @@ export async function montarTelaExecucao(db, contexto, callbacks) {
       serieNumero: numero,
       registradaEm: Date.now(),
       semanaBloco: semanaDoBloco,
+      ...marcaAdaptado,
     };
 
     registro.id = await registrarSerie(db, registro);
@@ -1317,6 +1340,7 @@ export async function montarTelaExecucao(db, contexto, callbacks) {
         serieNumero: numero,
         registradaEm: agora,
         semanaBloco: semanaDoBloco,
+        ...marcaAdaptado,
         registradaDepois: true,
       };
       registro.id = await registrarSerie(db, registro);

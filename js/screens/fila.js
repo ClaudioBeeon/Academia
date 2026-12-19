@@ -334,9 +334,56 @@ function montarRotuloSecao(texto) {
   return rotulo;
 }
 
+// Faixa do Noah no começo da fila: o que mudou e o toque pra trocar.
+function montarAvisoAdaptacao(adaptacao, exerciciosHoje, ficha, diaInfo, onEscolher) {
+  if (!adaptacao) return null;
+  const { ativa, novidade, recebida, erro } = adaptacao;
+  if (!ativa && !recebida && !erro) return null;
+
+  const card = document.createElement("section");
+  card.className = "aviso-noah";
+  const linha = (classe, texto) => {
+    const p = document.createElement("p");
+    p.className = classe;
+    p.textContent = texto;
+    card.appendChild(p);
+  };
+  const botao = (texto, usar) => {
+    if (!onEscolher) return;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "swap-pill";
+    b.textContent = texto;
+    b.addEventListener("click", () => { b.disabled = true; onEscolher(usar); });
+    card.appendChild(b);
+  };
+
+  if (ativa) {
+    linha("aviso-noah-titulo", `Treino adaptado pelo Noah: ${ativa.motivo}`);
+    const hoje = new Set(exerciciosHoje.map((e) => e.id));
+    const daFicha = new Set((ficha?.dias?.find((d) => d.numero === diaInfo.numero)?.exercicios ?? []).map((p) => p.exercicioId));
+    const fora = [...daFicha].filter((id) => !hoje.has(id));
+    if (fora.length) linha("aviso-noah-detalhe", `${fora.length} exercício${fora.length > 1 ? "s" : ""} da ficha fora hoje.`);
+    if (ativa.ignorados.length) linha("aviso-noah-detalhe", `O app não entendeu: ${ativa.ignorados.join(", ")}.`);
+    if (novidade) {
+      linha("aviso-noah-detalhe", `O Noah mandou uma versão nova: ${novidade.motivo}. O que você já registrou fica.`);
+      botao("Aplicar a nova", true);
+    }
+    botao("Fazer a ficha normal", false);
+  } else if (recebida) {
+    linha("aviso-noah-titulo", `O Noah adaptou o treino de hoje: ${recebida.motivo}`);
+    linha("aviso-noah-detalhe", "Você está na ficha normal. O que já registrou fica.");
+    botao("Usar a adaptação", true);
+  } else {
+    linha("aviso-noah-titulo", "O Noah mandou uma adaptação que o app não entendeu");
+    linha("aviso-noah-detalhe", `${erro}. Você está na ficha normal.`);
+  }
+  return card;
+}
+
 export async function montarTelaFila(db, contexto, callbacks) {
-  const { diaInfo, exerciciosHoje, hoje, diaDaFicha = null, ficha = null, semanaDoBloco = 1, inicioSessaoTs = null, musculosTreinadosHaPouco = [], todosExercicios = [] } = contexto;
-  const { onExecutar, onFinalizarSessao, onVoltar, onPular, onReiniciar, onDesfazerPulo, onTreinoRapido, onAdicionarExtra } = callbacks;
+  const { diaInfo, exerciciosHoje, hoje, diaDaFicha = null, ficha = null, semanaDoBloco = 1, inicioSessaoTs = null, musculosTreinadosHaPouco = [], todosExercicios = [], adaptacao = null } = contexto;
+  const { onExecutar, onFinalizarSessao, onVoltar, onPular, onReiniciar, onDesfazerPulo, onTreinoRapido, onAdicionarExtra, onEscolherAdaptacao } = callbacks;
 
   // Só séries de trabalho fecham um exercício (aquecimento e mini-séries de
   // drop-set/rest-pause não contam).
@@ -406,10 +453,13 @@ export async function montarTelaFila(db, contexto, callbacks) {
   const main = document.createElement("main");
   root.appendChild(main);
 
+  const avisoNoah = montarAvisoAdaptacao(adaptacao, exerciciosHoje, ficha, diaInfo, onEscolherAdaptacao);
+  if (avisoNoah) main.appendChild(avisoNoah);
+
   main.appendChild(montarBarraProgresso(exerciciosConcluidos, exerciciosHoje.length));
 
   // Dia de Pernas + Impulsão: lembra do teste de salto a cada 3 semanas.
-  if (diaDaFicha?.regrasImpulsao) {
+  if (diaDaFicha?.regrasImpulsao && !adaptacao?.ativa) {
     const faltam = diasAteProximoTeste(await getTestesSalto(db), hoje);
     if (faltam === 0) {
       const avisoTeste = document.createElement("p");

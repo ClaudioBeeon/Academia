@@ -1,5 +1,5 @@
 const DB_NAME = "academiaDB";
-const DB_VERSION = 14;
+const DB_VERSION = 15;
 
 const STORES = {
   perfil: "versao",
@@ -39,6 +39,9 @@ const STORES = {
   // pela análise do treino direto no servidor e baixado ao abrir o app. Só
   // leitura no aparelho — fora da sincronização de saída (js/data/sync.js).
   recadosPersonal: "exercicioId",
+  // Adaptação do treino de um dia, escrita pelo Noah (js/data/adaptacoes.js).
+  // Só leitura no aparelho, como os recados.
+  adaptacoesTreino: "data",
 };
 
 // Stores cuja chave é numérica autoIncrement (as demais usam chave string:

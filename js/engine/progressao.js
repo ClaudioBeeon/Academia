@@ -29,7 +29,7 @@ const kg = (valor) => String(valor).replace(".", ",");
 const REDUCAO_PERCENTUAL = 0.05;
 
 function seriesDeTrabalho(sessao) {
-  return (sessao?.series ?? []).filter((s) => ehSerieDeTrabalho(s) && s.carga != null && s.reps != null);
+  return (sessao?.series ?? []).filter((s) => ehSerieDeTrabalho(s) && !s.adaptado && s.carga != null && s.reps != null);
 }
 
 function ehSessaoDeDeload(sessao) {

@@ -1500,3 +1500,9 @@ body:has(.tela-execucao) #tab-content, body:has(.tela-fila) #tab-content, body:h
   #sync-indicador .sync-rotulo { transition: none; }
 }
 body:has(.tela-execucao) #sync-indicador, body:has(.tela-fila) #sync-indicador, body:has(.tela-cardio) #sync-indicador { display: none; }
+
+/* Faixa da adaptação do Noah no começo da fila (js/screens/fila.js). */
+.aviso-noah { border: 1.5px solid var(--accent); border-radius: 18px; background: var(--card); padding: 14px 16px; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.aviso-noah p { margin: 0; flex: 1 0 100%; line-height: 1.4; }
+.aviso-noah-titulo { font-weight: 800; font-size: 0.95rem; }
+.aviso-noah-detalhe { font-size: 0.8rem; color: var(--ink-dim); }

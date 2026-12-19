@@ -16,7 +16,8 @@ const SESSOES_POR_EXERCICIO = 10;
 export function agruparSessoesPorExercicio(todasAsSeries, hoje) {
   const porExercicio = new Map();
   for (const serie of todasAsSeries) {
-    if (serie.tipoSerie === "aquecimento" || serie.data >= hoje) continue;
+    // Treino adaptado (leve de propósito) não é queda de desempenho.
+    if (serie.tipoSerie === "aquecimento" || serie.adaptado || serie.data >= hoje) continue;
     if (!porExercicio.has(serie.exercicioId)) porExercicio.set(serie.exercicioId, new Map());
     const porData = porExercicio.get(serie.exercicioId);
     if (!porData.has(serie.data)) porData.set(serie.data, []);

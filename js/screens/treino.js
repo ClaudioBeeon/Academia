@@ -1,4 +1,6 @@
 // js/screens/treino.js
+import { aplicarAdaptacao } from "../engine/adaptacao.js";
+import { obterAdaptacaoDoDia } from "../data/adaptacoes.js";
 import { getAll, get } from "../data/db.js";
 import { getSeriesDoDia } from "../data/historico.js";
 import { getHabito, registrarHabito } from "../data/habitos.js";
@@ -105,7 +107,9 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   });
   const diasVolei = Array.isArray(perfil?.diasVolei) ? perfil.diasVolei : [];
   const diaDaSessao = determinarDiaDaSessao(ultimoDiaRegistrado, hoje, { diasVolei });
-  const diaInfo = obterDiaPorNumero(diaDaSessao);
+  const adaptacaoHoje = await obterAdaptacaoDoDia(db, hoje, { todosExercicios, temSeriesHoje: seriesDeHoje.length > 0 });
+  const diaAdaptadoNumero = adaptacaoHoje.ativa?.diaFicha ?? diaDaSessao;
+  const diaInfo = obterDiaPorNumero(diaAdaptadoNumero);
   const hojeTemVolei = ehDiaDeVolei(hoje, diasVolei);
   const voleiDeHoje = todosCardios.find((c) => c.data === hoje && /v[oô]lei/i.test(c.modalidade ?? "")) ?? null;
   const pernasAdiada = ultimoDiaRegistrado?.data !== hoje && proximoNaRotacao(ultimoDiaRegistrado) === DIA_PERNAS && diaDaSessao !== DIA_PERNAS;
@@ -121,9 +125,12 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   // Só a fadiga importa aqui (segura a série extra das semanas 4–6). Os
   // sinais do treino em si aparecem na aba Treinos (cardsAcompanhamento.js).
   const { fadigaDetectada } = estadoTreino;
-  const { exerciciosHoje } = prepararSessaoDoDia({
-    todosExercicios, protocolo, todasAsSeries, hoje, diaInfo, ficha, semanaDoBloco, fadigaDetectada,
+  const prepHoje = prepararSessaoDoDia({
+    todosExercicios, protocolo, todasAsSeries, hoje, diaInfo: obterDiaPorNumero(diaAdaptadoNumero), ficha, semanaDoBloco, fadigaDetectada,
   });
+  const exerciciosHoje = adaptacaoHoje.ativa
+    ? aplicarAdaptacao({ exerciciosBase: prepHoje.exerciciosHoje, todosExercicios, adaptacao: adaptacaoHoje.ativa, ficha, idsComSerie: new Set(seriesDeHoje.map((s) => s.exercicioId)) })
+    : prepHoje.exerciciosHoje;
   const controladorHabitos = criarControladorHabitos(db, hoje, habito ?? {});
 
   const root = document.createElement("div");
@@ -134,7 +141,7 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   header.innerHTML = `
     <div>
       <div class="day-title">${saudacaoPorHorario()} 👋</div>
-      <div class="date-label">${DIAS_SEMANA_EXTENSO[new Date().getDay()]} · Dia ${diaDaSessao} do ciclo</div>
+      <div class="date-label">${DIAS_SEMANA_EXTENSO[new Date().getDay()]} · Dia ${diaAdaptadoNumero} do ciclo</div>
       ${sequenciaDias > 0 ? `<div class="sequencia-chip">${ICONE_CHAMA}<span>${sequenciaDias} dia${sequenciaDias === 1 ? "" : "s"} seguido${sequenciaDias === 1 ? "" : "s"}</span></div>` : ""}
     </div>
     <div class="icon-row">
@@ -178,7 +185,7 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   const totalSeriesPrevistas = exerciciosHoje.reduce((soma, e) => soma + (e.seriesAlvo ?? 3), 0);
   // A ficha traz a duração real de cada dia (séries × descanso prescrito). Só
   // cai na heurística de minutos-por-exercício quando o dia vem do gerador.
-  const diaDaFichaHoje = ficha?.dias?.find((d) => d.numero === diaDaSessao) ?? null;
+  const diaDaFichaHoje = ficha?.dias?.find((d) => d.numero === diaAdaptadoNumero) ?? null;
   const minutosEstimados = diaDaFichaHoje?.duracaoEstimadaMin
     ?? exerciciosHoje.length * MINUTOS_ESTIMADOS_POR_EXERCICIO;
 
@@ -209,6 +216,7 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   if (hojeTemVolei && !sessaoConcluidaHoje) avisos.push("Dia de vôlei: treino mais leve — pare com 2 a 3 sobrando, use o Treino rápido se faltar tempo e pule o cardio da academia.");
   if (pernasAdiada) avisos.push("Pernas ficou pra um dia longe do vôlei. Hoje vai o próximo treino.");
   if (pernasPendenteHoje) avisos.push("Hoje é dia de pernas que tinha ficado pendente — longe do vôlei.");
+  if (adaptacaoHoje.ativa) avisos.unshift(`Treino adaptado pelo Noah: ${adaptacaoHoje.ativa.motivo}.`);
   if (avisos.length) {
     const nota = document.createElement("p");
     nota.className = "plano-aviso";
@@ -230,7 +238,7 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   // Dia de vôlei: o card do jogo entra no lugar do cardio da academia.
   if (hojeTemVolei || voleiDeHoje) carrossel.appendChild(montarCardVoleiDoDia(db, hoje, voleiDeHoje, seriesDeHoje.length > 0));
   const cardioNaoVolei = cardioDeHojeLogado && !/v[oô]lei/i.test(cardioDeHojeLogado.modalidade ?? "") ? cardioDeHojeLogado : null;
-  const cardioPrescrito = hojeTemVolei ? null : diaDaFichaHoje?.cardio;
+  const cardioPrescrito = hojeTemVolei || adaptacaoHoje.ativa?.semCardio ? null : diaDaFichaHoje?.cardio;
   if (cardioNaoVolei || cardioPrescrito) {
     carrossel.appendChild(montarCardCardio(cardioNaoVolei, cardioPrescrito, onIrParaCardio, onIniciarCardio, abrirFluxoNovaAtividade));
   }

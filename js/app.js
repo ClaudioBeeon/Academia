@@ -3,6 +3,7 @@ import { openDatabase, get, put } from "./data/db.js";
 import { seedIfNeeded, trazerRevisoesDoRepositorio } from "./data/seed.js";
 import { carregarCacheDeChaves } from "./data/chavesApi.js";
 import { initAutoSync, enviarDadosPessoaisUmaVez, sincronizarTudo } from "./data/sync.js";
+import { baixarAdaptacoes } from "./data/adaptacoes.js";
 import { montarIndicadorSync } from "./screens/indicadorSync.js";
 import { isConfigured as supabaseConfigurado, veioDoLinkDeNovaSenha, erroDoLinkDeLogin } from "./data/supabaseClient.js";
 import { getHabito } from "./data/habitos.js";
@@ -94,6 +95,10 @@ async function bootstrap() {
     const sincronizar = async ({ forcar = false } = {}) => {
       if (!forcar && Date.now() - ultimaSync < 60 * 1000) return;
       ultimaSync = Date.now();
+      // Adaptação do Noah: baixa à parte, mesmo com envio pendente.
+      baixarAdaptacoes(db, obterDataLocal())
+        .then((mudou) => { if (mudou && abaEstaNaFrente()) renderTab(obterTabAtual()); })
+        .catch((err) => console.error("Falha ao baixar a adaptação do Noah:", err));
       const { recebidos } = await sincronizarTudo(db, {
         aposPull: () => trazerRevisoesDoRepositorio(db).catch((err) => console.error("Falha ao atualizar a ficha:", err)),
       });

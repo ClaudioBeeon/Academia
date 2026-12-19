@@ -1506,3 +1506,8 @@ body:has(.tela-execucao) #sync-indicador, body:has(.tela-fila) #sync-indicador, 
 .aviso-noah p { margin: 0; flex: 1 0 100%; line-height: 1.4; }
 .aviso-noah-titulo { font-weight: 800; font-size: 0.95rem; }
 .aviso-noah-detalhe { font-size: 0.8rem; color: var(--ink-dim); }
+
+/* "Continuar treino" no topo da Início (js/screens/treino.js). */
+.continuar-treino { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; margin-bottom: 14px; padding: 16px 18px; border: 0; border-radius: 20px; background: var(--accent); color: var(--accent-ink); font-family: var(--font-display); cursor: pointer; }
+.continuar-treino strong { font-size: 1.05rem; }
+.continuar-treino span { font-size: 0.82rem; font-weight: 600; }

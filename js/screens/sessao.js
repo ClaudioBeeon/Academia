@@ -7,13 +7,14 @@ import {
   getPuladosDoDia, pularExercicioHoje, desfazerPuloHoje, getExtrasDoDia, adicionarExtraHoje,
   getSupersetsDoDia, criarSupersetHoje, desfazerSupersetHoje,
 } from "../data/ajustesSessao.js";
-import { getUltimoDiaRegistrado, registrarDiaDaSessao, getDiasVolei } from "../data/sequenciaSemanal.js";
+import { getUltimoDiaRegistrado, registrarDiaDaSessao, getDiasVolei, getTreinoAberto, salvarTreinoAberto, quitarPernasDevidas } from "../data/sequenciaSemanal.js";
 import { obterDiaPorNumero, determinarDiaDaSessao, ehDiaDeVolei } from "../engine/sequenciaSemanal.js";
 import { prepararSessaoDoDia } from "../engine/contextoSessao.js";
 import { getFicha, getInicioDoBloco, definirInicioDoBloco } from "../data/ficha.js";
 import { calcularSemanaDoBloco } from "../engine/fichaFixa.js";
-import { aplicarAdaptacao } from "../engine/adaptacao.js";
-import { obterAdaptacaoDoDia, escolherAdaptacao } from "../data/adaptacoes.js";
+import { treinoDeHoje } from "../engine/sessao.js";
+import { aplicarAdaptacao, contarSeriesPorExercicio } from "../engine/adaptacao.js";
+import { obterAdaptacaoDoDia, escolherAdaptacao, baixarAdaptacoes } from "../data/adaptacoes.js";
 import { inicioDaSessaoEmAndamento } from "../engine/sessao.js";
 import { avaliarEstadoDoTreino } from "../engine/estadoTreino.js";
 import { musculosTreinadosRecentemente } from "../engine/recuperacaoMuscular.js";
@@ -34,9 +35,8 @@ function obterDataLocal() {
   return `${ano}-${mes}-${dia}`;
 }
 
-export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, diaForcado } = {}) {
+export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, diaForcado, retomar = false } = {}) {
   const hoje = obterDataLocal();
-  const modoPreview = diaForcado != null;
   const todosExercicios = await getAll(db, "exercicios");
   const protocolos = await getAll(db, "protocolo");
   const protocolo = protocolos[0] ?? null;
@@ -54,19 +54,25 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
   // O bloco começa no primeiro treino aberto e a partir daí a semana do
   // mesociclo é derivada da data — o usuário não precisa marcar nada.
   let inicioDoBloco = await getInicioDoBloco(db);
-  if (!inicioDoBloco && !modoPreview) {
+  if (!inicioDoBloco && diaForcado == null) {
     inicioDoBloco = hoje;
     await definirInicioDoBloco(db, hoje);
   }
   const semanaDoBloco = calcularSemanaDoBloco(inicioDoBloco, hoje);
 
-  // No modo preview (abrindo o card de um dia futuro pra só olhar/testar a
-  // fila), a sessão nunca grava o ponteiro de rotação — abrir ou até
-  // registrar séries aqui não pode mudar qual dia é "hoje" pro app.
+  // `diaDaRotacao` é o dia que o ciclo escolheria hoje. O treino pode ser
+  // outro (aberto pela lista ou adaptado pelo Noah): aí vale como treino de
+  // verdade, mas não mexe na rotação.
   const diasVolei = await getDiasVolei(db);
-  const diaDaRotacao = modoPreview ? diaForcado : determinarDiaDaSessao(ultimoDiaRegistrado, hoje, { diasVolei });
-  let diaPersistido = modoPreview || Boolean(ultimoDiaRegistrado && ultimoDiaRegistrado.data === hoje);
-  let diaDaSessao = diaDaRotacao;
+  const diaDaRotacao = determinarDiaDaSessao(ultimoDiaRegistrado, hoje, { diasVolei });
+  const rotacaoRegistradaHoje = Boolean(ultimoDiaRegistrado && ultimoDiaRegistrado.data === hoje);
+  let diaPersistido = rotacaoRegistradaHoje;
+  const abertoHoje = treinoDeHoje({
+    seriesDeHoje: todasAsSeries.filter((s) => s.data === hoje),
+    marcador: await getTreinoAberto(db), ficha, registroSequencia: ultimoDiaRegistrado, hoje,
+  });
+
+  let diaDaSessao = diaForcado ?? abertoHoje?.dia ?? diaDaRotacao;
   let diaInfo = obterDiaPorNumero(diaDaSessao);
   let exerciciosBase = [];
   let diaDaFicha = null;
@@ -75,26 +81,24 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
   // Monta o dia com a adaptação do Noah (se houver). Só roda ao abrir e ao
   // voltar pra fila: a lista nunca muda com um exercício aberto na tela.
   async function montarBaseDoDia() {
-    const seriesHoje = modoPreview ? [] : await getSeriesDoDia(db, hoje);
-    adaptacao = modoPreview ? null : await obterAdaptacaoDoDia(db, hoje, { todosExercicios, temSeriesHoje: seriesHoje.length > 0, gravar: true });
+    const seriesHoje = await getSeriesDoDia(db, hoje);
+    adaptacao = await obterAdaptacaoDoDia(db, hoje, { todosExercicios, temSeriesHoje: seriesHoje.length > 0, gravar: true });
     const ativa = adaptacao?.ativa ?? null;
-    diaDaSessao = ativa?.diaFicha ?? diaDaRotacao;
+    diaDaSessao = ativa?.diaFicha ?? diaForcado ?? abertoHoje?.dia ?? diaDaRotacao;
     diaInfo = obterDiaPorNumero(diaDaSessao);
-    if (ativa?.diaFicha && ultimoDiaRegistrado?.data === hoje && ultimoDiaRegistrado.dia !== diaDaSessao) diaPersistido = false;
     const prep = prepararSessaoDoDia({
       todosExercicios, protocolo, todasAsSeries, hoje, diaInfo, ficha, semanaDoBloco, fadigaDetectada,
     });
     diaDaFicha = prep.diaDaFicha;
-    const idsComSerie = new Set(seriesHoje.map((s) => s.exercicioId));
     exerciciosBase = ativa
-      ? aplicarAdaptacao({ exerciciosBase: prep.exerciciosHoje, todosExercicios, adaptacao: ativa, ficha, idsComSerie })
+      ? aplicarAdaptacao({ exerciciosBase: prep.exerciciosHoje, todosExercicios, adaptacao: ativa, ficha, seriesFeitas: contarSeriesPorExercicio(seriesHoje) })
       : prep.exerciciosHoje;
   }
   await montarBaseDoDia();
 
   // Ciclo rotativo: o dia de hoje pode repetir músculo treinado ontem (ex.:
   // dia 5 → dia 1, peito nos dois). Só avisa na fila, nunca bloqueia.
-  const musculosTreinadosHaPouco = modoPreview ? [] : musculosTreinadosRecentemente({
+  const musculosTreinadosHaPouco = musculosTreinadosRecentemente({
     todasAsSeries,
     catalogo: todosExercicios,
     hoje,
@@ -110,7 +114,7 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
     const [substituicoes, adiamentos, seriesHoje, pulados, extras, supersets] = await Promise.all([
       getSubstituicoesDoDia(db, hoje),
       getAdiamentosDoDia(db, hoje),
-      modoPreview ? [] : getSeriesDoDia(db, hoje),
+      getSeriesDoDia(db, hoje),
       getPuladosDoDia(db, hoje),
       getExtrasDoDia(db, hoje),
       getSupersetsDoDia(db, hoje),
@@ -119,7 +123,7 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
     exerciciosHoje = aplicarAjustesSessaoDoDia(exerciciosBase, todosExercicios, substituicoes, adiamentos, exerciciosComSerieHoje, { pulados, extras, supersets });
   }
   exerciciosHoje = exerciciosBase;
-  if (!modoPreview) await recarregarAjustesDoDia();
+  await recarregarAjustesDoDia();
 
   const root = document.createElement("div");
   let estadoAtual = "fila";
@@ -134,11 +138,15 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
   // daqui e continua atravessando exercícios e cardio até o relatório. Se já
   // tem série hoje (saiu e tocou "Continuar treino"), retoma de quando o
   // treino começou em vez de voltar pro 00:00.
-  const inicioSessaoTs = modoPreview
-    ? null
-    : inicioDaSessaoEmAndamento({ seriesDoDia: todasAsSeries.filter((s) => s.data === hoje) });
+  const inicioSessaoTs = inicioDaSessaoEmAndamento({ seriesDoDia: todasAsSeries.filter((s) => s.data === hoje) });
 
+  // Grava o treino em andamento e, só se for o dia do ciclo, a rotação.
   const persistirDiaSeNecessario = async () => {
+    await salvarTreinoAberto(db, hoje, diaDaSessao);
+    if (diaDaSessao !== diaDaRotacao) {
+      if (diaDaSessao === DIA_PERNAS) await quitarPernasDevidas(db);
+      return;
+    }
     if (!diaPersistido) {
       await registrarDiaDaSessao(db, diaDaSessao, hoje);
       diaPersistido = true;
@@ -151,7 +159,7 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
   // pra hoje e ainda não registrado.
   async function irParaRelatorioOuPerguntarCardio() {
     // Dia de vôlei: o jogo é o cardio do dia, sem cobrar o da academia.
-    const cardioDeHoje = modoPreview || adaptacao?.ativa?.semCardio || ehDiaDeVolei(hoje, diasVolei) ? null : diaDaFicha?.cardio;
+    const cardioDeHoje = adaptacao?.ativa?.semCardio || ehDiaDeVolei(hoje, diasVolei) ? null : diaDaFicha?.cardio;
     if (cardioDeHoje) {
       const jaFeito = (await getCardioDoDia(db, hoje)).length > 0;
       if (!jaFeito) {
@@ -174,22 +182,20 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
 
     telaAtual = await trocarConteudo(root, async () => {
       if (estadoAtual === "fila") {
-        if (!modoPreview) {
-          await montarBaseDoDia();
-          await recarregarAjustesDoDia();
-        }
+        await montarBaseDoDia();
+        await recarregarAjustesDoDia();
         const escolher = async (usar) => {
           await escolherAdaptacao(db, hoje, adaptacao.recebida ?? adaptacao.ativa, usar);
           await renderizar("trocarAba");
         };
         return montarTelaFila(db, { adaptacao, diaInfo, exerciciosHoje, hoje, diaDaFicha, ficha, semanaDoBloco, inicioSessaoTs, musculosTreinadosHaPouco, todosExercicios }, {
-          onTreinoRapido: modoPreview ? null : async (ids) => {
+          onTreinoRapido: async (ids) => {
             for (const id of ids) await pularExercicioHoje(db, hoje, id);
             await persistirDiaSeNecessario();
             await recarregarAjustesDoDia();
             await renderizar("trocarAba");
           },
-          onAdicionarExtra: modoPreview ? null : async (id) => {
+          onAdicionarExtra: async (id) => {
             await adicionarExtraHoje(db, hoje, id);
             await recarregarAjustesDoDia();
             await renderizar("trocarAba");
@@ -200,13 +206,13 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
             await renderizar("avancar");
           },
           onFinalizarSessao: irParaRelatorioOuPerguntarCardio,
-          onEscolherAdaptacao: modoPreview ? null : escolher,
+          onEscolherAdaptacao: escolher,
           onVoltar: onVoltarParaHoje,
-          onPular: modoPreview ? null : async () => {
+          onPular: diaDaSessao !== diaDaRotacao ? null : async () => {
             await registrarDiaDaSessao(db, diaDaSessao, hoje, true);
             if (onVoltarParaHoje) onVoltarParaHoje();
           },
-          onDesfazerPulo: modoPreview ? null : async (exercicioId) => {
+          onDesfazerPulo: async (exercicioId) => {
             await desfazerPuloHoje(db, hoje, exercicioId);
             await recarregarAjustesDoDia();
             await renderizar("trocarAba");
@@ -298,7 +304,7 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
           },
           // "Não vou fazer hoje": marca só pra hoje e volta pra fila, que
           // já mostra o próximo pendente.
-          onExercicioPulado: modoPreview ? null : async (exercicioId) => {
+          onExercicioPulado: async (exercicioId) => {
             await pularExercicioHoje(db, hoje, exercicioId);
             await persistirDiaSeNecessario();
             await recarregarAjustesDoDia();
@@ -330,7 +336,8 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
         });
       }
 
-      if (!modoPreview) {
+      if ((await getSeriesDoDia(db, hoje)).length > 0) await salvarTreinoAberto(db, hoje, diaDaSessao, true);
+      if (diaDaSessao === diaDaRotacao) {
         await registrarDiaDaSessao(db, diaDaSessao, hoje, true);
         diaPersistido = true;
       }
@@ -340,6 +347,29 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
     }, { direcao });
   }
 
+  // "Continuar treino": cai direto no exercício onde parou. Com aviso do Noah
+  // esperando resposta, fica na fila, que é onde o aviso aparece.
+  if (retomar && !adaptacao?.novidade) {
+    const contagem = contarSeriesPorExercicio(await getSeriesDoDia(db, hoje));
+    const falta = (e) => !e.puladoHoje && (contagem.get(e.id) ?? 0) < (e.seriesAlvo ?? 3);
+    let indice = exerciciosHoje.findIndex((e) => e.id === abertoHoje?.exercicioId && falta(e));
+    if (indice < 0) indice = exerciciosHoje.findIndex(falta);
+    if (indice >= 0) {
+      indiceExercicioAtual = indice;
+      estadoAtual = "execucao";
+    }
+  }
+
   await renderizar();
+
+  // Adaptação que chega com o treino aberto: atualiza a fila na hora.
+  const aoMudarAdaptacao = () => {
+    if (!root.isConnected) return window.removeEventListener("adaptacao-mudou", aoMudarAdaptacao);
+    if (estadoAtual === "fila") renderizar("trocarAba");
+  };
+  setTimeout(() => window.addEventListener("adaptacao-mudou", aoMudarAdaptacao), 1000);
+  baixarAdaptacoes(db, hoje)
+    .then((mudou) => { if (mudou) window.dispatchEvent(new Event("adaptacao-mudou")); })
+    .catch((err) => console.error("Falha ao baixar a adaptação do Noah:", err));
   return root;
 }

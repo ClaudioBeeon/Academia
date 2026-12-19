@@ -335,7 +335,7 @@ function montarRotuloSecao(texto) {
 }
 
 // Faixa do Noah no começo da fila: o que mudou e o toque pra trocar.
-function montarAvisoAdaptacao(adaptacao, exerciciosHoje, ficha, diaInfo, onEscolher) {
+function montarAvisoAdaptacao(adaptacao, exerciciosHoje, ficha, diaInfo, onEscolher, treinoComecado) {
   if (!adaptacao) return null;
   const { ativa, novidade, recebida, erro } = adaptacao;
   if (!ativa && !recebida && !erro) return null;
@@ -373,7 +373,7 @@ function montarAvisoAdaptacao(adaptacao, exerciciosHoje, ficha, diaInfo, onEscol
   } else if (recebida) {
     linha("aviso-noah-titulo", `O Noah adaptou o treino de hoje: ${recebida.motivo}`);
     linha("aviso-noah-detalhe", "Você está na ficha normal. O que já registrou fica.");
-    botao("Usar a adaptação", true);
+    botao(treinoComecado ? "Aplicar a nova" : "Usar a adaptação", true);
   } else {
     linha("aviso-noah-titulo", "O Noah mandou uma adaptação que o app não entendeu");
     linha("aviso-noah-detalhe", `${erro}. Você está na ficha normal.`);
@@ -453,7 +453,7 @@ export async function montarTelaFila(db, contexto, callbacks) {
   const main = document.createElement("main");
   root.appendChild(main);
 
-  const avisoNoah = montarAvisoAdaptacao(adaptacao, exerciciosHoje, ficha, diaInfo, onEscolherAdaptacao);
+  const avisoNoah = montarAvisoAdaptacao(adaptacao, exerciciosHoje, ficha, diaInfo, onEscolherAdaptacao, seriesPorExercicio.some((s) => s.length > 0));
   if (avisoNoah) main.appendChild(avisoNoah);
 
   main.appendChild(montarBarraProgresso(exerciciosConcluidos, exerciciosHoje.length));

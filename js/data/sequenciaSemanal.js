@@ -29,3 +29,19 @@ export async function salvarDiasVolei(db, dias) {
 export async function determinarDiaDeHoje(db, hoje) {
   return determinarDiaDaSessao(await getUltimoDiaRegistrado(db), hoje, { diasVolei: await getDiasVolei(db) });
 }
+
+// Treino que está sendo feito hoje (aparelho): é o que deixa a Início mostrar
+// "Continuar treino", inclusive de um dia aberto fora da rotação.
+export async function getTreinoAberto(db) {
+  return (await get(db, "config", "treinoAberto")) ?? null;
+}
+
+export function salvarTreinoAberto(db, data, dia, finalizado = false) {
+  return put(db, "config", { chave: "treinoAberto", data, dia, finalizado });
+}
+
+// Pernas feitas fora da rotação quitam a pendência, sem mexer no resto.
+export async function quitarPernasDevidas(db) {
+  const salvo = await getUltimoDiaRegistrado(db);
+  if (salvo?.pernasDevidas) await put(db, "config", { ...salvo, pernasDevidas: false });
+}

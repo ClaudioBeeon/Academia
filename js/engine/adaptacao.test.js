@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { validarAdaptacao, resolverAdaptacao, aplicarAdaptacao } from "./adaptacao.js";
+import { treinoDeHoje } from "./sessao.js";
 import { sugerirProximaCarga } from "./progressao.js";
 import { agruparSessoesPorExercicio } from "./estadoTreino.js";
 
@@ -40,7 +41,7 @@ test("aplica séries, reps e carga; quem já tem série não some", () => {
   assert.deepEqual(r.map((e) => e.id), ["hack"]);
   assert.equal(r[0].seriesAlvo, 2);
   assert.equal(r[0].prescricao.cargaAdaptada, 22.5);
-  const comSerie = aplicarAdaptacao({ exerciciosBase: base, todosExercicios: CATALOGO, adaptacao: adaptacao("v1"), idsComSerie: new Set(["salto"]) });
+  const comSerie = aplicarAdaptacao({ exerciciosBase: base, todosExercicios: CATALOGO, adaptacao: adaptacao("v1"), seriesFeitas: new Map([["salto", 1]]) });
   assert.deepEqual(comSerie.map((e) => e.id), ["hack", "salto"]);
   assert.equal(comSerie[1].mantidoDaFicha, true);
 });
@@ -57,4 +58,20 @@ test("série adaptada não entra na progressão nem nos alertas", () => {
   assert.equal(r.carga, 45);
   const sessoes = agruparSessoesPorExercicio([{ exercicioId: "hack", data: "2026-12-19", ...s(22.5, 10, { adaptado: true }) }], "2026-12-30");
   assert.equal(sessoes.length, 0);
+});
+
+test("exercício já completo fica como estava ao aplicar a adaptação", () => {
+  const base = [{ id: "hack", nome: "Hack", seriesAlvo: 2, prescricao: { series: 2 } }];
+  const [feito] = aplicarAdaptacao({ exerciciosBase: base, todosExercicios: CATALOGO, adaptacao: adaptacao("v1"), seriesFeitas: new Map([["hack", 2]]) });
+  assert.equal(feito.mantidoDaFicha, true);
+  assert.equal(feito.prescricao.adaptadoNoah, undefined);
+});
+
+test("treino de hoje: dia aberto pela lista é reconhecido pelos exercícios e continua até finalizar", () => {
+  const ficha = { dias: [{ numero: 4, exercicios: [{ exercicioId: "hack" }, { exercicioId: "leg" }] }, { numero: 5, exercicios: [{ exercicioId: "rosca" }] }] };
+  const seriesDeHoje = [{ exercicioId: "hack", registradaEm: 1 }, { exercicioId: "leg", registradaEm: 2 }];
+  const base = { seriesDeHoje, ficha, hoje: "2026-12-19", registroSequencia: { data: "2026-12-18", dia: 3, concluido: true } };
+  assert.deepEqual(treinoDeHoje(base), { dia: 4, emAndamento: true, exercicioId: "leg" });
+  assert.equal(treinoDeHoje({ ...base, marcador: { data: "2026-12-19", dia: 4, finalizado: true } }).emAndamento, false);
+  assert.equal(treinoDeHoje({ ...base, seriesDeHoje: [] }), null);
 });

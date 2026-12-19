@@ -61,9 +61,9 @@ export function resolverAdaptacao({ recebida = null, fixada = null, temSeriesHoj
   return { ativa, vista, recusada, novidade };
 }
 
-// Exercícios do dia adaptado, na ordem do Noah. Quem já tem série hoje nunca
-// some nem muda de prescrição: se não está na adaptação, entra no fim.
-export function aplicarAdaptacao({ exerciciosBase, todosExercicios, adaptacao, ficha = null, idsComSerie = new Set() }) {
+// Exercícios do dia adaptado, na ordem do Noah. Exercício já completo fica
+// como estava; o que tem série e não está na adaptação entra no fim.
+export function aplicarAdaptacao({ exerciciosBase, todosExercicios, adaptacao, ficha = null, seriesFeitas = new Map() }) {
   const porId = new Map(todosExercicios.map((e) => [e.id, e]));
   const daFicha = new Map((ficha?.dias ?? []).flatMap((d) => d.exercicios).map((p) => [p.exercicioId, p]));
   const baseIds = new Map(exerciciosBase.map((e) => [e.id, e]));
@@ -71,6 +71,10 @@ export function aplicarAdaptacao({ exerciciosBase, todosExercicios, adaptacao, f
   const lista = adaptacao
     ? adaptacao.exercicios.map((item) => {
       const exercicio = porId.get(item.exercicioId);
+      const original = baseIds.get(item.exercicioId);
+      if (original && (seriesFeitas.get(item.exercicioId) ?? 0) >= (original.seriesAlvo ?? 3)) {
+        return { ...original, mantidoDaFicha: true };
+      }
       const { corte, opcional, ...heranca } = baseIds.get(item.exercicioId)?.prescricao ?? daFicha.get(item.exercicioId) ?? {};
       return {
         ...exercicio,
@@ -91,9 +95,19 @@ export function aplicarAdaptacao({ exerciciosBase, todosExercicios, adaptacao, f
     : [...exerciciosBase];
 
   const presentes = new Set(lista.map((e) => e.id));
-  for (const id of idsComSerie) {
+  for (const id of seriesFeitas.keys()) {
     if (presentes.has(id) || !porId.has(id)) continue;
     lista.push({ ...(baseIds.get(id) ?? porId.get(id)), mantidoDaFicha: true });
   }
   return lista;
+}
+
+// Quantas séries de trabalho cada exercício já tem.
+export function contarSeriesPorExercicio(series) {
+  const contagem = new Map();
+  for (const s of series) {
+    if (s.tipoSerie && s.tipoSerie !== "normal") continue;
+    contagem.set(s.exercicioId, (contagem.get(s.exercicioId) ?? 0) + 1);
+  }
+  return contagem;
 }

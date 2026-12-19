@@ -1,5 +1,7 @@
 // js/screens/treino.js
-import { aplicarAdaptacao } from "../engine/adaptacao.js";
+import { treinoDeHoje } from "../engine/sessao.js";
+import { getTreinoAberto } from "../data/sequenciaSemanal.js";
+import { aplicarAdaptacao, contarSeriesPorExercicio } from "../engine/adaptacao.js";
 import { obterAdaptacaoDoDia } from "../data/adaptacoes.js";
 import { getAll, get } from "../data/db.js";
 import { getSeriesDoDia } from "../data/historico.js";
@@ -58,7 +60,7 @@ function obterDataLocal() {
   return `${ano}-${mes}-${dia}`;
 }
 
-export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, onIniciarAtividadeAgora, onComecarTreino, onAbrirDia, onAtividadeAdicionada, onAbrirVolei } = {}) {
+export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, onIniciarAtividadeAgora, onComecarTreino, onContinuarTreino, onAbrirDia, onAtividadeAdicionada, onAbrirVolei } = {}) {
   const hoje = obterDataLocal();
   const todosExercicios = await getAll(db, "exercicios");
   const protocolos = await getAll(db, "protocolo");
@@ -108,7 +110,8 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   const diasVolei = Array.isArray(perfil?.diasVolei) ? perfil.diasVolei : [];
   const diaDaSessao = determinarDiaDaSessao(ultimoDiaRegistrado, hoje, { diasVolei });
   const adaptacaoHoje = await obterAdaptacaoDoDia(db, hoje, { todosExercicios, temSeriesHoje: seriesDeHoje.length > 0 });
-  const diaAdaptadoNumero = adaptacaoHoje.ativa?.diaFicha ?? diaDaSessao;
+  const aberto = treinoDeHoje({ seriesDeHoje, marcador: await getTreinoAberto(db), ficha, registroSequencia: ultimoDiaRegistrado, hoje });
+  const diaAdaptadoNumero = adaptacaoHoje.ativa?.diaFicha ?? aberto?.dia ?? diaDaSessao;
   const diaInfo = obterDiaPorNumero(diaAdaptadoNumero);
   const hojeTemVolei = ehDiaDeVolei(hoje, diasVolei);
   const voleiDeHoje = todosCardios.find((c) => c.data === hoje && /v[oô]lei/i.test(c.modalidade ?? "")) ?? null;
@@ -129,7 +132,7 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
     todosExercicios, protocolo, todasAsSeries, hoje, diaInfo: obterDiaPorNumero(diaAdaptadoNumero), ficha, semanaDoBloco, fadigaDetectada,
   });
   const exerciciosHoje = adaptacaoHoje.ativa
-    ? aplicarAdaptacao({ exerciciosBase: prepHoje.exerciciosHoje, todosExercicios, adaptacao: adaptacaoHoje.ativa, ficha, idsComSerie: new Set(seriesDeHoje.map((s) => s.exercicioId)) })
+    ? aplicarAdaptacao({ exerciciosBase: prepHoje.exerciciosHoje, todosExercicios, adaptacao: adaptacaoHoje.ativa, ficha, seriesFeitas: contarSeriesPorExercicio(seriesDeHoje) })
     : prepHoje.exerciciosHoje;
   const controladorHabitos = criarControladorHabitos(db, hoje, habito ?? {});
 
@@ -179,6 +182,22 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   const main = document.createElement("main");
   root.appendChild(main);
 
+  // Treino começado e não finalizado: a primeira coisa da tela.
+  if (aberto?.emAndamento) {
+    const continuar = document.createElement("button");
+    continuar.type = "button";
+    continuar.className = "continuar-treino";
+    const titulo = document.createElement("strong");
+    titulo.textContent = `Continuar treino: ${obterDiaPorNumero(aberto.dia).titulo}`;
+    const detalhe = document.createElement("span");
+    detalhe.textContent = adaptacaoHoje.novidade
+      ? "O Noah mandou uma adaptação. Toque pra ver e aplicar."
+      : `${seriesDeHoje.filter((s) => s.tipoSerie !== "aquecimento").length} séries registradas. Toque pra voltar de onde parou.`;
+    continuar.append(titulo, detalhe);
+    continuar.addEventListener("click", () => onContinuarTreino?.(aberto.dia));
+    main.appendChild(continuar);
+  }
+
   main.appendChild(montarCardReadiness(readiness));
   main.appendChild(montarChipsHabitos(controladorHabitos));
 
@@ -196,8 +215,8 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   // sem registro pra hoje = não começado; registro com concluido:false =
   // começado mas não terminado; concluido:true = terminado.
   const registroDeHoje = ultimoDiaRegistrado?.data === hoje ? ultimoDiaRegistrado : null;
-  const sessaoConcluidaHoje = registroDeHoje?.concluido === true;
-  const sessaoIniciadaHoje = registroDeHoje != null && !sessaoConcluidaHoje;
+  const sessaoConcluidaHoje = aberto ? !aberto.emAndamento : registroDeHoje?.concluido === true;
+  const sessaoIniciadaHoje = !sessaoConcluidaHoje && (aberto != null || registroDeHoje != null);
   const statsHoje = calcularEstatisticasSessao(seriesDeHoje);
 
   const planoCard = document.createElement("section");

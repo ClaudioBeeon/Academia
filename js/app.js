@@ -3,6 +3,9 @@ import { openDatabase, get, put } from "./data/db.js";
 import { seedIfNeeded, trazerRevisoesDoRepositorio } from "./data/seed.js";
 import { carregarCacheDeChaves } from "./data/chavesApi.js";
 import { initAutoSync, enviarDadosPessoaisUmaVez, sincronizarTudo } from "./data/sync.js";
+import { treinoDeHoje } from "./engine/sessao.js";
+import { getTreinoAberto, getUltimoDiaRegistrado } from "./data/sequenciaSemanal.js";
+import { getFicha } from "./data/ficha.js";
 import { baixarAdaptacoes } from "./data/adaptacoes.js";
 import { montarIndicadorSync } from "./screens/indicadorSync.js";
 import { isConfigured as supabaseConfigurado, veioDoLinkDeNovaSenha, erroDoLinkDeLogin } from "./data/supabaseClient.js";
@@ -46,7 +49,7 @@ async function bootstrap() {
   observarTemaDoSistema();
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch((err) => {
+    registrarServiceWorker().catch((err) => {
       console.error("Falha ao registrar service worker:", err);
     });
   }
@@ -92,13 +95,18 @@ async function bootstrap() {
   // tela de treino/cardio em andamento.
   if (supabaseConfigurado()) {
     let ultimaSync = 0;
+    // Adaptação do Noah: baixa toda vez que o app volta, mesmo com envio pendente.
+    const buscarAdaptacao = () => baixarAdaptacoes(db, obterDataLocal())
+      .then((mudou) => {
+        if (!mudou) return;
+        window.dispatchEvent(new Event("adaptacao-mudou"));
+        if (abaEstaNaFrente()) renderTab(obterTabAtual());
+      })
+      .catch((err) => console.error("Falha ao baixar a adaptação do Noah:", err));
     const sincronizar = async ({ forcar = false } = {}) => {
+      buscarAdaptacao();
       if (!forcar && Date.now() - ultimaSync < 60 * 1000) return;
       ultimaSync = Date.now();
-      // Adaptação do Noah: baixa à parte, mesmo com envio pendente.
-      baixarAdaptacoes(db, obterDataLocal())
-        .then((mudou) => { if (mudou && abaEstaNaFrente()) renderTab(obterTabAtual()); })
-        .catch((err) => console.error("Falha ao baixar a adaptação do Noah:", err));
       const { recebidos } = await sincronizarTudo(db, {
         aposPull: () => trazerRevisoesDoRepositorio(db).catch((err) => console.error("Falha ao atualizar a ficha:", err)),
       });
@@ -123,11 +131,25 @@ async function bootstrap() {
   // meia-noite — não precisa de nenhum agendamento, só de ler a data local.
   const hoje = obterDataLocal();
   const [habitoHoje, checkinHoje, seriesDeHoje] = await Promise.all([getHabito(db, hoje), getCheckin(db, hoje), getSeriesDoDia(db, hoje)]);
-  const treinouHoje = seriesDeHoje.length > 0;
+  // "Como foi a sessão?" só depois de finalizar. O que ficou sem resposta
+  // ontem é perguntado hoje, antes de qualquer treino.
+  const aberto = treinoDeHoje({
+    seriesDeHoje, marcador: await getTreinoAberto(db), ficha: await getFicha(db),
+    registroSequencia: await getUltimoDiaRegistrado(db), hoje,
+  });
+  const treinouHoje = seriesDeHoje.length > 0 && !aberto?.emAndamento;
+  let checkinPendente = { data: hoje, checkin: checkinHoje, treinou: treinouHoje };
+  if (seriesDeHoje.length === 0) {
+    const ontem = obterDataLocal(-1);
+    const [checkinOntem, seriesDeOntem] = await Promise.all([getCheckin(db, ontem), getSeriesDoDia(db, ontem)]);
+    checkinPendente = { data: ontem, checkin: checkinOntem, treinou: seriesDeOntem.length > 0, deOntem: true };
+  }
   // Chegando pelo link do e-mail, a tela da senha nova é o que importa: o
   // popup por cima escondia ela (visto em 29/09/2026).
   if (veioDoLinkDeNovaSenha() || erroDoLinkDeLogin()) return;
-  montarPopupPerguntasDiarias(db, hoje, habitoHoje, checkinHoje, treinouHoje, {
+  montarPopupPerguntasDiarias(db, hoje, habitoHoje, checkinPendente.checkin, checkinPendente.treinou, {
+    dataCheckin: checkinPendente.data,
+    deOntem: checkinPendente.deOntem,
     // Sem isso, os chips de hábito e o readiness score na tela por trás do
     // popup ficavam com os valores de antes das respostas até a pessoa dar
     // reload — as respostas salvavam certinho no banco, só a tela que não
@@ -136,8 +158,31 @@ async function bootstrap() {
   }).catch((err) => console.error("Falha ao montar o popup de perguntas diárias:", err));
 }
 
-function obterDataLocal() {
+// Atualização sozinha: o PWA do iPhone fica dias aberto em segundo plano.
+// Procura versão nova toda vez que o app volta e recarrega quando ela assume,
+// nunca no meio de um treino ou cardio.
+async function registrarServiceWorker() {
+  const jaTinha = Boolean(navigator.serviceWorker.controller);
+  let pendente = false;
+  const recarregarSePuder = () => {
+    if (pendente && !document.querySelector(".tela-execucao, .tela-fila, .tela-cardio")) location.reload();
+  };
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!jaTinha) return;
+    pendente = true;
+    recarregarSePuder();
+  });
+  const registro = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    recarregarSePuder();
+    registro.update().catch(() => {});
+  });
+}
+
+function obterDataLocal(deslocamentoDias = 0) {
   const agora = new Date();
+  agora.setDate(agora.getDate() + deslocamentoDias);
   return `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, "0")}-${String(agora.getDate()).padStart(2, "0")}`;
 }
 
@@ -299,6 +344,11 @@ function renderShell(db, { abaInicial = "hoje" } = {}) {
             aoVoltar: () => renderTab("hoje", "voltar"),
           }), { direcao: "avancar" }),
           onComecarTreino: () => abrirSessao({
+            onVoltarParaHoje: () => renderTab("hoje", "voltar"),
+          }),
+          onContinuarTreino: (dia) => abrirSessao({
+            diaForcado: dia,
+            retomar: true,
             onVoltarParaHoje: () => renderTab("hoje", "voltar"),
           }),
           onAbrirDia: (numero) => abrirSessao({

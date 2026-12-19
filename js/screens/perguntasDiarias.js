@@ -21,10 +21,10 @@ import { registrarCheckin } from "../data/checkin.js";
 import { obterPerguntasPendentes, obterPerguntasCheckinPendentes } from "../engine/perguntasDiarias.js";
 import { animarSpring } from "../lib/spring.js";
 
-export async function montarPopupPerguntasDiarias(db, hoje, habitoHoje, checkinHoje, treinouHoje, { aoFechar } = {}) {
+export async function montarPopupPerguntasDiarias(db, hoje, habitoHoje, checkinHoje, treinouHoje, { aoFechar, dataCheckin = hoje, deOntem = false } = {}) {
   const pendentes = [
     ...obterPerguntasPendentes(habitoHoje).map((q) => ({ ...q, store: "habitos" })),
-    ...obterPerguntasCheckinPendentes(checkinHoje, treinouHoje).map((q) => ({ ...q, store: "checkin" })),
+    ...obterPerguntasCheckinPendentes(checkinHoje, treinouHoje).map((q) => ({ ...q, store: "checkin", pergunta: deOntem ? q.pergunta.replace(/de hoje| hoje/, " de ontem") : q.pergunta })),
   ];
   if (pendentes.length === 0) return null;
 
@@ -80,7 +80,7 @@ export async function montarPopupPerguntasDiarias(db, hoje, habitoHoje, checkinH
         const patch = { [questao.campo]: opcao.valor };
         if (questao.recorrenciaHoras) patch[`${questao.campo}RespondidaEm`] = Date.now();
         if (questao.store === "checkin") {
-          await registrarCheckin(db, hoje, patch);
+          await registrarCheckin(db, dataCheckin, patch);
         } else {
           await registrarHabito(db, hoje, patch);
         }

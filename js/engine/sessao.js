@@ -52,3 +52,25 @@ export function formatarDuracaoSessao(segundosTotais) {
   const seg = String(s % 60).padStart(2, "0");
   return horas > 0 ? `${horas}:${String(min).padStart(2, "0")}:${seg}` : `${String(min).padStart(2, "0")}:${seg}`;
 }
+
+// Que treino é o de hoje, pelo que já foi registrado — vale também pro dia
+// aberto pela lista, fora da rotação. `marcador` é o que a tela do treino
+// grava ({ data, dia, finalizado }); sem ele, o dia sai dos próprios
+// exercícios feitos. Sem série hoje, devolve null.
+export function treinoDeHoje({ seriesDeHoje = [], marcador = null, ficha = null, registroSequencia = null, hoje }) {
+  if (seriesDeHoje.length === 0) return null;
+  const feitos = new Set(seriesDeHoje.map((s) => s.exercicioId));
+  const doMarcador = marcador?.data === hoje ? marcador : null;
+  let dia = doMarcador?.dia ?? null;
+  if (dia == null) {
+    let melhor = 0;
+    for (const d of ficha?.dias ?? []) {
+      const n = d.exercicios.filter((p) => feitos.has(p.exercicioId)).length;
+      if (n > melhor) { melhor = n; dia = d.numero; }
+    }
+  }
+  if (dia == null) return null;
+  const concluidoNaRotacao = registroSequencia?.data === hoje && registroSequencia.concluido === true && registroSequencia.dia === dia;
+  const ultima = [...seriesDeHoje].sort((a, b) => (a.registradaEm ?? 0) - (b.registradaEm ?? 0)).at(-1);
+  return { dia, emAndamento: !(doMarcador?.finalizado || concluidoNaRotacao), exercicioId: ultima.exercicioId };
+}

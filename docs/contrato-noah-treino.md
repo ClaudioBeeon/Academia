@@ -114,6 +114,7 @@ Quando faltar um exercício no catálogo, grave uma linha em `sync_records` com 
 | `cargaSugerida` | não | `kg` de 0 a 500 e `texto`. Aparece como "sugestão" só enquanto não houver série registrada; **nunca vira série feita** |
 | `prescricaoPadrao` | não | usada quando o exercício entra fora da ficha. `tempo` (opcional) é o ritmo: "2s subindo · 3s descendo" ou, em salto, uma frase curta |
 
+- Não escreva "X% do seu exercício Y" se não houver série de Y no histórico. Sem registro, mande a carga mínima (na barra, 20 kg) e diga que é um começo.
 - Cadastre primeiro o exercício e depois a adaptação que usa o id dele.
 - Registro com erro é ignorado inteiro. HTML e endereço de imagem não são aceitos.
 - `deleted: true` tira o exercício do app, a não ser que ele já tenha série registrada.
@@ -121,11 +122,23 @@ Quando faltar um exercício no catálogo, grave uma linha em `sync_records` com 
 
 ### Imagem do exercício
 
-Suba o arquivo no bucket `exercicio-imagens` com o nome `<exercicioId>-<milissegundos>.webp` (exemplo: `pogo_com_peso-1798400000000.webp`). O app liga a imagem sozinho na próxima abertura; se houver mais de uma, vale a mais nova. Serve também para os exercícios do catálogo.
+Grave a imagem em texto na mesma tabela, e o app a coloca no bucket com a conta do dono. Não precisa de chave, senha nem acesso ao storage.
+
+| coluna | valor |
+|---|---|
+| `store_name` | `imagensNoah` |
+| `record_key` | o `exercicioId` (do catálogo ou de `exerciciosNoah`) |
+| `data` | `{ "webpBase64": "UklGR..." }` |
+| `deleted` | `false` |
+| `updated_at` | **sempre a hora de agora**: é ela que diz ao app que a imagem é nova |
+
+- Só WebP, até 400 KB (as do app têm uns 35 KB). O base64 pode vir com ou sem `data:image/webp;base64,`.
+- Uma linha por exercício. Pra trocar a imagem, grave de novo na mesma linha.
+- O app sobe a imagem na próxima vez que for aberto com internet.
 
 ## Pode e não pode
 
-Pode: cadastrar, corrigir e tirar exercício em `exerciciosNoah`; subir imagem de exercício; gravar, corrigir e cancelar a adaptação de hoje ou de um dia futuro; continuar gravando observação (`observacoesTreino`), hábito, cardio e série confirmada como antes.
+Pode: cadastrar, corrigir e tirar exercício em `exerciciosNoah`; mandar imagem de exercício em `imagensNoah`; gravar, corrigir e cancelar a adaptação de hoje ou de um dia futuro; continuar gravando observação (`observacoesTreino`), hábito, cardio e série confirmada como antes.
 
 Não pode: escrever em `ficha`, `protocolo`, `exercicios` ou `perfil`; apagar ou alterar séries já registradas; usar `exercicioId` que não está na tabela do fim nem foi cadastrado em `exerciciosNoah`; adaptar dia que já passou.
 

@@ -36,6 +36,10 @@ const INTERVALO_FLUSH_MS = 30000;
 // é editado no aparelho — mandar de volta seria só eco.
 const STORES_EXCLUIDAS_DO_SYNC = new Set(["syncOutbox", "config", "recadosPersonal", "adaptacoesTreino"]);
 
+// O que o Noah escreve é conferido antes de entrar no aparelho: cada um tem o
+// seu download (js/data/adaptacoes.js, exerciciosNoah.js, imagensNoah.js).
+const STORES_COM_DOWNLOAD_PROPRIO = new Set(["adaptacoesTreino", "exerciciosNoah", "imagensNoah"]);
+
 export function ehStoreNumerica(storeName) {
   return STORES_COM_CHAVE_NUMERICA.includes(storeName);
 }
@@ -187,10 +191,7 @@ export async function pullFromSupabase(db, deps = {}) {
   let recebidos = 0;
   await withHooksSuspended(async () => {
     for (const linha of linhas) {
-      // Adaptação do Noah tem download próprio (js/data/adaptacoes.js).
-      if (linha.store_name === "adaptacoesTreino") continue;
-      // Exercícios do Noah são conferidos antes (js/data/exerciciosNoah.js).
-      if (linha.store_name === "exerciciosNoah") continue;
+      if (STORES_COM_DOWNLOAD_PROPRIO.has(linha.store_name)) continue;
       const chave = converterChave(linha.store_name, linha.record_key);
       if (linha.deleted) {
         await del(db, linha.store_name, chave).catch(() => {});

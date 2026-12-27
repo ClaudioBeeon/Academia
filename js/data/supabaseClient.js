@@ -229,6 +229,14 @@ export async function subirImagemExercicio(exercicioId, arquivo) {
   return data.publicUrl;
 }
 
+// Sobe um arquivo com o nome já pronto (imagens do Noah, js/data/imagensNoah.js).
+export async function subirArquivoDeImagem(nome, blob) {
+  const client = await getClient();
+  if (!client) throw new Error("Sem conexão com o Supabase.");
+  const { error } = await client.storage.from(BUCKET_IMAGENS_EXERCICIO).upload(nome, blob, { upsert: true, contentType: blob.type });
+  if (error) throw error;
+}
+
 // Todas as imagens do bucket, com a URL pública de cada uma. Lista vazia sem
 // login (ou sem rede) — quem chama trata como "nada pra religar".
 export async function listarImagensExercicio() {

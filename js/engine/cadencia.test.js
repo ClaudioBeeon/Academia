@@ -191,3 +191,13 @@ test("fasesDaCadencia inclui a pausa embaixo no fim do ciclo", () => {
   const fases = fasesDaCadencia({ concentrica: 2, pausaTopo: 0, excentrica: 3, pausaBase: 2 });
   assert.deepEqual(fases.map((f) => f.chave), ["concentrica", "excentrica", "pausaBase"]);
 });
+
+test("salto, explosivo e isometria mostram a frase, não o ritmo de 2s/3s", async () => {
+  const { ritmoEmPalavras } = await import("./cadencia.js");
+  const ex = (prescricao) => ({ prescricao });
+  assert.equal(ritmoEmPalavras(ex({ potencia: true, tempo: "gira rápido · volta devagar" })), "gira rápido · volta devagar");
+  assert.equal(ritmoEmPalavras(ex({ potencia: true })), "o mais rápido possível");
+  assert.equal(ritmoEmPalavras(ex({ tempo: "isometria — segure parado" })), "isometria — segure parado");
+  assert.equal(ritmoEmPalavras(ex({ tempo: "2s subindo · 3s descendo" })), null);
+  assert.equal(ritmoEmPalavras(ex({})), null);
+});

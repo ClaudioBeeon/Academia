@@ -7,6 +7,7 @@ import { treinoDeHoje } from "./engine/sessao.js";
 import { getTreinoAberto, getUltimoDiaRegistrado } from "./data/sequenciaSemanal.js";
 import { getFicha } from "./data/ficha.js";
 import { baixarAdaptacoes } from "./data/adaptacoes.js";
+import { baixarExerciciosNoah } from "./data/exerciciosNoah.js";
 import { montarIndicadorSync } from "./screens/indicadorSync.js";
 import { isConfigured as supabaseConfigurado, veioDoLinkDeNovaSenha, erroDoLinkDeLogin } from "./data/supabaseClient.js";
 import { getHabito } from "./data/habitos.js";
@@ -96,7 +97,14 @@ async function bootstrap() {
   if (supabaseConfigurado()) {
     let ultimaSync = 0;
     // Adaptação do Noah: baixa toda vez que o app volta, mesmo com envio pendente.
-    const buscarAdaptacao = () => baixarAdaptacoes(db, obterDataLocal())
+    // Os exercícios dele vêm antes: a adaptação pode usar um que acabou de chegar.
+    const buscarAdaptacao = () => baixarExerciciosNoah(db)
+      .then(async (mudou) => {
+        if (mudou) await religarImagensExercicios(db);
+        return mudou;
+      })
+      .catch((err) => { console.error("Falha ao baixar exercícios do Noah:", err); return false; })
+      .then(async (exerciciosMudaram) => (await baixarAdaptacoes(db, obterDataLocal())) || exerciciosMudaram)
       .then((mudou) => {
         if (!mudou) return;
         window.dispatchEvent(new Event("adaptacao-mudou"));

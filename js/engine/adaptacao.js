@@ -75,7 +75,7 @@ export function aplicarAdaptacao({ exerciciosBase, todosExercicios, adaptacao, f
       if (original && (seriesFeitas.get(item.exercicioId) ?? 0) >= (original.seriesAlvo ?? 3)) {
         return { ...original, mantidoDaFicha: true };
       }
-      const { corte, opcional, ...heranca } = baseIds.get(item.exercicioId)?.prescricao ?? daFicha.get(item.exercicioId) ?? {};
+      const { corte, opcional, ...heranca } = baseIds.get(item.exercicioId)?.prescricao ?? daFicha.get(item.exercicioId) ?? exercicio.prescricaoPadrao ?? {};
       return {
         ...exercicio,
         seriesAlvo: item.series,

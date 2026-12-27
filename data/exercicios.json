@@ -1,6 +1,6 @@
 {
-  "versao": "1.7",
-  "dataAtualizacao": "2026-09-29",
+  "versao": "1.8",
+  "dataAtualizacao": "2026-12-27",
   "baseadoEm": "seções 6, 7, 8, 20 da pesquisa + auditoria 2026-08-23 (lacunas de deltoide posterior, posterior de coxa, antebraço e 3º bíceps) + alternativas de ombro/tríceps 2026-08-26 (elevação lateral e tríceps só tinham 1 opção cada além da prescrita) + expansão geral 2026-08-26 (glúteo, panturrilha, antebraço e abdômen tinham só 1-2 opções cada — 'Trocar exercício' precisa de alternativa de verdade em todo grupo) + auditoria científica 2026-09-24 (mapeamentos de músculo corrigidos: leg press e agachamento não treinam posterior de coxa — Kubo 2019; remadas creditam deltoide posterior; desenvolvimento/elevação frontal são deltoide anterior; mesa flexora deitada não é posição alongada — Maeo 2021; + cadeira flexora sentada e rosca inclinada) + impulsão para vôlei 2026-09-26 (box jump e agachamento com salto no Smith; força pesada + pliometria rende mais salto que cada um sozinho — Pagaduan 2020, Cormier 2020)",
   "exercicios": [
     {
@@ -857,6 +857,132 @@
       "incrementoMinimo_kg": 0,
       "fatorVolume": 0.5,
       "observacoesExecucao": "Segura duas anilhas lisas juntas, com o lado liso pra fora, só com a ponta dos dedos e o polegar. Braço esticado ao lado do corpo. Conta os segundos."
+    },
+    {
+      "id": "pogo_com_peso",
+      "nome": "Pogo com peso",
+      "musculoPrimario": "panturrilha",
+      "musculosSecundarios": [],
+      "tipo": "potencia",
+      "equipamento": "halteres",
+      "cargaAlongada": false,
+      "incrementoMinimo_kg": 2.5,
+      "fatorVolume": 0,
+      "observacoesExecucao": "Um halter em cada mão, braços ao lado do corpo. Saltinhos curtos e rápidos só na ponta dos pés, joelhos quase retos, sem o calcanhar bater no chão. A carga é a de cada halter.",
+      "cargaSugerida": {
+        "kg": 5,
+        "texto": "5 kg em cada mão pra começar. Sobe pra 7,5 kg quando os saltinhos continuarem rápidos e baixos, sem o calcanhar bater no chão."
+      },
+      "prescricaoPadrao": {
+        "series": 3,
+        "repeticoes": {
+          "min": 10,
+          "max": 10
+        },
+        "rirAlvo": 4,
+        "descansoSegundos": 60,
+        "falhaNaUltimaSerie": false,
+        "potencia": true,
+        "tempo": "saltinhos curtos e rápidos, sem parar"
+      }
+    },
+    {
+      "id": "depth_jump_com_peso",
+      "nome": "Depth jump com peso",
+      "musculoPrimario": "quadriceps",
+      "musculosSecundarios": [
+        {
+          "musculo": "gluteo",
+          "contribuicao": 0.5
+        },
+        {
+          "musculo": "panturrilha",
+          "contribuicao": 0.5
+        }
+      ],
+      "tipo": "potencia",
+      "equipamento": "halteres",
+      "cargaAlongada": false,
+      "incrementoMinimo_kg": 2.5,
+      "fatorVolume": 0,
+      "observacoesExecucao": "Precisa de um apoio firme e baixo, de uns 30 cm. Um halter em cada mão: desce do apoio, toca o chão e salta na hora o mais alto que der, aterrissando suave. Se o salto ficar lento ou a aterrissagem pesada, tira o peso. A carga é a de cada halter.",
+      "cargaSugerida": {
+        "kg": 5,
+        "texto": "5 kg em cada mão pra começar, no máximo 7,5 kg. Se o salto ficar lento ou a aterrissagem pesada, volta pra sem peso."
+      },
+      "prescricaoPadrao": {
+        "series": 3,
+        "repeticoes": {
+          "min": 3,
+          "max": 3
+        },
+        "rirAlvo": 4,
+        "descansoSegundos": 120,
+        "falhaNaUltimaSerie": false,
+        "potencia": true,
+        "tempo": "toca o chão e salta na hora"
+      }
+    },
+    {
+      "id": "pinned_squat",
+      "nome": "Pinned squat (agachamento saindo dos pinos)",
+      "musculoPrimario": "quadriceps",
+      "musculosSecundarios": [
+        {
+          "musculo": "gluteo",
+          "contribuicao": 0.5
+        }
+      ],
+      "tipo": "composto_pesado",
+      "equipamento": "barra",
+      "cargaAlongada": false,
+      "incrementoMinimo_kg": 2.5,
+      "observacoesExecucao": "Dentro do rack, com a barra apoiada nos pinos de segurança na altura de baixo do agachamento. Entra embaixo da barra, trava o tronco e empurra pra cima sem embalo. Volta a barra pros pinos com controle e para antes de cada repetição.",
+      "cargaSugerida": {
+        "percentualDe": {
+          "exercicioId": "agachamento_livre_barra",
+          "nome": "agachamento livre",
+          "percentual": 60
+        },
+        "texto": "Cerca de 60% do seu agachamento livre, com umas 2 repetições sobrando. Sobe 2,5 a 5 kg por semana se sair rápido do pino."
+      },
+      "prescricaoPadrao": {
+        "series": 4,
+        "repeticoes": {
+          "min": 3,
+          "max": 5
+        },
+        "rirAlvo": 2,
+        "descansoSegundos": 150,
+        "falhaNaUltimaSerie": false,
+        "tempo": "1s subindo · 2s descendo · 1s de pausa embaixo"
+      }
+    },
+    {
+      "id": "nordic_curl",
+      "nome": "Nordic curl",
+      "musculoPrimario": "posterior_coxa",
+      "musculosSecundarios": [],
+      "tipo": "isolador",
+      "equipamento": "peso_corporal",
+      "cargaAlongada": true,
+      "incrementoMinimo_kg": 0,
+      "observacoesExecucao": "Ajoelhado num banco, com os tornozelos bem presos. Desce o tronco devagar em linha reta, segurando com a parte de trás das coxas. Se não aguentar a descida inteira, desce até onde der e empurra com as mãos pra voltar.",
+      "cargaSugerida": {
+        "kg": 0,
+        "texto": "Sem peso, só descidas controladas. Se não aguentar a descida inteira, desce até onde der e empurra com as mãos pra voltar."
+      },
+      "prescricaoPadrao": {
+        "series": 2,
+        "repeticoes": {
+          "min": 6,
+          "max": 6
+        },
+        "rirAlvo": 2,
+        "descansoSegundos": 90,
+        "falhaNaUltimaSerie": false,
+        "tempo": "1s subindo · 4s descendo"
+      }
     }
   ]
 }

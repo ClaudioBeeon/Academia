@@ -1,5 +1,5 @@
 // sw.js
-const CACHE_NAME = "app-treino-shell-v103";
+const CACHE_NAME = "app-treino-shell-v104";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -93,6 +93,8 @@ const APP_SHELL = [
   "./js/engine/personal.js",
   "./js/engine/adaptacao.js",
   "./js/data/adaptacoes.js",
+  "./js/data/exerciciosNoah.js",
+  "./js/engine/exercicioNoah.js",
   "./js/data/recadosPersonal.js",
   "./js/screens/resultadoSerie.js",
   "./js/screens/volei.js",

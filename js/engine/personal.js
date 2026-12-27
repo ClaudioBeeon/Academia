@@ -32,7 +32,13 @@ export function montarOrientacaoPersonal({ sugestao, cfg, totalSeries, prescrica
   const itens = [];
   const potencia = Boolean(prescricao?.potencia);
 
-  if (potencia) {
+  if (sugestao?.inicial) {
+    itens.push({
+      titulo: "Carga pra começar",
+      destaque: sugestao.carga > 0 ? `${kg(sugestao.carga)} (sugestão)` : "Sugestão",
+      texto: sugestao.motivo,
+    });
+  } else if (potencia) {
     itens.push({
       titulo: "Carga de hoje",
       destaque: sugestao?.carga > 0 ? kg(sugestao.carga) : null,

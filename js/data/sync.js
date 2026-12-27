@@ -189,6 +189,8 @@ export async function pullFromSupabase(db, deps = {}) {
     for (const linha of linhas) {
       // Adaptação do Noah tem download próprio (js/data/adaptacoes.js).
       if (linha.store_name === "adaptacoesTreino") continue;
+      // Exercícios do Noah são conferidos antes (js/data/exerciciosNoah.js).
+      if (linha.store_name === "exerciciosNoah") continue;
       const chave = converterChave(linha.store_name, linha.record_key);
       if (linha.deleted) {
         await del(db, linha.store_name, chave).catch(() => {});

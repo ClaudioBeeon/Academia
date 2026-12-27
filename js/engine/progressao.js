@@ -136,6 +136,27 @@ export function sugerirProximaCarga({ historicoSessoes = [], faixaMin, faixaMax,
   };
 }
 
+// Primeira vez num exercício que veio com carga sugerida (catálogo ou Noah):
+// é só o ponto de partida da tela, nada disso é gravado como série feita.
+// `percentualDe` depende de outro exercício (ex.: 60% do agachamento livre) —
+// sem registro dele, devolve carga null e a tela cai no padrão (barra vazia).
+export function cargaInicialSugerida({ cargaSugerida, sessoesReferencia = [], incremento }) {
+  if (!cargaSugerida) return null;
+  const { percentualDe } = cargaSugerida;
+  const texto = cargaSugerida.texto ? ` ${cargaSugerida.texto}` : "";
+  if (!percentualDe) return { carga: cargaSugerida.kg, motivo: `Sugestão pra começar.${texto}` };
+
+  const referencia = sessoesReferencia.find((s) => seriesDeTrabalho(s).length > 0);
+  if (!referencia) {
+    return { carga: null, motivo: `Sugestão pra começar.${texto} Você ainda não tem ${percentualDe.nome} registrado, então comece leve e ajuste.` };
+  }
+  const base = cargaBase(referencia);
+  return {
+    carga: arredondarParaIncremento((base * percentualDe.percentual) / 100, incremento),
+    motivo: `Sugestão pra começar: ${percentualDe.percentual}% dos ${kg(base)} kg do seu ${percentualDe.nome}.${texto}`,
+  };
+}
+
 // Capacidade estimada da série: reps feitas + reps que ainda sobravam.
 // Base comum para comparar desempenho entre séries/sessões e checar se o
 // RIR declarado é coerente.

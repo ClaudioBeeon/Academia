@@ -2,7 +2,7 @@
 import { registrarSerie, getSeriesDoExercicioNaData, getHistoricoCompletoDoExercicio, atualizarSerie, excluirSerie } from "../data/historico.js";
 import { getNotaExercicio, salvarNotaExercicio, getUltimaNotaAnterior } from "../data/notasExercicio.js";
 import { sugerirSubstitutos } from "../engine/substituicao.js";
-import { sugerirProximaCarga } from "../engine/progressao.js";
+import { sugerirProximaCarga, cargaInicialSugerida } from "../engine/progressao.js";
 import { validarRir } from "../engine/rir.js";
 import { perguntarResultadoSerie, perguntarExercicioInteiro, perguntarEdicaoSerie, perguntarMiniSerie } from "./resultadoSerie.js";
 import { ehSerieDeTrabalho, ehSerieExtra } from "../engine/volume.js";
@@ -15,7 +15,7 @@ import { detectarPRs } from "../engine/recordes.js";
 import { criarCronometro } from "./timer.js";
 import { montarTelaSerieCheia } from "./telaSerieCheia.js";
 import { abrirEditorCadencia } from "./editorCadencia.js";
-import { cadenciaDoExercicio, textoDaCadencia } from "../engine/cadencia.js";
+import { cadenciaDoExercicio, textoDaCadencia, ritmoEmPalavras } from "../engine/cadencia.js";
 import { getAjusteCadencia, salvarAjusteCadencia, limparAjusteCadencia } from "../data/ajustesCadencia.js";
 import { animarDetails } from "../lib/detailsAnimado.js";
 import { abrirSubstituirExercicio } from "./substituirExercicio.js";
@@ -189,6 +189,17 @@ export async function montarTelaExecucao(db, contexto, callbacks) {
       repsAlvo: cfg.repsMax,
       motivo: "Explosivo: toda repetição no máximo de velocidade. Não é pra ficar pesado — pare a série se a velocidade (ou a altura do salto) cair.",
     });
+  }
+
+  // Sem histórico pra calcular: usa a carga sugerida do exercício, se houver.
+  if (sessoesNormais.length === 0 && exercicio.cargaSugerida) {
+    const referenciaId = exercicio.cargaSugerida.percentualDe?.exercicioId;
+    const inicial = cargaInicialSugerida({
+      cargaSugerida: exercicio.cargaSugerida,
+      sessoesReferencia: referenciaId ? agruparSessoesAnteriores(await getHistoricoCompletoDoExercicio(db, referenciaId), hoje) : [],
+      incremento: incrementoCarga,
+    });
+    Object.assign(sugestao, { acao: "primeira_vez", ...inicial, inicial: true });
   }
 
   // Dia adaptado pelo Noah: quem manda é a carga dele. Exercício trocado na
@@ -569,7 +580,10 @@ export async function montarTelaExecucao(db, contexto, callbacks) {
 
   function renderizarRitmo() {
     ritmoEl.innerHTML = `<span class="rot">Ritmo</span><span class="txt"></span><span class="editar">Ajustar</span>`;
-    ritmoEl.querySelector(".txt").textContent = textoDaCadencia(cadenciaAtual);
+    const emPalavras = temAjuste ? null : ritmoEmPalavras(exercicio);
+    ritmoEl.querySelector(".txt").textContent = emPalavras ?? textoDaCadencia(cadenciaAtual);
+    ritmoEl.querySelector(".editar").hidden = Boolean(emPalavras);
+    ritmoEl.disabled = Boolean(emPalavras);
     ritmoEl.classList.toggle("ajustado", temAjuste);
   }
   renderizarRitmo();
@@ -842,7 +856,7 @@ export async function montarTelaExecucao(db, contexto, callbacks) {
       const alvo = document.createElement("span");
       alvo.innerHTML = exercicio.prescricao?.potencia
         ? `Alvo <b>${cfg.repsMax}</b> repetições por série, todas no máximo, com <b>${cfg.descansoSegundos} s</b> de pausa.`
-        : `Alvo <b>${cfg.repsMin}–${cfg.repsMax}</b> reps, parando com <b>${formatarNumero(cfg.rirAlvo)}</b> sobrando.`;
+        : `Alvo <b>${cfg.repsMin === cfg.repsMax ? cfg.repsMax : `${cfg.repsMin}–${cfg.repsMax}`}</b> reps, parando com <b>${formatarNumero(cfg.rirAlvo)}</b> sobrando.`;
       notaEl.appendChild(alvo);
       // Rampa de aquecimento pra todo composto que não usa barra (barra já
       // tem a escada completa no painel "Ferramentas").

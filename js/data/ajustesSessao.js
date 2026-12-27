@@ -126,7 +126,9 @@ export function aplicarAjustesSessaoDoDia(exerciciosHoje, todosExercicios, subst
   for (const id of extras) {
     if (lista.some((e) => e.id === id)) continue;
     const exercicio = todosExercicios.find((e) => e.id === id);
-    if (exercicio) lista.push({ ...exercicio, seriesAlvo: 3, extraDoDia: true });
+    if (!exercicio) continue;
+    const padrao = exercicio.prescricaoPadrao;
+    lista.push({ ...exercicio, ...(padrao ? { prescricao: padrao } : {}), seriesAlvo: padrao?.series ?? 3, extraDoDia: true });
   }
 
   for (const [idA, idB] of supersets) {

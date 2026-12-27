@@ -65,7 +65,7 @@ Use upsert com conflito em `user_id,store_name,record_key`. Só existe uma adapt
 | `diaFicha` | não | 1 a 5. Qual dia da ficha é este treino (título e rotação). Sem o campo, fica o dia que o app já escolheria |
 | `semCardio` | não | `true` esconde o cardio prescrito |
 | `exercicios` | sim | os exercícios de hoje, na ordem de fazer. **O que não estiver na lista fica fora** |
-| `exercicioId` | sim | um id da tabela do fim; não repita |
+| `exercicioId` | sim | um id da tabela do fim ou de `exerciciosNoah`; não repita |
 | `series` | sim | inteiro de 1 a 8 |
 | `repsMin`, `repsMax` | sim | inteiros, `repsMin` ≤ `repsMax` |
 | `cargaKg` | não | número de 0 a 500, entra exatamente como escrito. Sem o campo, o app usa a carga normal, então **sempre mande a carga** num treino leve |
@@ -83,11 +83,51 @@ Item inválido é ignorado e o app mostra o id que não entendeu.
 - Vale só para a data da chave. A ficha não muda.
 - Baixada uma vez, funciona sem internet.
 
+## Cadastrar exercício novo
+
+Quando faltar um exercício no catálogo, grave uma linha em `sync_records` com `store_name` = `exerciciosNoah` e `record_key` = o id novo. Mesmo upsert da adaptação, sempre com `updated_at` de agora.
+
+```json
+{
+  "nome": "Salto lateral no banco",
+  "musculoPrimario": "quadriceps",
+  "musculosSecundarios": [{ "musculo": "gluteo", "contribuicao": 0.5 }],
+  "tipo": "potencia",
+  "equipamento": "peso_corporal",
+  "incrementoMinimo_kg": 0,
+  "observacoesExecucao": "Como fazer, em português simples.",
+  "cargaSugerida": { "kg": 0, "texto": "Sem peso pra começar." },
+  "prescricaoPadrao": { "series": 3, "repsMin": 3, "repsMax": 5, "rirAlvo": 4, "descansoSegundos": 90 }
+}
+```
+
+| campo | obrigatório | regra |
+|---|---|---|
+| `record_key` | sim | letras minúsculas sem acento, números e `_`, até 60. **Não pode ser um id da tabela do fim** |
+| `nome` | sim | 3 a 80 letras |
+| `musculoPrimario` | sim | `peito`, `costas`, `ombro_anterior`, `ombro`, `deltoide_posterior`, `biceps`, `triceps`, `antebraco`, `quadriceps`, `posterior_coxa`, `gluteo`, `panturrilha` ou `abdomen` |
+| `musculosSecundarios` | não | mesmos músculos, `contribuicao` de 0 a 1 |
+| `tipo` | sim | `composto_pesado`, `composto_moderado`, `maquina`, `isolador` ou `potencia` (salto e explosão: não conta como volume) |
+| `equipamento` | sim | `halteres`, `barra`, `maquina`, `cabos_polias` ou `peso_corporal` |
+| `incrementoMinimo_kg` | sim | 0 a 20; 0 quando não tem peso |
+| `observacoesExecucao` | não | como fazer, até 600 letras |
+| `cargaSugerida` | não | `kg` de 0 a 500 e `texto`. Aparece como "sugestão" só enquanto não houver série registrada; **nunca vira série feita** |
+| `prescricaoPadrao` | não | usada quando o exercício entra fora da ficha. `tempo` (opcional) é o ritmo: "2s subindo · 3s descendo" ou, em salto, uma frase curta |
+
+- Cadastre primeiro o exercício e depois a adaptação que usa o id dele.
+- Registro com erro é ignorado inteiro. HTML e endereço de imagem não são aceitos.
+- `deleted: true` tira o exercício do app, a não ser que ele já tenha série registrada.
+- Id que já existe no catálogo do app é ignorado: o catálogo ganha.
+
+### Imagem do exercício
+
+Suba o arquivo no bucket `exercicio-imagens` com o nome `<exercicioId>-<milissegundos>.webp` (exemplo: `pogo_com_peso-1798400000000.webp`). O app liga a imagem sozinho na próxima abertura; se houver mais de uma, vale a mais nova. Serve também para os exercícios do catálogo.
+
 ## Pode e não pode
 
-Pode: gravar, corrigir e cancelar a adaptação de hoje ou de um dia futuro; continuar gravando observação (`observacoesTreino`), hábito, cardio e série confirmada como antes.
+Pode: cadastrar, corrigir e tirar exercício em `exerciciosNoah`; subir imagem de exercício; gravar, corrigir e cancelar a adaptação de hoje ou de um dia futuro; continuar gravando observação (`observacoesTreino`), hábito, cardio e série confirmada como antes.
 
-Não pode: escrever em `ficha`, `protocolo`, `exercicios` ou `perfil`; apagar ou alterar séries já registradas; inventar `exercicioId`; adaptar dia que já passou.
+Não pode: escrever em `ficha`, `protocolo`, `exercicios` ou `perfil`; apagar ou alterar séries já registradas; usar `exercicioId` que não está na tabela do fim nem foi cadastrado em `exerciciosNoah`; adaptar dia que já passou.
 
 Se registrar uma série confirmada num treino adaptado, inclua `"adaptado": true` no `data` da série. Em qualquer gravação, atualize também o `updated_at`, ou o app não baixa a mudança.
 
@@ -156,6 +196,10 @@ A observação do dia **não muda o treino**. Para mudar o treino, use `adaptaco
 | `panturrilha_sentado_maquina` | Panturrilha sentado na máquina | — |
 | `passada_halteres` | Passada com halteres (afundo caminhando) | — |
 | `prancha_isometrica` | Prancha isométrica | — |
+| `pogo_com_peso` | Pogo com peso (carga de cada halter) | — |
+| `depth_jump_com_peso` | Depth jump com peso (carga de cada halter) | — |
+| `pinned_squat` | Pinned squat (agachamento saindo dos pinos) | — |
+| `nordic_curl` | Nordic curl | — |
 | `remada_cavalinho_tbar` | Remada cavalinho (T-bar) | — |
 | `remada_curvada_barra` | Remada curvada com barra | — |
 | `rosca_alternada_halteres` | Rosca alternada com halteres | — |

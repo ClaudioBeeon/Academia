@@ -153,6 +153,16 @@ export function cadenciaDoExercicio(exercicio, ajusteDoUsuario = null) {
   return normalizarCadencia({ ...daFicha, ...(ajusteDoUsuario ?? {}) });
 }
 
+// Salto, giro explosivo e isometria não têm subida e descida contadas: a tela
+// mostra a frase da prescrição em vez do ritmo padrão (2s/3s), que mandaria
+// fazer um salto devagar. Devolve null quando o ritmo em segundos vale.
+export function ritmoEmPalavras(exercicio) {
+  const { potencia, tempo } = exercicio?.prescricao ?? {};
+  if (exercicio?.cadencia || interpretarTempo(tempo)) return null;
+  if (potencia) return tempo || "o mais rápido possível";
+  return /isometria/i.test(tempo ?? "") ? tempo : null;
+}
+
 // Regenera a prosa a partir dos números, pra tela nunca mostrar um texto que
 // contradiz o que a bolinha está fazendo.
 export function textoDaCadencia(cadencia) {

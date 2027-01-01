@@ -1,9 +1,12 @@
 {
   "versao": "1.1",
-  "dataAtualizacao": "2026-09-24",
+  "dataAtualizacao": "2027-01-01",
+  "revisao": "2027-01-01",
   "baseadoEm": "base-cientifica-hipertrofia-forca.md (documento completo, especialmente seções 21 e 22) + auditoria 2026-08-23",
 
   "notaDaAuditoria": "A partir da versão 1.1 os exercícios da sessão vêm de data/ficha.json (ficha prescrita), não do gerador automático. O gerador segue como fallback. As faixas abaixo continuam valendo para os alertas de volume — e três delas foram corrigidas: glúteo, panturrilha e abdômen estavam na faixa 'padrão' (10-16 séries) quando são manutenção deliberada, o que fazia o app tratá-los como deficientes sem que ninguém tivesse decidido isso.",
+
+  "notaDaRevisao20270101": "Semana de 4 treinos (60 séries). O peito fica como único priorizado, com alvo de 11 a 17 séries (11 na semana 1, 14 nas outras, 17 se travar). Bíceps e deltoide posterior passam pra secundário e quadríceps segue nele, com alvo a partir de 5 séries. Panturrilha e abdômen mantêm com 2.",
 
   "notaDaAuditoria20260924": "Auditoria científica de 2026-09-24. (1) As faixas são em séries FRACIONADAS (indireta = 0,5, calculada pelo catálogo na leitura) e agora a cobertura conta assim — antes contava só diretas e acusava bíceps/deltoide posterior/tríceps abaixo do alvo por construção. (2) Nova categoria 'secundário' (ombro lateral, tríceps, quadríceps, posterior de coxa): músculos que você quer desenvolver sem priorizar, com faixa 6–12 — a partir de 4 séries/semana já há ganho e entre 5 e 10 está a melhor relação estímulo/série (Pelland 2026). (3) Manutenção 3–9 (Bickel 2011: ~1/3 do volume mantém a massa em jovens). (4) Deltoide posterior: alvo mínimo 8 — é músculo pequeno, 6 séries diretas + remadas fecham ~9. (5) Gatilho de deload corrigido: 'RIR subindo com a mesma carga' é sinal de que você ficou mais forte, não de fadiga. (6) O ponto de ~11 séries fracionadas por sessão de Remmert 2025 é preprint e, segundo os próprios autores, NÃO é teto.",
 
@@ -15,11 +18,11 @@
 
   "volumeSemanalPorFase": {
     "definicao": {
-      "obs": "fase atual do usuário. Prioridade 1 = gordura abdominal (déficit calórico), prioridades de treino = peito E bíceps (confirmadas pelo usuário em 2026-08-23), mais correção postural de ombros e pescoço pra frente. Peito e bíceps priorizados; deltoide posterior e costas em crescimento pela postura; glúteo, panturrilha e abdômen em manutenção deliberada; pernas em faixa intermediária baixa (usuário quer melhorar coxas sem que perna vire prioridade).",
-      "musculoPriorizadoCrescimento": ["peito", "biceps"],
+      "obs": "fase atual: reduzir gordura abdominal com a dieta e crescer o peito. Costas acompanham o peito pela postura; bíceps, ombros, tríceps e coxa recebem dose de crescimento sem prioridade; glúteo, panturrilha e abdômen só mantêm.",
+      "musculoPriorizadoCrescimento": ["peito"],
       "musculoEmManutencao": ["gluteo", "panturrilha", "abdomen", "antebraco", "ombro_anterior"],
-      "musculoEmRecomposicao": ["costas", "deltoide_posterior"],
-      "musculoSecundario": ["ombro", "triceps", "quadriceps", "posterior_coxa"],
+      "musculoEmRecomposicao": ["costas"],
+      "musculoSecundario": ["biceps", "deltoide_posterior", "ombro", "triceps", "quadriceps", "posterior_coxa"],
       "faixasPadrao": {
         "min": 8,
         "alvo_min": 10,
@@ -29,15 +32,15 @@
         "manutencao_max": 8
       },
       "faixasManutencao": {
-        "min": 3,
-        "alvo_min": 3,
+        "min": 2,
+        "alvo_min": 2,
         "alvo_max": 9,
         "max": 10,
         "obs": "manutenção deliberada — ~1/3 do volume de crescimento mantém a massa em adultos jovens (Bickel 2011; Spiering 2021)"
       },
       "faixasSecundario": {
         "min": 4,
-        "alvo_min": 6,
+        "alvo_min": 5,
         "alvo_max": 12,
         "max": 16,
         "obs": "músculos que você quer desenvolver sem priorizar. 4 séries fracionadas/semana já é dose eficaz; 5–10 é a faixa de melhor retorno por série (Pelland 2026)."
@@ -51,12 +54,12 @@
         "obs": "costas e deltoide posterior — em crescimento pela correção postural. Faixa mais larga que a padrão porque a fase de correção pede volume de puxar igual ou maior que o de empurrar."
       },
       "faixasPriorizado": {
-        "min": 12,
-        "alvo_min": 15,
-        "alvo_max": 20,
-        "max": 22,
+        "min": 10,
+        "alvo_min": 11,
+        "alvo_max": 17,
+        "max": 20,
         "seriesPorExercicio": 5,
-        "obs": "peito e bíceps. Peito fecha 15 séries/semana com 5 por sessão em 3 dias; bíceps fecha 18 fracionadas (12 diretas + 6 indiretas das costas). 5 séries por sessão fica abaixo do ponto de ~11 séries fracionadas por sessão em que o ganho extra fica difícil de detectar (Remmert 2025, preprint sem revisão por pares — os autores dizem que isso NÃO é um teto)."
+        "obs": "peito: 14 séries por semana em 3 dias (5, 5 e 4), 11 na semana 1 e até 17 se travar por 4 semanas. Mais que isso não cabe na recuperação de quem corta calorias e joga vôlei 3 vezes."
       }
     },
     "hipertrofia_peito": {

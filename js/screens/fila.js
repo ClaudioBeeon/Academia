@@ -382,8 +382,8 @@ function montarAvisoAdaptacao(adaptacao, exerciciosHoje, ficha, diaInfo, onEscol
 }
 
 export async function montarTelaFila(db, contexto, callbacks) {
-  const { diaInfo, exerciciosHoje, hoje, diaDaFicha = null, ficha = null, semanaDoBloco = 1, inicioSessaoTs = null, musculosTreinadosHaPouco = [], todosExercicios = [], adaptacao = null } = contexto;
-  const { onExecutar, onFinalizarSessao, onVoltar, onPular, onReiniciar, onDesfazerPulo, onTreinoRapido, onAdicionarExtra, onEscolherAdaptacao } = callbacks;
+  const { diaInfo, exerciciosHoje, hoje, diaDaFicha = null, ficha = null, semanaDoBloco = 1, inicioSessaoTs = null, musculosTreinadosHaPouco = [], todosExercicios = [], adaptacao = null, reposicao = null, versaoCurta = { existe: false, usando: false } } = contexto;
+  const { onExecutar, onFinalizarSessao, onVoltar, onPular, onReiniciar, onDesfazerPulo, onTreinoRapido, onAdicionarExtra, onEscolherAdaptacao, onVersaoCurta } = callbacks;
 
   // Só séries de trabalho fecham um exercício (aquecimento e mini-séries de
   // drop-set/rest-pause não contam).
@@ -417,8 +417,8 @@ export async function montarTelaFila(db, contexto, callbacks) {
   // parágrafo de cinco linhas entre o progresso e o primeiro exercício.
   const semanas = ficha?.mesociclo?.semanas;
   const infoSemana = semanas?.find((s) => s.semana === semanaDoBloco);
-  const contexto1 = [`Dia ${diaInfo.numero}`];
-  if (infoSemana && semanas) contexto1.push(`Semana ${infoSemana.semana} de ${semanas.length} (${descreverSemana(semanaDoBloco)})`);
+  const contexto1 = diaInfo.letra ? [] : [`Dia ${diaInfo.numero}`];
+  if (infoSemana && semanas) contexto1.push(`Semana ${infoSemana.semana} de ${semanas.length} (${descreverSemana(semanaDoBloco, ficha.mesociclo)})`);
 
   const header = document.createElement("header");
   header.className = "top";
@@ -458,6 +458,18 @@ export async function montarTelaFila(db, contexto, callbacks) {
 
   main.appendChild(montarBarraProgresso(exerciciosConcluidos, exerciciosHoje.length));
 
+  const avisoDoDia = (texto) => {
+    const p = document.createElement("p");
+    p.className = "prev-hint";
+    p.textContent = texto;
+    main.appendChild(p);
+  };
+  if (!adaptacao?.ativa && diaDaFicha?.avisoDoDia) avisoDoDia(diaDaFicha.avisoDoDia);
+  if (reposicao) {
+    const NOMES = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+    avisoDoDia(`Você faltou na ${NOMES[reposicao.diaDaSemana]}, então ${reposicao.nome} entrou no começo de hoje. Perdeu o dia, não perde o peito.`);
+  }
+
   // Dia de Pernas + Impulsão: lembra do teste de salto a cada 3 semanas.
   if (diaDaFicha?.regrasImpulsao && !adaptacao?.ativa) {
     const faltam = diasAteProximoTeste(await getTestesSalto(db), hoje);
@@ -480,11 +492,11 @@ export async function montarTelaFila(db, contexto, callbacks) {
   // Se faltar tempo: a ordem de corte vem da ficha (opcionais primeiro) e
   // nunca inclui peito ou bíceps — substitui o antigo "de baixo pra cima",
   // que cortava justamente o bíceps no fim do dia 2.
-  const corte = ordemDeCorte(exerciciosHoje);
+  const corte = versaoCurta.usando ? [] : ordemDeCorte(exerciciosHoje);
   if (corte.length > 0) {
     const notaCorte = document.createElement("p");
     notaCorte.className = "prev-hint fila-ordem-corte";
-    notaCorte.textContent = `Pouco tempo? Corte nesta ordem: ${corte.map((e) => e.nome).join(" → ")}. Peito e bíceps ficam sempre.`;
+    notaCorte.textContent = `Pouco tempo? Corte nesta ordem: ${corte.map((e) => e.nome).join(" → ")}.${versaoCurta.existe ? " O peito fica sempre." : " Peito e bíceps ficam sempre."}`;
     main.appendChild(notaCorte);
   }
 
@@ -497,7 +509,25 @@ export async function montarTelaFila(db, contexto, callbacks) {
   const paraTreinoRapido = [...opcionais, ...obrigatoriosCortaveis];
   const barraAcoes = document.createElement("div");
   barraAcoes.className = "fila-acoes";
-  if (onTreinoRapido && paraTreinoRapido.length > 0) {
+  if (versaoCurta.existe && onVersaoCurta) {
+    const curtaBtn = document.createElement("button");
+    curtaBtn.type = "button";
+    curtaBtn.className = "swap-pill";
+    curtaBtn.textContent = versaoCurta.usando ? "Voltar ao treino completo" : "Versão curta (20 a 25 min)";
+    curtaBtn.addEventListener("click", async () => {
+      if (!versaoCurta.usando) {
+        const ficam = exerciciosHoje.filter((e) => e.prescricao?.seriesCurta);
+        const confirmou = await confirmarAcao({
+          titulo: "Fazer a versão curta?",
+          mensagem: `Ficam só: ${ficam.map((e) => `${e.nome} (${Math.min(e.seriesAlvo ?? 3, e.prescricao.seriesCurta)} séries)`).join(", ")}. Conta como treino feito, e dá pra voltar ao completo.`,
+          textoConfirmar: "Versão curta",
+        });
+        if (!confirmou) return;
+      }
+      await onVersaoCurta(!versaoCurta.usando);
+    });
+    barraAcoes.appendChild(curtaBtn);
+  } else if (onTreinoRapido && paraTreinoRapido.length > 0) {
     const rapidoBtn = document.createElement("button");
     rapidoBtn.type = "button";
     rapidoBtn.className = "swap-pill";
@@ -526,8 +556,13 @@ export async function montarTelaFila(db, contexto, callbacks) {
   }
   if (barraAcoes.childElementCount > 0) main.appendChild(barraAcoes);
 
-  const aquecimentoTemMovimentos = (ficha?.aquecimento?.exercicios?.length ?? 0) > 0;
-  main.appendChild(montarChecklistAquecimento(db, hoje, ficha?.aquecimento, habitoHoje));
+  // Movimento com `dias` só aparece nos treinos listados.
+  const aquecimento = ficha?.aquecimento && {
+    ...ficha.aquecimento,
+    exercicios: (ficha.aquecimento.exercicios ?? []).filter((m) => !m.dias || m.dias.includes(diaInfo.numero)),
+  };
+  const aquecimentoTemMovimentos = (aquecimento?.exercicios?.length ?? 0) > 0;
+  main.appendChild(montarChecklistAquecimento(db, hoje, aquecimento, habitoHoje));
 
   // O exercício da vez é o primeiro que ainda não fechou as séries previstas.
   // A partição é por estado, não por posição: quem foi concluído desce pro

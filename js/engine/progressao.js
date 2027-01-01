@@ -157,6 +157,16 @@ export function cargaInicialSugerida({ cargaSugerida, sessoesReferencia = [], in
   };
 }
 
+// Carga de partida de um plano novo (`cargaDePartida` na ficha): vale até o
+// exercício ter uma sessão normal a partir do início do plano. Depois quem
+// manda é a dupla progressão. É só sugestão; nada é gravado como série feita.
+export function cargaDePartidaDoPlano({ prescricao, inicioPlano, sessoes = [] }) {
+  if (!(prescricao?.cargaDePartida > 0) || !inicioPlano) return null;
+  if (sessoes.some((s) => s.data >= inicioPlano && seriesDeTrabalho(s).length > 0)) return null;
+  const nota = prescricao.notaCarga ? ` ${prescricao.notaCarga}` : "";
+  return { carga: prescricao.cargaDePartida, motivo: `Carga de partida do plano novo, tirada dos seus últimos registros.${nota}` };
+}
+
 // Capacidade estimada da série: reps feitas + reps que ainda sobravam.
 // Base comum para comparar desempenho entre séries/sessões e checar se o
 // RIR declarado é coerente.

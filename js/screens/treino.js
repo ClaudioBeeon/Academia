@@ -8,7 +8,7 @@ import { getSeriesDoDia } from "../data/historico.js";
 import { getHabito, registrarHabito } from "../data/habitos.js";
 import { registrarCardio } from "../data/cardio.js";
 import { getUltimoDiaRegistrado } from "../data/sequenciaSemanal.js";
-import { DIAS_SEQUENCIA, obterDiaPorNumero, determinarDiaDaSessao, ehDiaDeVolei, proximoNaRotacao, DIA_PERNAS } from "../engine/sequenciaSemanal.js";
+import { diasDaFicha, obterDiaPorNumero, determinarDiaDaSessao, ehDiaDeVolei, pernasRestritas, proximoNaRotacao, temAgenda, agendaDeHoje, DIA_PERNAS } from "../engine/sequenciaSemanal.js";
 import { prepararSessaoDoDia } from "../engine/contextoSessao.js";
 import { calcularEstatisticasSessao } from "../engine/sessao.js";
 import { calcularAtividadeMensal } from "../engine/atividade.js";
@@ -28,6 +28,7 @@ import { calcularMetaProteina, avaliarProteinaDoDia } from "../engine/nutricao.j
 import { abrirNovaAtividade } from "./novaAtividade.js";
 import { statusPermissao, pedirPermissaoNotificacao } from "../lib/notificacoes.js";
 import { animarDetails } from "../lib/detailsAnimado.js";
+import { montarCardPeso } from "./cardPeso.js";
 
 const MINUTOS_ESTIMADOS_POR_EXERCICIO = 7; // 3 séries + descanso, arredondado (heurística de exibição, não um limite do protocolo)
 const DIAS_SEMANA_EXTENSO = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
@@ -51,6 +52,15 @@ const ICONE_CAPSULA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 const ICONE_LUA = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>`;
 const ICONE_GOTA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c4 5 7 9 7 13a7 7 0 0 1-14 0c0-4 3-8 7-13z"/></svg>`;
 const ICONE_TACA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1 6a5 5 0 0 1-10 0L6 3z"/><path d="M12 14v6M9 20h6"/></svg>`;
+
+// "amanhã", "terça-feira" ou, a mais de 6 dias, "terça-feira, 05/01".
+function quandoE(dataISO, hojeISO) {
+  const data = new Date(`${dataISO}T12:00:00`);
+  const faltam = Math.round((data - new Date(`${hojeISO}T12:00:00`)) / 86400000);
+  if (faltam === 1) return "amanhã";
+  const nome = DIAS_SEMANA_EXTENSO[data.getDay()].toLowerCase();
+  return faltam <= 6 ? nome : `${nome}, ${dataISO.slice(8, 10)}/${dataISO.slice(5, 7)}`;
+}
 
 function obterDataLocal() {
   const agora = new Date();
@@ -108,15 +118,19 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
     treinouHoje: seriesDeHoje.length > 0,
   });
   const diasVolei = Array.isArray(perfil?.diasVolei) ? perfil.diasVolei : [];
-  const diaDaSessao = determinarDiaDaSessao(ultimoDiaRegistrado, hoje, { diasVolei });
+  const diaDaSessao = determinarDiaDaSessao(ultimoDiaRegistrado, hoje, { diasVolei, ficha, todasAsSeries });
   const adaptacaoHoje = await obterAdaptacaoDoDia(db, hoje, { todosExercicios, temSeriesHoje: seriesDeHoje.length > 0 });
   const aberto = treinoDeHoje({ seriesDeHoje, marcador: await getTreinoAberto(db), ficha, registroSequencia: ultimoDiaRegistrado, hoje });
   const diaAdaptadoNumero = adaptacaoHoje.ativa?.diaFicha ?? aberto?.dia ?? diaDaSessao;
-  const diaInfo = obterDiaPorNumero(diaAdaptadoNumero);
+  const diaInfo = obterDiaPorNumero(diaAdaptadoNumero, ficha);
+  // Ficha com dia certo na semana: hoje é treino ou folga? Treino começado,
+  // adaptado ou escolhido na Config hoje ganha da folga.
+  const agenda = temAgenda(ficha) ? agendaDeHoje(ficha, hoje, todasAsSeries) : null;
+  const folgaHoje = Boolean(agenda?.folga) && !aberto && !adaptacaoHoje.ativa && ultimoDiaRegistrado?.data !== hoje;
   const hojeTemVolei = ehDiaDeVolei(hoje, diasVolei);
   const voleiDeHoje = todosCardios.find((c) => c.data === hoje && /v[oô]lei/i.test(c.modalidade ?? "")) ?? null;
-  const pernasAdiada = ultimoDiaRegistrado?.data !== hoje && proximoNaRotacao(ultimoDiaRegistrado) === DIA_PERNAS && diaDaSessao !== DIA_PERNAS;
-  const pernasPendenteHoje = ultimoDiaRegistrado?.data !== hoje && ultimoDiaRegistrado?.pernasDevidas && diaDaSessao === DIA_PERNAS;
+  const pernasAdiada = !agenda && ultimoDiaRegistrado?.data !== hoje && proximoNaRotacao(ultimoDiaRegistrado) === DIA_PERNAS && diaDaSessao !== DIA_PERNAS;
+  const pernasPendenteHoje = !agenda && ultimoDiaRegistrado?.data !== hoje && ultimoDiaRegistrado?.pernasDevidas && diaDaSessao === DIA_PERNAS;
   const atividade = calcularAtividadeMensal(todasAsSeries, hoje);
   // "Último cardio" só conta pra hoje se foi de fato lançado hoje — antes o
   // card mostrava o último registro de qualquer dia (ex.: bicicleta de
@@ -129,7 +143,7 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   // sinais do treino em si aparecem na aba Treinos (cardsAcompanhamento.js).
   const { fadigaDetectada } = estadoTreino;
   const prepHoje = prepararSessaoDoDia({
-    todosExercicios, protocolo, todasAsSeries, hoje, diaInfo: obterDiaPorNumero(diaAdaptadoNumero), ficha, semanaDoBloco, fadigaDetectada,
+    todosExercicios, protocolo, todasAsSeries, hoje, diaInfo, ficha, semanaDoBloco, fadigaDetectada,
   });
   const exerciciosHoje = adaptacaoHoje.ativa
     ? aplicarAdaptacao({ exerciciosBase: prepHoje.exerciciosHoje, todosExercicios, adaptacao: adaptacaoHoje.ativa, ficha, seriesFeitas: contarSeriesPorExercicio(seriesDeHoje) })
@@ -144,7 +158,7 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   header.innerHTML = `
     <div>
       <div class="day-title">${saudacaoPorHorario()} 👋</div>
-      <div class="date-label">${DIAS_SEMANA_EXTENSO[new Date().getDay()]} · Dia ${diaAdaptadoNumero} do ciclo</div>
+      <div class="date-label">${DIAS_SEMANA_EXTENSO[new Date().getDay()]} · ${!agenda ? `Dia ${diaAdaptadoNumero} do ciclo` : folgaHoje ? (hojeTemVolei ? "vôlei, sem academia" : "folga da academia") : `Treino ${diaInfo.letra}`}</div>
       ${sequenciaDias > 0 ? `<div class="sequencia-chip">${ICONE_CHAMA}<span>${sequenciaDias} dia${sequenciaDias === 1 ? "" : "s"} seguido${sequenciaDias === 1 ? "" : "s"}</span></div>` : ""}
     </div>
     <div class="icon-row">
@@ -188,7 +202,7 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
     continuar.type = "button";
     continuar.className = "continuar-treino";
     const titulo = document.createElement("strong");
-    titulo.textContent = `Continuar treino: ${obterDiaPorNumero(aberto.dia).titulo}`;
+    titulo.textContent = `Continuar: ${obterDiaPorNumero(aberto.dia, ficha).titulo}`;
     const detalhe = document.createElement("span");
     detalhe.textContent = adaptacaoHoje.novidade
       ? "O Noah mandou uma adaptação. Toque pra ver e aplicar."
@@ -205,7 +219,8 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   // A ficha traz a duração real de cada dia (séries × descanso prescrito). Só
   // cai na heurística de minutos-por-exercício quando o dia vem do gerador.
   const diaDaFichaHoje = ficha?.dias?.find((d) => d.numero === diaAdaptadoNumero) ?? null;
-  const minutosEstimados = diaDaFichaHoje?.duracaoEstimadaMin
+  const minutosDaReposicao = prepHoje.reposicao ? 10 : 0;
+  const minutosEstimados = (diaDaFichaHoje && diaDaFichaHoje.duracaoEstimadaMin + minutosDaReposicao)
     ?? exerciciosHoje.length * MINUTOS_ESTIMADOS_POR_EXERCICIO;
 
   // O card de hoje precisa refletir o que já aconteceu — sem isso ele
@@ -222,17 +237,26 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   const planoCard = document.createElement("section");
   planoCard.className = sessaoConcluidaHoje ? "plano-hero alt" : "plano-hero";
   planoCard.innerHTML = `
-    <div class="rotulo">${sessaoConcluidaHoje ? "✓ Treino de hoje · concluído" : "Treino de hoje"}</div>
+    <div class="rotulo">${sessaoConcluidaHoje ? "✓ Treino de hoje · concluído" : folgaHoje ? `Próximo treino · ${quandoE(agenda.data, hoje)}` : "Treino de hoje"}</div>
     <h2>${diaInfo.titulo}</h2>
     <div class="meta">
       ${sessaoConcluidaHoje
         ? `<span><b>${statsHoje.exerciciosTreinados}</b> exercícios</span><span><b>${statsHoje.totalSeries}</b> séries feitas</span>`
         : `<span><b>${exerciciosHoje.length}</b> exercícios</span><span><b>${totalSeriesPrevistas}</b> séries</span><span>~<b>${minutosEstimados}</b> min</span>`}
     </div>
-    <button type="button">${sessaoConcluidaHoje ? "Ver treino" : sessaoIniciadaHoje ? "Continuar treino" : "Começar treino"}</button>
+    <button type="button">${sessaoConcluidaHoje ? "Ver treino" : sessaoIniciadaHoje ? "Continuar treino" : folgaHoje ? "Ver treino" : "Começar treino"}</button>
   `;
   const avisos = [];
-  if (hojeTemVolei && !sessaoConcluidaHoje) avisos.push("Dia de vôlei: treino mais leve — pare com 2 a 3 sobrando, use o Treino rápido se faltar tempo e pule o cardio da academia.");
+  if (folgaHoje) {
+    avisos.push(hoje < (ficha.inicioPlano ?? "")
+      ? `A semana nova começa ${quandoE(ficha.inicioPlano, hoje)}. Até lá, sem academia.`
+      : hojeTemVolei ? "Hoje o vôlei é o seu cardio. Sem academia." : "Hoje é folga total: no máximo uma caminhada leve.");
+  } else if (agenda && !sessaoConcluidaHoje) {
+    if (agenda.recuperando && diaAdaptadoNumero === agenda.dia) avisos.push("Este treino era de ontem e cabe hoje de manhã, antes do vôlei. Se não der, siga em frente, sem dobrar depois.");
+    else if (diaInfo.avisoDoDia) avisos.push(diaInfo.avisoDoDia);
+    if (prepHoje.reposicao) avisos.push(`Você faltou no último treino forte, então ${prepHoje.reposicao.nome} entrou no começo.`);
+    if (diaInfo.temPerna && pernasRestritas(hoje, diasVolei)) avisos.push("Este treino tem perna e seu vôlei é hoje ou amanhã: pule a parte de perna.");
+  } else if (hojeTemVolei && !sessaoConcluidaHoje) avisos.push("Dia de vôlei: treino mais leve — pare com 2 a 3 sobrando, use o Treino rápido se faltar tempo e pule o cardio da academia.");
   if (pernasAdiada) avisos.push("Pernas ficou pra um dia longe do vôlei. Hoje vai o próximo treino.");
   if (pernasPendenteHoje) avisos.push("Hoje é dia de pernas que tinha ficado pendente — longe do vôlei.");
   if (adaptacaoHoje.ativa) avisos.unshift(`Treino adaptado pelo Noah: ${adaptacaoHoje.ativa.motivo}.`);
@@ -257,13 +281,15 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   // Dia de vôlei: o card do jogo entra no lugar do cardio da academia.
   if (hojeTemVolei || voleiDeHoje) carrossel.appendChild(montarCardVoleiDoDia(db, hoje, voleiDeHoje, seriesDeHoje.length > 0));
   const cardioNaoVolei = cardioDeHojeLogado && !/v[oô]lei/i.test(cardioDeHojeLogado.modalidade ?? "") ? cardioDeHojeLogado : null;
-  const cardioPrescrito = hojeTemVolei || adaptacaoHoje.ativa?.semCardio ? null : diaDaFichaHoje?.cardio;
+  const cardioPrescrito = hojeTemVolei || folgaHoje || adaptacaoHoje.ativa?.semCardio ? null : diaDaFichaHoje?.cardio;
   if (cardioNaoVolei || cardioPrescrito) {
     carrossel.appendChild(montarCardCardio(cardioNaoVolei, cardioPrescrito, onIrParaCardio, onIniciarCardio, abrirFluxoNovaAtividade));
   }
-  for (let passo = 1; passo < DIAS_SEQUENCIA.length; passo++) {
-    const numero = ((diaDaSessao - 1 + passo) % DIAS_SEQUENCIA.length) + 1;
-    const diaFuturoInfo = obterDiaPorNumero(numero);
+  const dias = diasDaFicha(ficha);
+  const posicaoHoje = Math.max(0, dias.findIndex((d) => d.numero === diaDaSessao));
+  for (let passo = 1; passo < dias.length; passo++) {
+    const diaFuturoInfo = dias[(posicaoHoje + passo) % dias.length];
+    const numero = diaFuturoInfo.numero;
     const { exerciciosHoje: exerciciosDoDiaFuturo } = prepararSessaoDoDia({
       todosExercicios, protocolo, todasAsSeries, hoje, diaInfo: diaFuturoInfo, ficha, semanaDoBloco, fadigaDetectada,
     });
@@ -275,6 +301,7 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   main.appendChild(carrossel);
   main.appendChild(montarDotsCarrossel(carrossel));
 
+  if (agenda) main.appendChild(await montarCardPeso(db, hoje, ficha));
   main.appendChild(montarCardAtividade(atividade));
   if (onAbrirVolei) main.appendChild(montarCardVolei(sessoesVolei, inicioVolei, hoje, onAbrirVolei));
 
@@ -714,7 +741,7 @@ function montarCardProximoDia(dia, exerciciosDoDia, diaDaFicha, aoClicar) {
   const card = document.createElement("section");
   card.className = "plano-hero alt clicavel";
   card.innerHTML = `
-    <div class="rotulo">Dia ${dia.numero}</div>
+    <div class="rotulo">${Number.isInteger(dia.diaDaSemana) ? DIAS_SEMANA_EXTENSO[dia.diaDaSemana] : `Dia ${dia.numero}`}</div>
     <h2>${dia.titulo}</h2>
     <div class="meta">
       <span><b>${exerciciosDoDia.length}</b> exercícios</span>

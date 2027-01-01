@@ -13,7 +13,7 @@
 // gira pelo catálogo inteiro ao longo da semana, em vez de cada dia ter seu
 // próprio offset por coincidência (item 2 da correção).
 
-import { DIAS_SEQUENCIA } from "./sequenciaSemanal.js";
+import { DIAS_SEQUENCIA, exercicioParaRepor } from "./sequenciaSemanal.js";
 import { gerarSessaoDoDia } from "./sessaoGerada.js";
 import { montarSessaoDaFicha, aplicarSemanaDoMesociclo } from "./fichaFixa.js";
 
@@ -62,9 +62,18 @@ export function prepararSessaoDoDia({ todosExercicios, protocolo, todasAsSeries,
   // O gerador segue vivo como fallback pra qualquer dia que a ficha não cubra.
   const daFicha = ficha ? montarSessaoDaFicha({ ficha, numeroDoDia: diaInfo.numero, todosExercicios }) : null;
   if (daFicha) {
+    const porId = new Map(todosExercicios.map((e) => [e.id, e]));
+    const repor = exercicioParaRepor({
+      ficha, hoje, numeroDoDia: diaInfo.numero, todasAsSeries, musculoDe: (id) => porId.get(id)?.musculoPrimario,
+    });
+    const exercicioReposto = repor && porId.get(repor.prescricao?.exercicioId);
+    if (exercicioReposto) {
+      daFicha.exercicios.unshift({ ...exercicioReposto, seriesAlvo: repor.prescricao.series, prescricao: { ...repor.prescricao, falhaNaUltimaSerie: false } });
+    }
     return {
+      reposicao: exercicioReposto ? { nome: exercicioReposto.nome, diaDaSemana: repor.dia.diaDaSemana } : null,
       exerciciosDoGrupo,
-      exerciciosHoje: aplicarSemanaDoMesociclo(daFicha.exercicios, semanaDoBloco, { fadigaDetectada }),
+      exerciciosHoje: aplicarSemanaDoMesociclo(daFicha.exercicios, semanaDoBloco, { fadigaDetectada, mesociclo: ficha.mesociclo }),
       diaDaFicha: daFicha.dia,
       origem: "ficha",
     };

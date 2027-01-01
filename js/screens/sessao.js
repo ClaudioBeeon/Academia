@@ -7,11 +7,11 @@ import {
   getPuladosDoDia, pularExercicioHoje, desfazerPuloHoje, getExtrasDoDia, adicionarExtraHoje,
   getSupersetsDoDia, criarSupersetHoje, desfazerSupersetHoje,
 } from "../data/ajustesSessao.js";
-import { getUltimoDiaRegistrado, registrarDiaDaSessao, getDiasVolei, getTreinoAberto, salvarTreinoAberto, quitarPernasDevidas } from "../data/sequenciaSemanal.js";
-import { obterDiaPorNumero, determinarDiaDaSessao, ehDiaDeVolei } from "../engine/sequenciaSemanal.js";
+import { getUltimoDiaRegistrado, registrarDiaDaSessao, getDiasVolei, getTreinoAberto, salvarTreinoAberto, quitarPernasDevidas, getVersaoCurta, definirVersaoCurta } from "../data/sequenciaSemanal.js";
+import { obterDiaPorNumero, determinarDiaDaSessao, ehDiaDeVolei, temAgenda, DIA_PERNAS } from "../engine/sequenciaSemanal.js";
 import { prepararSessaoDoDia } from "../engine/contextoSessao.js";
 import { getFicha, getInicioDoBloco, definirInicioDoBloco } from "../data/ficha.js";
-import { calcularSemanaDoBloco } from "../engine/fichaFixa.js";
+import { calcularSemanaDoBloco, aplicarVersaoCurta } from "../engine/fichaFixa.js";
 import { treinoDeHoje } from "../engine/sessao.js";
 import { aplicarAdaptacao, contarSeriesPorExercicio } from "../engine/adaptacao.js";
 import { obterAdaptacaoDoDia, escolherAdaptacao, baixarAdaptacoes } from "../data/adaptacoes.js";
@@ -64,7 +64,7 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
   // outro (aberto pela lista ou adaptado pelo Noah): aí vale como treino de
   // verdade, mas não mexe na rotação.
   const diasVolei = await getDiasVolei(db);
-  const diaDaRotacao = determinarDiaDaSessao(ultimoDiaRegistrado, hoje, { diasVolei });
+  const diaDaRotacao = determinarDiaDaSessao(ultimoDiaRegistrado, hoje, { diasVolei, ficha, todasAsSeries });
   const rotacaoRegistradaHoje = Boolean(ultimoDiaRegistrado && ultimoDiaRegistrado.data === hoje);
   let diaPersistido = rotacaoRegistradaHoje;
   const abertoHoje = treinoDeHoje({
@@ -73,10 +73,12 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
   });
 
   let diaDaSessao = diaForcado ?? abertoHoje?.dia ?? diaDaRotacao;
-  let diaInfo = obterDiaPorNumero(diaDaSessao);
+  let diaInfo = obterDiaPorNumero(diaDaSessao, ficha);
   let exerciciosBase = [];
   let diaDaFicha = null;
   let adaptacao = null; // estado de obterAdaptacaoDoDia
+  let reposicao = null; // supino de um dia perdido, posto no começo de hoje
+  let versaoCurta = { existe: false, usando: false };
 
   // Monta o dia com a adaptação do Noah (se houver). Só roda ao abrir e ao
   // voltar pra fila: a lista nunca muda com um exercício aberto na tela.
@@ -85,14 +87,20 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
     adaptacao = await obterAdaptacaoDoDia(db, hoje, { todosExercicios, temSeriesHoje: seriesHoje.length > 0, gravar: true });
     const ativa = adaptacao?.ativa ?? null;
     diaDaSessao = ativa?.diaFicha ?? diaForcado ?? abertoHoje?.dia ?? diaDaRotacao;
-    diaInfo = obterDiaPorNumero(diaDaSessao);
+    diaInfo = obterDiaPorNumero(diaDaSessao, ficha);
     const prep = prepararSessaoDoDia({
       todosExercicios, protocolo, todasAsSeries, hoje, diaInfo, ficha, semanaDoBloco, fadigaDetectada,
     });
     diaDaFicha = prep.diaDaFicha;
+    reposicao = ativa ? null : prep.reposicao ?? null;
+    versaoCurta = {
+      existe: !ativa && prep.exerciciosHoje.some((e) => e.prescricao?.seriesCurta),
+      usando: !ativa && await getVersaoCurta(db, hoje),
+    };
     exerciciosBase = ativa
       ? aplicarAdaptacao({ exerciciosBase: prep.exerciciosHoje, todosExercicios, adaptacao: ativa, ficha, seriesFeitas: contarSeriesPorExercicio(seriesHoje) })
       : prep.exerciciosHoje;
+    if (versaoCurta.existe && versaoCurta.usando) exerciciosBase = aplicarVersaoCurta(exerciciosBase, contarSeriesPorExercicio(seriesHoje));
   }
   await montarBaseDoDia();
 
@@ -103,7 +111,8 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
     catalogo: todosExercicios,
     hoje,
     musculosDeHoje: [...new Set(exerciciosBase.map((e) => e.musculoPrimario))],
-  });
+    // Na ficha com dia certo, 3 séries de costas na véspera é o planejado.
+  }).filter((m) => !temAgenda(ficha) || m.series > 3);
 
   // Substituição ("trocar exercício") e adiamento ("pular pra depois") só
   // valem pra hoje — nunca tocam a ficha. Recalculados sempre a partir de
@@ -144,7 +153,7 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
   const persistirDiaSeNecessario = async () => {
     await salvarTreinoAberto(db, hoje, diaDaSessao);
     if (diaDaSessao !== diaDaRotacao) {
-      if (diaDaSessao === DIA_PERNAS) await quitarPernasDevidas(db);
+      if (!temAgenda(ficha) && diaDaSessao === DIA_PERNAS) await quitarPernasDevidas(db);
       return;
     }
     if (!diaPersistido) {
@@ -188,11 +197,15 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
           await escolherAdaptacao(db, hoje, adaptacao.recebida ?? adaptacao.ativa, usar);
           await renderizar("trocarAba");
         };
-        return montarTelaFila(db, { adaptacao, diaInfo, exerciciosHoje, hoje, diaDaFicha, ficha, semanaDoBloco, inicioSessaoTs, musculosTreinadosHaPouco, todosExercicios }, {
+        return montarTelaFila(db, { adaptacao, reposicao, versaoCurta, diaInfo, exerciciosHoje, hoje, diaDaFicha, ficha, semanaDoBloco, inicioSessaoTs, musculosTreinadosHaPouco, todosExercicios }, {
           onTreinoRapido: async (ids) => {
             for (const id of ids) await pularExercicioHoje(db, hoje, id);
             await persistirDiaSeNecessario();
             await recarregarAjustesDoDia();
+            await renderizar("trocarAba");
+          },
+          onVersaoCurta: async (usar) => {
+            await definirVersaoCurta(db, hoje, usar);
             await renderizar("trocarAba");
           },
           onAdicionarExtra: async (id) => {
@@ -232,6 +245,7 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
         }
         return montarTelaExecucao(db, {
           diaAdaptado: Boolean(adaptacao?.ativa),
+          ficha,
           exercicio,
           indice: indiceExercicioAtual + 1,
           total: exerciciosHoje.length,

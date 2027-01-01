@@ -2,7 +2,7 @@
 import { registrarSerie, getSeriesDoExercicioNaData, getHistoricoCompletoDoExercicio, atualizarSerie, excluirSerie } from "../data/historico.js";
 import { getNotaExercicio, salvarNotaExercicio, getUltimaNotaAnterior } from "../data/notasExercicio.js";
 import { sugerirSubstitutos } from "../engine/substituicao.js";
-import { sugerirProximaCarga, cargaInicialSugerida } from "../engine/progressao.js";
+import { sugerirProximaCarga, cargaInicialSugerida, cargaDePartidaDoPlano } from "../engine/progressao.js";
 import { validarRir } from "../engine/rir.js";
 import { perguntarResultadoSerie, perguntarExercicioInteiro, perguntarEdicaoSerie, perguntarMiniSerie } from "./resultadoSerie.js";
 import { ehSerieDeTrabalho, ehSerieExtra } from "../engine/volume.js";
@@ -23,7 +23,7 @@ import { montarTelaHistorico } from "./historico.js";
 import { montarCaixaPerguntaIA } from "./caixaPerguntaIA.js";
 import { responderPerguntaExercicio } from "../ai/gemini.js";
 import { getPerguntaIAExercicio, salvarPerguntaIAExercicio } from "../data/perguntasIA.js";
-import { DIAS_SEQUENCIA } from "../engine/sequenciaSemanal.js";
+import { diasDaFicha } from "../engine/sequenciaSemanal.js";
 import { registrarDiaDaSessao, determinarDiaDeHoje } from "../data/sequenciaSemanal.js";
 import { montarRelogioSessao } from "../lib/relogioSessao.js";
 import { abrirMenuExercicio, abrirVisorExercicio, abrirPersonalExercicio } from "./folhasExercicio.js";
@@ -127,7 +127,7 @@ function montarVisualAnilhas(anilhasPorLado, pesoBarra) {
 }
 
 export async function montarTelaExecucao(db, contexto, callbacks) {
-  const { exercicio, indice, total, todosExercicios, idsExerciciosHoje = [], protocolo, equipamento, hoje, mostrarExplicacaoAberta, semanaDoBloco = null, descansoInicialSegundos = 0, outrosExerciciosHoje = [], inicioSessaoTs = null, diaAdaptado = false } = contexto;
+  const { exercicio, indice, total, todosExercicios, idsExerciciosHoje = [], protocolo, equipamento, hoje, mostrarExplicacaoAberta, semanaDoBloco = null, descansoInicialSegundos = 0, outrosExerciciosHoje = [], inicioSessaoTs = null, diaAdaptado = false, ficha = null } = contexto;
   // Marca a série como leve de propósito: fica no histórico, mas fora da
   // progressão e dos alertas.
   const marcaAdaptado = diaAdaptado && !exercicio.mantidoDaFicha ? { adaptado: true } : {};
@@ -201,6 +201,13 @@ export async function montarTelaExecucao(db, contexto, callbacks) {
     });
     Object.assign(sugestao, { acao: "primeira_vez", ...inicial, inicial: true });
   }
+
+  // Plano novo: a 1ª vez de cada exercício começa na carga de partida da ficha
+  // (não vale pra um exercício trocado na hora, que é outro movimento).
+  const partida = exercicio.prescricao?.exercicioId === exercicio.id
+    ? cargaDePartidaDoPlano({ prescricao: exercicio.prescricao, inicioPlano: ficha?.inicioPlano, sessoes: sessoesNormais })
+    : null;
+  if (partida) Object.assign(sugestao, { acao: "manter", repsAlvo: cfg.repsMin, ...partida });
 
   // Dia adaptado pelo Noah: quem manda é a carga dele. Exercício trocado na
   // hora herda a prescrição, mas não a carga (é de outro movimento).
@@ -306,7 +313,9 @@ export async function montarTelaExecucao(db, contexto, callbacks) {
         totalSeries: totalSeriesAlvo,
         prescricao: exercicio.prescricao ?? {},
         aquecimento,
-        recado: !diaAdaptado && recadoValido(recadoPersonal, sessoesNormais[0] ?? null) ? recadoPersonal : null,
+        // Recado escrito antes da ficha atual falava de outro treino.
+        recado: !diaAdaptado && recadoValido(recadoPersonal, sessoesNormais[0] ?? null)
+          && String(recadoPersonal.escritoEm).slice(0, 10) >= (ficha?.inicioPlano ? ficha.dataAtualizacao : "") ? recadoPersonal : null,
       }),
     });
   }
@@ -442,7 +451,7 @@ export async function montarTelaExecucao(db, contexto, callbacks) {
           <div class="set-field">
             <label>Dia do ciclo
               <select class="dia-ciclo-select">
-                ${DIAS_SEQUENCIA.map((d) => `<option value="${d.numero}"${d.numero === diaAtual ? " selected" : ""}>Dia ${d.numero} — ${d.titulo}</option>`).join("")}
+                ${diasDaFicha(ficha).map((d) => `<option value="${d.numero}"${d.numero === diaAtual ? " selected" : ""}>${d.letra ? "" : `Dia ${d.numero} — `}${d.titulo}</option>`).join("")}
               </select>
             </label>
           </div>

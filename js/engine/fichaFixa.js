@@ -52,6 +52,9 @@ export function montarSessaoDaFicha({ ficha, numeroDoDia, todosExercicios }) {
 //   fadiga (queda de desempenho) — nesse caso segura o volume.
 // - Semana 7: deload — metade das séries arredondando pra cima, mesma
 //   carga, RIR-alvo +2 (mínimo 3) e sem falha.
+// A ficha pode mudar duas coisas em `mesociclo`: `serieExtra` (quais músculos
+// ganham +1 nas semanas 4–6; lista vazia = nenhum) e `menosSerieNaEntrada`
+// (quais fazem uma série a menos por exercício na semana 1).
 // Um só RIR por exercício: a ficha define o RIR de cada exercício e a
 // semana só o desloca. A rampa semanal antiga (3/2/2/1) nunca era aplicada
 // pela tela e contradizia o RIR do exercício.
@@ -66,8 +69,9 @@ function comPrescricao(e, patch) {
   return { ...e, prescricao: { ...e.prescricao, ...patch } };
 }
 
-export function aplicarSemanaDoMesociclo(exercicios, semana, { fadigaDetectada = false } = {}) {
+export function aplicarSemanaDoMesociclo(exercicios, semana, { fadigaDetectada = false, mesociclo = null } = {}) {
   if (!semana) return exercicios;
+  const comSerieExtra = mesociclo?.serieExtra ? new Set(mesociclo.serieExtra) : MUSCULOS_PRIORIZADOS;
 
   if (semana === SEMANA_DELOAD) {
     return exercicios.map((e) => {
@@ -80,7 +84,11 @@ export function aplicarSemanaDoMesociclo(exercicios, semana, { fadigaDetectada =
   }
 
   if (semana === 1) {
-    return exercicios.map((e) => {
+    const comMenosSerie = new Set(mesociclo?.menosSerieNaEntrada ?? []);
+    return exercicios.map((original) => {
+      const e = comMenosSerie.has(original.musculoPrimario)
+        ? { ...original, seriesAlvo: Math.max(1, (original.seriesAlvo ?? 3) - 1) }
+        : original;
       const rir = e.prescricao?.rirAlvo;
       return rir == null ? e : comPrescricao(e, { rirAlvo: rir + 1, falhaNaUltimaSerie: false });
     });
@@ -88,7 +96,7 @@ export function aplicarSemanaDoMesociclo(exercicios, semana, { fadigaDetectada =
 
   if (semana >= PRIMEIRA_SEMANA_COM_SERIE_EXTRA && semana <= SEMANAS_DE_TREINO && !fadigaDetectada) {
     return exercicios.map((e) =>
-      MUSCULOS_PRIORIZADOS.has(e.musculoPrimario)
+      comSerieExtra.has(e.musculoPrimario)
         ? { ...e, seriesAlvo: (e.seriesAlvo ?? 3) + 1 }
         : e
     );
@@ -127,11 +135,19 @@ export function inicioParaDeloadAgora(hojeISO) {
   return somarDias(hojeISO, -(SEMANA_DELOAD - 1) * 7);
 }
 
-export function descreverSemana(semana) {
+export function descreverSemana(semana, mesociclo = null) {
   if (semana === SEMANA_DELOAD) return "deload";
   if (semana === 1) return "entrada";
-  if (semana >= PRIMEIRA_SEMANA_COM_SERIE_EXTRA) return "+1 série em peito e bíceps";
+  if (semana >= PRIMEIRA_SEMANA_COM_SERIE_EXTRA && mesociclo?.serieExtra?.length !== 0) return "+1 série em peito e bíceps";
   return "base";
+}
+
+// Versão curta do dia: só os exercícios com `seriesCurta` na ficha, com essas
+// séries. Quem já tem série registrada hoje continua na lista.
+export function aplicarVersaoCurta(exercicios, seriesFeitas = new Map()) {
+  return exercicios
+    .filter((e) => e.prescricao?.seriesCurta || seriesFeitas.has(e.id))
+    .map((e) => (e.prescricao?.seriesCurta ? { ...e, seriesAlvo: Math.min(e.seriesAlvo ?? 3, e.prescricao.seriesCurta) } : e));
 }
 
 // Quando falta tempo (auditoria 2026-09-24): a regra antiga "corte de

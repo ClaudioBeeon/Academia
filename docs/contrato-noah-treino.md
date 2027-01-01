@@ -21,7 +21,7 @@ Use upsert com conflito em `user_id,store_name,record_key`. Só existe uma adapt
 {
   "motivo": "Perna leve de volta, vôlei amanhã",
   "atualizadaEm": "2026-12-19T13:05:00Z",
-  "diaFicha": 4,
+  "diaFicha": 3,
   "semCardio": true,
   "exercicios": [
     {
@@ -62,7 +62,7 @@ Use upsert com conflito em `user_id,store_name,record_key`. Só existe uma adapt
 |---|---|---|
 | `motivo` | sim | frase curta em português, aparece no topo do treino (até 200 letras) |
 | `atualizadaEm` | sim | data e hora ISO. **Mude a cada gravação**, senão o app acha que é a mesma versão |
-| `diaFicha` | não | 1 a 5. Qual dia da ficha é este treino (título e rotação). Sem o campo, fica o dia que o app já escolheria |
+| `diaFicha` | não | 1 a 4. Qual treino da ficha é este (veja "Dias da ficha"). Sem o campo, fica o dia que o app já escolheria |
 | `semCardio` | não | `true` esconde o cardio prescrito |
 | `exercicios` | sim | os exercícios de hoje, na ordem de fazer. **O que não estiver na lista fica fora** |
 | `exercicioId` | sim | um id da tabela do fim ou de `exerciciosNoah`; não repita |
@@ -148,11 +148,16 @@ A observação do dia **não muda o treino**. Para mudar o treino, use `adaptaco
 
 ## Dias da ficha
 
-- 1: Peito (inclinado) + Costas + Deltoide posterior + Tríceps
-- 2: Costas + Bíceps
-- 3: Peito (horizontal) + Ombros + Tríceps + Abdômen
-- 4: Pernas + Impulsão
-- 5: Peito (alongado) + Bíceps + Ombro + Antebraço
+Vale desde 05/01/2027. Cada treino tem dia certo na semana, não existe mais rodízio:
+
+- 1: Treino A, terça. Peito forte, costas e perna leve
+- 2: Treino B, quarta. Costas, braços e ombro (se faltar, cabe na quinta de manhã)
+- 3: Treino C, sexta. Peito forte, perna forte e costas
+- 4: Treino D, domingo de manhã. Peito leve, costas e bíceps
+
+Segunda e quinta são só vôlei, e sábado é folga total. No domingo, o vôlei vem depois do treino.
+
+Ao adaptar, respeite: peito nunca em dois dias seguidos; perna só na terça e na sexta; nunca dois treinos no mesmo dia. Quem faltou na terça ou na sexta já recebe o supino daquele dia no treino seguinte: o app põe sozinho, então não repita isso na adaptação.
 
 ## Ids dos exercícios
 

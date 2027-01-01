@@ -17,7 +17,8 @@ export function salvarFicha(db, ficha) {
 // rodar o mesmo bloco de novo depois do deload só precisa reescrever isso.
 export async function getInicioDoBloco(db) {
   const registro = await get(db, "config", "inicioDoBloco");
-  return registro?.valor ?? null;
+  // Ficha com data marcada pra começar: vale ela se o aparelho não tiver nada.
+  return registro?.valor ?? (await getFicha(db))?.inicioPlano ?? null;
 }
 
 export function definirInicioDoBloco(db, dataISO) {

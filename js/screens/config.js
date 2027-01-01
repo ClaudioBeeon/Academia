@@ -18,9 +18,9 @@ import { statusPermissao, pedirPermissaoNotificacao } from "../lib/notificacoes.
 import { limparCronometroFlutuante } from "../lib/timerFlutuante.js";
 import { limparCardioEmAndamento } from "../data/cardioEmAndamento.js";
 import { registrarDiaDaSessao, determinarDiaDeHoje, getDiasVolei, salvarDiasVolei } from "../data/sequenciaSemanal.js";
-import { DIAS_SEQUENCIA, obterDiaPorNumero } from "../engine/sequenciaSemanal.js";
+import { diasDaFicha, obterDiaPorNumero, temAgenda } from "../engine/sequenciaSemanal.js";
 import { TEMAS_VALIDOS, obterTemaSalvo, salvarTema } from "../lib/tema.js";
-import { getInicioDoBloco, definirInicioDoBloco } from "../data/ficha.js";
+import { getFicha, getInicioDoBloco, definirInicioDoBloco } from "../data/ficha.js";
 import { calcularSemanaDoBloco, inicioParaDeloadAgora, descreverSemana, DURACAO_BLOCO_SEMANAS, SEMANA_DELOAD } from "../engine/fichaFixa.js";
 import { confirmarAcao } from "./confirmarAcao.js";
 
@@ -163,18 +163,22 @@ function criarSecaoBolhaFlutuante(db) {
 // a pessoa fica presa no dia 1 até destravar sozinha treinando de novo.
 async function criarSecaoDiaDoCiclo(db) {
   const hoje = dataDeHoje();
+  const ficha = await getFicha(db);
   const diaAtual = await determinarDiaDeHoje(db, hoje);
+  const nomeDoDia = (d) => (d.letra ? d.titulo : `Dia ${d.numero} — ${d.titulo}`);
 
   const card = document.createElement("section");
   card.className = "exercise-card";
   card.innerHTML = `
-    <div class="exercise-head"><div class="exercise-name">Dia do ciclo</div></div>
+    <div class="exercise-head"><div class="exercise-name">${temAgenda(ficha) ? "Treino de hoje" : "Dia do ciclo"}</div></div>
     <div class="sets" style="padding:0 18px 18px; display:flex; flex-direction:column; gap:8px;">
-      <div class="prev-hint" style="padding:0;">O app está te mostrando como "hoje" o <b>dia ${diaAtual}</b> — ${obterDiaPorNumero(diaAtual).titulo}. Se estiver errado (ex.: depois de reinstalar o app), corrija abaixo.</div>
+      <div class="prev-hint" style="padding:0;">${temAgenda(ficha)
+        ? `Cada treino tem dia certo na semana. Hoje o app mostra <b>${nomeDoDia(obterDiaPorNumero(diaAtual, ficha))}</b>. Quer fazer outro só hoje? Escolha abaixo; amanhã volta ao normal.`
+        : `O app está te mostrando como "hoje" o <b>dia ${diaAtual}</b> — ${obterDiaPorNumero(diaAtual, ficha).titulo}. Se estiver errado (ex.: depois de reinstalar o app), corrija abaixo.`}</div>
       <div class="set-field">
-        <label>Dia correto do ciclo
+        <label>${temAgenda(ficha) ? "Fazer hoje" : "Dia correto do ciclo"}
           <select class="dia-ciclo-select">
-            ${DIAS_SEQUENCIA.map((d) => `<option value="${d.numero}"${d.numero === diaAtual ? " selected" : ""}>Dia ${d.numero} — ${d.titulo}</option>`).join("")}
+            ${diasDaFicha(ficha).map((d) => `<option value="${d.numero}"${d.numero === diaAtual ? " selected" : ""}>${nomeDoDia(d)}</option>`).join("")}
           </select>
         </label>
       </div>
@@ -188,7 +192,7 @@ async function criarSecaoDiaDoCiclo(db) {
     // concluido:false — corrige só qual dia é "hoje", não finge que a
     // sessão de hoje já foi feita.
     await registrarDiaDaSessao(db, novoDia, hoje, false, { manual: true });
-    status.textContent = `Corrigido — "hoje" agora é o dia ${novoDia}.`;
+    status.textContent = `Corrigido — hoje agora é: ${nomeDoDia(obterDiaPorNumero(novoDia, ficha))}.`;
   });
   card.appendChild(await criarSecaoDiasVolei(db));
   return card;
@@ -246,7 +250,7 @@ async function criarSecaoBlocoDeTreino(db) {
     const inicio = await getInicioDoBloco(db);
     const semana = calcularSemanaDoBloco(inicio, hoje);
     status.textContent = inicio
-      ? `Semana ${semana} de ${DURACAO_BLOCO_SEMANAS} (${descreverSemana(semana)}). Depois da semana ${SEMANA_DELOAD} (deload) o bloco recomeça sozinho.`
+      ? `Semana ${semana} de ${DURACAO_BLOCO_SEMANAS} (${descreverSemana(semana, (await getFicha(db))?.mesociclo)}). Depois da semana ${SEMANA_DELOAD} (deload) o bloco recomeça sozinho.`
       : "O bloco começa no primeiro treino que você abrir.";
     card.querySelector(".bloco-deload").disabled = semana === SEMANA_DELOAD;
   }

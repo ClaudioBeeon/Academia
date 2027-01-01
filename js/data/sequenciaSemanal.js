@@ -1,4 +1,5 @@
-import { get, put } from "./db.js";
+import { get, getAll, put } from "./db.js";
+import { getFicha } from "./ficha.js";
 import { estadoDaSequencia, determinarDiaDaSessao } from "../engine/sequenciaSemanal.js";
 
 export async function getUltimoDiaRegistrado(db) {
@@ -27,7 +28,9 @@ export async function salvarDiasVolei(db, dias) {
 }
 
 export async function determinarDiaDeHoje(db, hoje) {
-  return determinarDiaDaSessao(await getUltimoDiaRegistrado(db), hoje, { diasVolei: await getDiasVolei(db) });
+  return determinarDiaDaSessao(await getUltimoDiaRegistrado(db), hoje, {
+    diasVolei: await getDiasVolei(db), ficha: await getFicha(db), todasAsSeries: await getAll(db, "historicoSeries"),
+  });
 }
 
 // Treino que está sendo feito hoje (aparelho): é o que deixa a Início mostrar
@@ -38,6 +41,15 @@ export async function getTreinoAberto(db) {
 
 export function salvarTreinoAberto(db, data, dia, finalizado = false) {
   return put(db, "config", { chave: "treinoAberto", data, dia, finalizado });
+}
+
+// Versão curta do treino, escolhida só pra hoje.
+export async function getVersaoCurta(db, hoje) {
+  return (await get(db, "config", "versaoCurta"))?.data === hoje;
+}
+
+export function definirVersaoCurta(db, hoje, usar) {
+  return put(db, "config", { chave: "versaoCurta", data: usar ? hoje : null });
 }
 
 // Pernas feitas fora da rotação quitam a pendência, sem mexer no resto.

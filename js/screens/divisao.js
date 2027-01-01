@@ -6,7 +6,7 @@
 // do mês inteiro.
 import { getAll, get } from "../data/db.js";
 import { getSeriesDesde, getSessoesAgrupadasPorDia } from "../data/historico.js";
-import { obterDiaPeloMusculo } from "../engine/sequenciaSemanal.js";
+import { tituloDaSessao, temAgenda } from "../engine/sequenciaSemanal.js";
 import { registrarCardio, getCardioDesde } from "../data/cardio.js";
 import { avaliarCardio } from "../engine/cardio.js";
 import { getFicha, getInicioDoBloco, definirInicioDoBloco } from "../data/ficha.js";
@@ -77,7 +77,7 @@ export async function montarTelaDivisao(db, { onAbrirHistoricoTreinos } = {}) {
 
   const header = document.createElement("header");
   header.className = "top";
-  header.innerHTML = `<div><div class="date-label">Ciclo de 5 dias</div><div class="day-title">Treinos</div></div>`;
+  header.innerHTML = `<div><div class="date-label"></div><div class="day-title">Treinos</div></div>`;
   root.appendChild(header);
 
   const main = document.createElement("main");
@@ -96,6 +96,8 @@ export async function montarTelaDivisao(db, { onAbrirHistoricoTreinos } = {}) {
     getAll(db, "protocolo"),
     getAll(db, "exercicios"),
   ]);
+  const totalDias = ficha?.dias?.length ?? 5;
+  header.querySelector(".date-label").textContent = temAgenda(ficha) ? `${totalDias} treinos por semana` : `Ciclo de ${totalDias} dias`;
   const protocolo = protocolos[0] ?? null;
   const pesoKg = perfil?.dadosBasicos?.peso_kg;
 
@@ -143,7 +145,7 @@ export async function montarTelaDivisao(db, { onAbrirHistoricoTreinos } = {}) {
   // pelo calendário e pela lista de sessões) pode mudar séries e cardio de
   // qualquer data — mais simples e confiável recarregar os dois cards que
   // mostram isso diretamente do zero do que tentar remendar cada linha.
-  let cardSessoesAtual = montarSecaoSessoes(db, sessoesAgrupadas, cardioTodos, pesoKg, hoje, onAbrirHistoricoTreinos, recarregarSessoesECalendario);
+  let cardSessoesAtual = montarSecaoSessoes(db, ficha, sessoesAgrupadas, cardioTodos, pesoKg, hoje, onAbrirHistoricoTreinos, recarregarSessoesECalendario);
   let cardCalendarioAtual = montarCardCalendario(db, todasAsSeries, cardioTodos, hoje, recarregarSessoesECalendario);
   main.appendChild(cardSessoesAtual);
   main.appendChild(cardCalendarioAtual);
@@ -154,7 +156,7 @@ export async function montarTelaDivisao(db, { onAbrirHistoricoTreinos } = {}) {
       getAll(db, "registrosCardio"),
       getSessoesAgrupadasPorDia(db, 6),
     ]);
-    const cardSessoesNovo = montarSecaoSessoes(db, sessoesAgrupadasNovas, cardioTodosNovo, pesoKg, hoje, onAbrirHistoricoTreinos, recarregarSessoesECalendario);
+    const cardSessoesNovo = montarSecaoSessoes(db, ficha, sessoesAgrupadasNovas, cardioTodosNovo, pesoKg, hoje, onAbrirHistoricoTreinos, recarregarSessoesECalendario);
     const cardCalendarioNovo = montarCardCalendario(db, todasAsSeriesNovas, cardioTodosNovo, hoje, recarregarSessoesECalendario);
     cardSessoesAtual.replaceWith(cardSessoesNovo);
     cardCalendarioAtual.replaceWith(cardCalendarioNovo);
@@ -251,7 +253,7 @@ function montarItensCobertura(cobertura) {
 }
 
 // ═══════════════ Sessões recentes ═══════════════
-function montarSecaoSessoes(db, sessoesAgrupadas, cardioTodos, pesoKg, hoje, onAbrirHistoricoTreinos, recarregarTudo) {
+function montarSecaoSessoes(db, ficha, sessoesAgrupadas, cardioTodos, pesoKg, hoje, onAbrirHistoricoTreinos, recarregarTudo) {
   const secao = document.createElement("section");
 
   const cabecalho = document.createElement("div");
@@ -273,17 +275,16 @@ function montarSecaoSessoes(db, sessoesAgrupadas, cardioTodos, pesoKg, hoje, onA
   const sessoes = temSessaoHoje ? sessoesAgrupadas : [{ data: hoje, series: [] }, ...sessoesAgrupadas];
 
   for (const sessao of sessoes) {
-    secao.appendChild(montarLinhaSessao(db, sessao, cardioTodos, pesoKg, hoje, recarregarTudo));
+    secao.appendChild(montarLinhaSessao(db, ficha, sessao, cardioTodos, pesoKg, hoje, recarregarTudo));
   }
 
   return secao;
 }
 
-function montarLinhaSessao(db, sessao, cardioTodos, pesoKg, hoje, recarregarTudo) {
+function montarLinhaSessao(db, ficha, sessao, cardioTodos, pesoKg, hoje, recarregarTudo) {
   const { data, series } = sessao;
   const validas = series.filter((s) => s.tipoSerie !== "aquecimento");
   const primeiroMusculo = validas[0]?.musculo;
-  const diaEncontrado = primeiroMusculo ? obterDiaPeloMusculo(primeiroMusculo) : null;
   const cardioDoDia = cardioTodos.filter((r) => r.data === data);
   const feito = validas.length > 0;
   const { dia, mes } = formatarDataCurta(data);
@@ -291,7 +292,7 @@ function montarLinhaSessao(db, sessao, cardioTodos, pesoKg, hoje, recarregarTudo
   let bucket, titulo, subtitulo, kcal;
   if (feito) {
     bucket = classificarGrupo(primeiroMusculo);
-    titulo = diaEncontrado ? diaEncontrado.titulo : "Sessão";
+    titulo = tituloDaSessao({ data, exercicioIds: validas.map((s) => s.exercicioId), primeiroMusculo, ficha }) ?? "Sessão";
     const exs = new Set(validas.map((s) => s.exercicioId)).size;
     subtitulo = `${exs} exercício${exs === 1 ? "" : "s"} · ${validas.length} série${validas.length === 1 ? "" : "s"}`;
     kcal = estimarCaloriasDaSessao({ totalSeries: validas.length, pesoKg, registrosCardioDoDia: cardioDoDia }).total;

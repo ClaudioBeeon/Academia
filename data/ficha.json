@@ -1,31 +1,32 @@
 {
   "versao": "1.0",
-  "dataAtualizacao": "2026-10-17",
-  "nome": "Bloco 1 — Peito, bíceps e postura (revisão 24/09)",
-  "duracaoSemanas": 4,
-  "baseadoEm": "auditoria 2026-08-23 · base-cientifica-hipertrofia-forca.md · referencia-consolidada-app-treino.md · auditoria científica 2026-09-24",
-  "porqueEstaFichaExiste": "Ficha fixa, prescrita, em vez de gerada pelo app. A auditoria mostrou que o gerador invertia prioridade (tríceps 20,5 séries contra 12 do peito) e produzia 21 séries de empurrar contra 6 de puxar — proporção que reforça ombros e pescoço pra frente. Aqui cada exercício, série e descanso está definido de propósito. Revisada na auditoria científica de 24/09/2026: remada curvada virou puxada fechada, mesa flexora virou flexora sentada, uma rosca martelo virou rosca inclinada, o deltoide posterior deixou de se repetir em dias seguidos, cardio ficou só nos dias 2 e 5 e cada sessão cabe em ~60 min. Em 26/09/2026 o dia de pernas virou Pernas + Impulsão (pedido do dono, levantador de vôlei): força pesada + saltos, que rende mais salto que cada um sozinho, mantendo o volume de coxa. No mesmo dia o box jump virou salto vertical no chão (a academia não tem caixote). Em 29/09/2026 entraram potência de ataque pro vôlei (rotação explosiva no cabo e pullover no dia 2, lenhador no lugar da prancha no dia 3) e força de dedo pro toque (pinça com anilha no dia 5). Ainda em 29/09/2026 o lenhador do dia 3 virou explosivo (pedido do dono) e passou pro começo do dia. Em 17/10/2026, plano de 3 semanas pra secar: musculação continua pesada (é o sinal pra manter o músculo) e o cardio subiu pra 20 min nos treinos 1, 2, 3 e 5 (10 min leve depois de pernas). Em dia de vôlei o jogo é o cardio.",
+  "dataAtualizacao": "2027-01-01",
+  "nome": "Bloco 1 — Peito, bíceps e postura (4 treinos, 2027)",
+  "duracaoSemanas": 7,
+  "baseadoEm": "pesquisa de 01/01/2027 (reports/Treino e dieta para 2027.md) · auditorias de 2026-08-23 e 2026-09-24",
+  "porqueEstaFichaExiste": "Quatro treinos com dia certo na semana, no lugar de cinco em rodízio. A ficha antiga pedia 5 treinos e 97 séries; de 24/08 a 30/12/2026 foram feitos 2,9 treinos por semana, e o peito recebeu 8,9 séries em vez de 15. Agora são 60 séries: peito terça, sexta e domingo, sempre com pelo menos um dia livre no meio; perna só terça e sexta, longe do vôlei (segunda, quinta e domingo); sábado de folga total. O vôlei é o cardio do dia.",
   "objetivos": {
-    "prioridade1": "reduzir gordura abdominal — resolvido pela dieta, o treino protege massa magra",
-    "prioridade2": "hipertrofia de peito — 15 séries/semana, sempre primeiro na sessão",
-    "prioridade3": "hipertrofia de bíceps — 12 séries diretas/semana (~18 contando as remadas e puxadas)",
-    "prioridade4": "equilibrar a frente e as costas do ombro — 12 séries diretas de costas (6 delas verticais) e 6 de deltoide posterior por semana. A mudança de postura em si depende mais das pausas no expediente do que do treino, e a evidência de que exercício corrige postura é modesta.",
-    "secundario": "coxas e impulsão pro vôlei, sem que perna vire prioridade — força pesada no hack + saltos no começo do dia, ~8 séries de quadríceps e 6 de posterior",
-    "manutencao": "glúteo, panturrilha e abdômen em volume mínimo deliberado"
+    "prioridade1": "reduzir gordura abdominal: quem resolve é a dieta, o treino protege o músculo",
+    "prioridade2": "crescer o peito: 14 séries por semana, sempre primeiro na sessão (11 na semana 1)",
+    "prioridade3": "manter costas e parte de trás do ombro à altura do peito: 12 e 3 séries diretas",
+    "secundario": "bíceps, ombro lateral e coxa: 6, 6 e 11 séries diretas, mais o que já recebem nos outros exercícios",
+    "manutencao": "glúteo, panturrilha e abdômen em volume mínimo, de propósito"
   },
   "balancoEmpurraPuxa": {
-    "empurrar": "15 séries de peito + 6 de tríceps + 6 de elevação lateral",
-    "puxar": "12 de costas (6 verticais, 6 horizontais) + 6 de deltoide posterior + 12 de bíceps",
-    "porque": "Não existe proporção ideal comprovada entre empurrar e puxar — a meta antiga de 1:1,8 não tinha estudo por trás. O que importa é cada músculo receber o volume da categoria dele. As costas, que tinham 6 séries no programa original, agora têm 12."
+    "empurrar": "14 séries de peito + 4 de tríceps + 6 de elevação lateral",
+    "puxar": "12 de costas (6 verticais, 6 horizontais) + 3 de ombro de trás + 6 de bíceps",
+    "porque": "São 14 séries de peito pra 15 de costas e ombro de trás. Não existe proporção ideal comprovada; o que importa é cada músculo receber a sua dose."
   },
   "regrasGerais": {
     "cadenciaPadrao": "Suba com intenção — rápido, mas controlado (o guia de ritmo marca ~2 s porque é o que dá com carga de verdade). Desça em 2 a 3 segundos, sem largar o peso. Descer controlado é técnica e segurança: alongar a descida além disso não faz o músculo crescer mais (Schoenfeld 2015; Amdi & King 2025).",
     "rirExplicado": "RIR = repetições que ainda sobravam. RIR 2 significa que você pararia a série conseguindo fazer mais 2. Não conte com precisão de laboratório: se no fim da série você tinha certeza de que faria mais 4 ou 5, a série foi leve demais. O app pergunta o RIR no fim de cada série — responda o que aconteceu de verdade: é esse número, junto com as reps, que decide quando a carga sobe.",
     "amplitude": "Amplitude completa e controlada em tudo. Se precisar encurtar a amplitude pra levantar o peso, o peso está errado.",
-    "falhaTotal": "Só na ÚLTIMA série, e só nos exercícios marcados com falhaNaUltimaSerie: true (isoladores e máquinas). Nunca em supino com halteres, stiff, hack ou leg press — o risco técnico não compensa o ganho. Na semana de entrada e no deload, ninguém vai à falha.",
+    "falhaTotal": "Só na ÚLTIMA série, e só nos exercícios de máquina ou cabo marcados pra isso. Nunca em supino com halteres, stiff, hack ou leg press. No domingo, na semana 1 e no deload, ninguém vai ao limite.",
     "quandoNaoProgredir": "Estagnar 2 a 3 semanas é normal e esperado, não é falha do programa. Só é sinal de ação quando o desempenho CAI em 2 sessões seguidas com o mesmo peso.",
-    "ordem": "Faça na ordem escrita. O primeiro exercício é feito com você mais descansado — por isso peito abre os dias 1, 3 e 5, e hack e stiff abrem o dia de pernas.",
-    "seFaltarTempo": "Corte pela ordem de corte que aparece na fila: primeiro os marcados como opcionais, depois os outros na ordem indicada. Peito e bíceps nunca saem. O cardio sai antes de qualquer exercício."
+    "ordem": "Faça na ordem escrita. O peito abre os treinos A, C e D, com você mais descansado. No C, hack e stiff vêm antes das costas.",
+    "seFaltarTempo": "Use a versão curta, que tem só 3 exercícios, ou corte na ordem que aparece na lista. O peito nunca sai. O cardio sai antes de qualquer exercício.",
+    "seFaltarUmDia": "Perdeu a terça ou a sexta? O app põe o supino daquele dia no treino seguinte, antes do resto. A perna espera o próximo dia de perna. Perdeu a quarta? O B cabe na quinta de manhã. Nunca dobre treino.",
+    "sono": "Dormiu menos de 6 horas? Mantenha o peso e faça 1 série a menos em cada exercício. Duas noites ruins seguidas? Troque o treino por folga ou caminhada."
   },
   "progressaoDupla": {
     "comoFunciona": "Cada exercício tem uma faixa de repetições (ex.: 8–12). Comece com um peso que te leve ao fundo da faixa (8) no RIR-alvo. A cada sessão, tente ganhar repetição. Quando TODAS as séries chegarem ao topo da faixa (12) dentro do RIR-alvo, suba a carga no menor incremento disponível e volte pro fundo da faixa (8).",
@@ -39,7 +40,7 @@
     "nome": "Aquecimento postural",
     "duracaoMin": 5,
     "quando": "Antes de todo treino, todos os dias, sem exceção",
-    "porque": "Ombros e pescoço pra frente é um padrão de encurtamento na frente e fraqueza atrás. Estes 5 minutos abrem a frente e acordam a musculatura de trás antes dela ser exigida — e o chin tuck é o único trabalho direto do programa pros flexores profundos do pescoço, que é o que sustenta a cabeça pra trás.",
+    "porque": "Abre a frente do corpo e acorda a parte de trás antes dela ser exigida. O chin tuck é o único trabalho direto do programa pro pescoço, e o giro externo prepara o ombro pro supino e pro vôlei.",
     "exercicios": [
       {
         "nome": "Gato-camelo",
@@ -60,18 +61,22 @@
         "como": "Deitado de lado, joelhos dobrados a 90°, braços estendidos juntos à frente. Abra o braço de cima em arco até o outro lado, acompanhando com o olhar, deixando o peito abrir. Segure 2s no fim da abertura. Alonga peitoral e mobiliza a torácica ao mesmo tempo."
       },
       {
-        "nome": "Face pull leve na polia",
+        "nome": "Giro externo de ombro no cabo",
         "series": 2,
-        "prescricao": "15 repetições com carga bem leve",
-        "como": "Opcional. Mesma execução do face pull do treino, mas com metade da carga. Não é série de trabalho — é pra acordar deltoide posterior e trapézio médio antes deles serem exigidos, e pra você chegar no treino já sentindo onde é que essa musculatura fica. Como o face pull de verdade agora é só no dia 1, este aquecimento não conta como série de trabalho.",
-        "opcional": true
+        "prescricao": "12 a 15 repetições leves por lado",
+        "dias": [
+          1,
+          2,
+          4
+        ],
+        "como": "Polia na altura do cotovelo, cotovelo dobrado a 90° e colado no corpo. Gire o braço pra fora, devagar, sem descolar o cotovelo, e volte controlando. Bem leve: é pra acordar o ombro, não pra cansar."
       }
     ]
   },
   "alongamentos": {
     "peitoralEPescoco": {
       "nome": "Alongamento da frente (dias de peito)",
-      "quando": "No fim dos dias 1, 3 e 5, depois do último exercício (e do cardio, no dia 5)",
+      "quando": "No fim dos treinos A e D, depois do último exercício",
       "porque": "Os dias de peito são os que mais encurtam a cadeia anterior. Alongar logo depois é o momento de maior retorno — e sem isso o volume de peito trabalha contra a postura.",
       "exercicios": [
         {
@@ -87,9 +92,9 @@
       ]
     },
     "coluna": {
-      "nome": "Alongamento de coluna (dia de pernas)",
-      "quando": "No fim do dia 4",
-      "porque": "O dia 4 tem stiff, hack e leg press — as maiores cargas de compressão da semana na lombar. Descomprimir no fim é o que faz você acordar sem a lombar travada no dia seguinte.",
+      "nome": "Alongamento de coluna (treino C)",
+      "quando": "No fim do treino C",
+      "porque": "O C tem hack e stiff, as maiores cargas da semana na lombar. Estes alongamentos aliviam antes de você ir embora.",
       "exercicios": [
         {
           "nome": "Posição da criança",
@@ -113,7 +118,7 @@
     "nome": "Pausa postural no expediente",
     "quando": "A cada ~1h30 entre 9h e 18h, sem contar o almoço",
     "duracaoMin": 2,
-    "porque": "Você passa 8 horas por dia sentado em frente ao computador e treina 5 vezes por semana. O corpo pratica muito mais a postura da cadeira do que a do face pull — por isso o que acontece no expediente pesa mais na correção de ombros e pescoço pra frente do que o que acontece na academia. Estes 2 minutos, 4 ou 5 vezes ao dia, somam mais tempo semanal de correção que o treino inteiro.",
+    "porque": "Você passa 8 horas por dia sentado em frente ao computador e treina 4 vezes por semana. O corpo pratica muito mais a postura da cadeira do que a do face pull — por isso o que acontece no expediente pesa mais na correção de ombros e pescoço pra frente do que o que acontece na academia. Estes 2 minutos, 4 ou 5 vezes ao dia, somam mais tempo semanal de correção que o treino inteiro.",
     "limitacao": "O app não consegue te acordar sozinho com ele fechado — isso é limitação de PWA, não escolha de projeto. Use como plano do dia e contador, não como alarme.",
     "exercicios": [
       {
@@ -140,25 +145,32 @@
   },
   "cardioRegras": {
     "ordem": "SEMPRE depois da musculação, nunca antes. Cardio antes rouba a qualidade das séries, que é onde está o resultado.",
-    "modalidade": "Bicicleta, elíptico ou escada. Evite corrida — o componente excêntrico gera mais dano muscular e é a modalidade que mais interfere na hipertrofia de perna.",
-    "intensidade": "Moderada: você consegue falar frases curtas, mas não conversar confortavelmente. Se conseguir cantar, está leve demais; se não conseguir falar, está forte demais pro objetivo.",
+    "modalidade": "Bicicleta ou caminhada com leve subida. Corrida não: soma impacto ao que o vôlei já dá nas pernas.",
+    "intensidade": "Leve: um ritmo em que dê pra conversar.",
     "caminhada": "Caminhada leve é livre, todo dia, inclusive nos dias de descanso. Não interfere em nada e é a melhor ferramenta de gasto calórico pro objetivo da barriga.",
     "avisoImportante": "Se a fadiga acumular ao longo do bloco, corte cardio ANTES de cortar treino. A musculação é o que protege sua massa magra no déficit.",
-    "quando": "Só nos dias 2 e 5, os mais curtos — nos outros a musculação sozinha já passa de 45 min. Nos dias sem cardio, caminhe: a meta de passos faz o papel do gasto calórico."
+    "quando": "O vôlei de segunda, quinta e domingo já é cardio. Na academia, só 20 min na quarta, depois do treino B. Entre as semanas 5 e 8, passe pra 20 min na terça, quarta e sexta só se a cintura não estiver caindo."
   },
   "dias": [
     {
       "numero": 1,
-      "titulo": "Peito (inclinado) + Costas + Deltoide posterior + Tríceps",
-      "foco": "Peito na porção clavicular e o grosso do trabalho postural",
+      "letra": "A",
+      "diaDaSemana": 2,
+      "titulo": "Treino A · Peito forte, costas e perna leve",
+      "musculos": [
+        "peito",
+        "costas",
+        "quadriceps",
+        "posterior_coxa",
+        "panturrilha",
+        "deltoide_posterior"
+      ],
+      "foco": "Supino pesado depois da folga do peito, e perna leve porque você vem de dois dias de vôlei",
       "duracaoEstimadaMin": 50,
-      "totalSeries": 17,
-      "notaDoDia": "O crucifixo inverso foi pro dia 3: aqui ele vinha logo depois do face pull, repetindo a mesma função. Sem cardio hoje — com o aquecimento a sessão já fica em ~55 min.",
-      "cardio": {
-        "modalidade": "bicicleta",
-        "duracaoMin": 20,
-        "intensidade": "moderada"
-      },
+      "temPerna": true,
+      "reporSeFaltar": "supino_inclinado_halteres",
+      "notaDoDia": "Terça é livre de vôlei, mas vem depois de duas noites de jogo. Por isso a perna de hoje é a leve, e a pesada fica na sexta.",
+      "cardio": null,
       "alongamentoFinal": "peitoralEPescoco",
       "exercicios": [
         {
@@ -173,7 +185,7 @@
           "descansoSegundos": 120,
           "tempo": "2s subindo · 3s descendo",
           "falhaNaUltimaSerie": false,
-          "porqueEstaAqui": "Peito é prioridade e abre o dia com você descansado. O banco a 30° desloca o trabalho pra porção clavicular (peito superior), região que tende a crescer mais com o inclinado do que com o reto (Chaves 2020 — evidência ainda limitada, em iniciantes).",
+          "porqueEstaAqui": "Peito é prioridade e abre o dia com você descansado. O banco a 30° puxa o trabalho pra parte de cima do peito, que pode crescer mais com o inclinado (Chaves 2020, estudo pequeno com iniciantes).",
           "comoExecutar": "Banco entre 30 e 35°, não mais que isso — acima de 45° o ombro rouba o exercício. Escápulas presas pra trás e pra baixo no banco o tempo todo, peito aberto. Desça em 3 segundos até sentir o peito alongar, sem bater os halteres. Suba com intenção em 1 segundo, sem travar o cotovelo no topo e sem encostar os halteres um no outro — pare antes, mantendo tensão.",
           "quandoSubirCarga": "Quando as 5 séries chegarem a 12 repetições com RIR 2. Aí sobe 2 kg por halter e volta pra 8 repetições.",
           "atencao": "Não vá à falha aqui. É composto com halteres — falhar significa halter caindo perto do seu rosto. Pare com 2 sobrando.",
@@ -184,7 +196,10 @@
             "pausaBase": 0,
             "verboSubida": "subindo",
             "verboDescida": "descendo"
-          }
+          },
+          "cargaDePartida": 18,
+          "seriesCurta": 3,
+          "notaCarga": "Se não der 8 repetições com 18 kg, volte pra 16."
         },
         {
           "ordem": 2,
@@ -195,10 +210,10 @@
             "max": 12
           },
           "rirAlvo": 1,
-          "descansoSegundos": 120,
+          "descansoSegundos": 90,
           "tempo": "2s puxando · 3s voltando",
-          "falhaNaUltimaSerie": false,
-          "porqueEstaAqui": "Costas subiu de 6 para 12 séries semanais por causa da postura. A puxada trabalha o dorsal na vertical e ensina a escápula a deprimir — o oposto de ombro subido e pra frente.",
+          "falhaNaUltimaSerie": true,
+          "porqueEstaAqui": "Um dos quatro exercícios de costas da semana, 12 séries ao todo. Trabalha o dorsal na vertical e ensina o ombro a descer, o oposto de ombro subido e pra frente.",
           "comoExecutar": "Pegada um pouco mais aberta que os ombros. Antes de puxar, ABAIXE os ombros (afaste a orelha do ombro) — esse é o movimento que a maioria pula. Puxe a barra até a altura do queixo levando os cotovelos pra baixo e pra trás, peito pra cima. Volte em 3 segundos deixando a escápula subir de novo no fim, sem soltar o peso.",
           "quandoSubirCarga": "Quando as 3 séries fecharem 12 repetições com RIR 1. Sobe 2,5 kg (uma placa) e volta pra 8.",
           "atencao": "Nada de jogar o tronco pra trás pra vencer o peso. Se precisar balançar, tire carga.",
@@ -210,35 +225,95 @@
             "verboSubida": "puxando",
             "verboDescida": "voltando"
           },
+          "cargaDePartida": 37.5,
+          "seriesCurta": 2,
           "corte": 3
         },
         {
           "ordem": 3,
-          "exercicioId": "remada_baixa_maquina",
-          "series": 3,
+          "exercicioId": "leg_press_45",
+          "series": 2,
           "repeticoes": {
             "min": 10,
-            "max": 15
+            "max": 12
           },
           "rirAlvo": 1,
-          "descansoSegundos": 90,
-          "tempo": "2s puxando · 2s voltando · 1s de aperto no topo",
+          "descansoSegundos": 120,
+          "tempo": "2s empurrando · 3s descendo",
           "falhaNaUltimaSerie": false,
-          "porqueEstaAqui": "A remada é o exercício de retração escapular por excelência — é ela que puxa o ombro pra trás, exatamente o movimento que a sua postura precisa. Por isso vem com pausa no fim, que a puxada não tem.",
-          "comoExecutar": "Peito aberto, tronco parado. Puxe com os cotovelos rentes ao corpo até a mão chegar no abdômen e APERTE as escápulas uma contra a outra por 1 segundo antes de voltar. Esse aperto é o exercício — sem ele você fez só um puxão de braço. Volte em 2s deixando a escápula se afastar no fim.",
-          "quandoSubirCarga": "Quando as 3 séries chegarem a 15 repetições mantendo o aperto de 1s. Sobe 2,5 kg e volta pra 10.",
-          "atencao": "Ombro nunca sobe em direção à orelha. Se o trapézio superior tomar conta, alivie a carga.",
+          "porqueEstaAqui": "Dose leve de coxa no exercício mais estável. A perna pesada é na sexta.",
+          "comoExecutar": "Pés na largura do quadril, no meio da plataforma. Desça em 3 segundos até o joelho chegar perto de 90°, SEM que o quadril saia do banco (é aí que a lombar arredonda). Empurre sem travar o joelho no topo.",
+          "quandoSubirCarga": "Quando as 2 séries fecharem 12 repetições. Sobe 10 kg e volta pra 10.",
+          "atencao": "O ponto onde o quadril começa a rolar pra fora do banco é o seu limite de amplitude. Descer além disso não treina mais perna, só castiga a lombar.",
           "cadencia": {
             "concentrica": 2,
-            "pausaTopo": 1,
-            "excentrica": 2,
+            "pausaTopo": 0,
+            "excentrica": 3,
             "pausaBase": 0,
-            "verboSubida": "puxando",
-            "verboDescida": "voltando"
-          }
+            "verboSubida": "empurrando",
+            "verboDescida": "descendo"
+          },
+          "cargaDePartida": 80,
+          "seriesCurta": 2,
+          "corte": 5
         },
         {
           "ordem": 4,
+          "exercicioId": "cadeira_flexora_sentada",
+          "series": 3,
+          "repeticoes": {
+            "min": 8,
+            "max": 12
+          },
+          "rirAlvo": 1,
+          "descansoSegundos": 90,
+          "tempo": "2s flexionando · 3s voltando",
+          "falhaNaUltimaSerie": true,
+          "porqueEstaAqui": "Sentado, a parte de trás da coxa trabalha esticada: em 12 semanas cresceu cerca de 14%, contra 9% deitado (Maeo 2021). Se a academia não tiver, use Trocar e escolha a mesa flexora.",
+          "comoExecutar": "Ajuste o encosto pra o joelho ficar alinhado com o eixo da máquina e trave a coxa com o apoio de cima. Flexione levando o calcanhar pra baixo e pra trás até o fim e volte em 3 segundos até quase esticar a perna, sem deixar a placa bater.",
+          "quandoSubirCarga": "Quando as 3 séries fecharem 12 repetições. Sobe 2,5 kg e volta pra 8.",
+          "atencao": "Quadril encostado no banco o tempo todo. Pode ir à falha na última série.",
+          "cadencia": {
+            "concentrica": 2,
+            "pausaTopo": 0,
+            "excentrica": 3,
+            "pausaBase": 0,
+            "verboSubida": "flexionando",
+            "verboDescida": "voltando"
+          },
+          "cargaDePartida": 35,
+          "corte": 4,
+          "notaCarga": "Foi leve da última vez. Se sobrarem 3 ou mais repetições, suba uma placa já na 2ª série."
+        },
+        {
+          "ordem": 5,
+          "exercicioId": "panturrilha_em_pe_maquina",
+          "series": 2,
+          "repeticoes": {
+            "min": 8,
+            "max": 12
+          },
+          "rirAlvo": 1,
+          "descansoSegundos": 60,
+          "tempo": "1s subindo · 3s descendo · 1s de pausa embaixo",
+          "falhaNaUltimaSerie": true,
+          "porqueEstaAqui": "Duas séries bastam pra manter a panturrilha: ela já trabalha em todo salto do vôlei.",
+          "comoExecutar": "Suba na ponta do pé o máximo possível e desça em 3 segundos até o calcanhar ficar abaixo do degrau, com PAUSA DE 2 SEGUNDOS no alongamento embaixo. Essa pausa é o exercício — panturrilha responde à posição alongada muito mais que à contração no topo.",
+          "quandoSubirCarga": "Quando as 2 séries fecharem 12 repetições com a pausa embaixo. Sobe o mínimo e volta pra 8.",
+          "atencao": "Sem pular. Se você quicar pra subir, a panturrilha não trabalha — o tendão trabalha.",
+          "cadencia": {
+            "concentrica": 1,
+            "pausaTopo": 0,
+            "excentrica": 3,
+            "pausaBase": 1,
+            "verboSubida": "subindo",
+            "verboDescida": "descendo"
+          },
+          "cargaDePartida": 25,
+          "corte": 1
+        },
+        {
+          "ordem": 6,
           "exercicioId": "face_pull_polia",
           "series": 3,
           "repeticoes": {
@@ -246,10 +321,10 @@
             "max": 20
           },
           "rirAlvo": 1,
-          "descansoSegundos": 75,
+          "descansoSegundos": 60,
           "tempo": "2s puxando · 2s voltando · 1s de aperto no topo",
           "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Trabalha deltoide posterior, trapézio médio e rotadores externos — a parte de trás do ombro, que ficava sem trabalho nenhum no programa original. Junto com o crucifixo inverso do dia 3, fecha 6 séries diretas de deltoide posterior por semana, em dias separados. Ajuda o equilíbrio entre frente e trás do ombro; a postura em si muda mais pelo que você faz sentado o dia todo do que pelo treino.",
+          "porqueEstaAqui": "Parte de trás do ombro e rotadores, que equilibram o volume de peito. Remadas e puxadas completam o resto.",
           "comoExecutar": "Corda na polia na altura do rosto. Puxe SEPARANDO as mãos, levando os cotovelos pra trás e pra cima, até as mãos ficarem ao lado das orelhas e os polegares apontarem pra trás. Aperte 1 segundo. Volte controlado em 2s. Pense em 'abrir', não em 'puxar'.",
           "quandoSubirCarga": "Quando fechar 20 repetições nas 3 séries com boa forma. Sobe o mínimo possível (1 kg) e volta pra 12 — aqui a carga sobe devagar de propósito.",
           "atencao": "Carga leve. Este exercício é 100% execução: se você precisar usar o corpo pra puxar, perdeu o alvo. Pode ir à falha na última série, é seguro.",
@@ -261,70 +336,39 @@
             "verboSubida": "puxando",
             "verboDescida": "voltando"
           },
+          "cargaDePartida": 37,
           "corte": 2
-        },
-        {
-          "ordem": 5,
-          "exercicioId": "triceps_pulley_corda",
-          "series": 3,
-          "repeticoes": {
-            "min": 10,
-            "max": 15
-          },
-          "rirAlvo": 1,
-          "descansoSegundos": 75,
-          "tempo": "2s empurrando · 2s voltando",
-          "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Tríceps caiu de 2 exercícios por dia pra 1. Ele já recebe cerca de 5 séries indiretas por semana dos supinos — o volume direto que faltava é pouco, e o excesso anterior era justamente o que roubava o tempo deste dia.",
-          "comoExecutar": "Cotovelos fixos ao lado do corpo, sem se afastarem. Empurre pra baixo e ABRA a corda no fim do movimento, separando as mãos. Volte em 2s até sentir o tríceps alongar, sem deixar o cotovelo ir pra frente.",
-          "quandoSubirCarga": "Quando as 3 séries fecharem 15 repetições. Sobe 1 kg e volta pra 10.",
-          "atencao": "Pode ir à falha na última série. É isolador em cabo, risco zero.",
-          "cadencia": {
-            "concentrica": 2,
-            "pausaTopo": 0,
-            "excentrica": 2,
-            "pausaBase": 0,
-            "verboSubida": "empurrando",
-            "verboDescida": "voltando"
-          },
-          "corte": 1
         }
-      ]
+      ],
+      "totalSeries": 18
     },
     {
       "numero": 2,
-      "titulo": "Costas + Bíceps",
-      "foco": "Segundo dia de puxar da semana e o grosso do bíceps",
-      "duracaoEstimadaMin": 50,
-      "totalSeries": 18,
-      "notaDoDia": "Dia curto de propósito — é um dos dois dias com cardio. A remada curvada saiu (duas remadas seguidas, a segunda com a lombar e a pegada já cansadas) e entrou a puxada fechada, que dobra o trabalho vertical das costas na semana.",
+      "letra": "B",
+      "diaDaSemana": 3,
+      "recuperarEm": [
+        4
+      ],
+      "titulo": "Treino B · Costas, braços e ombro",
+      "musculos": [
+        "costas",
+        "biceps",
+        "triceps",
+        "ombro",
+        "abdomen"
+      ],
+      "foco": "Dia sem peito e sem perna: o peito descansa e a perna fica inteira pro vôlei de quinta",
+      "duracaoEstimadaMin": 40,
+      "notaDoDia": "Pra ganhar tempo, alterne a rosca com o tríceps: um descansa enquanto o outro trabalha. Se faltar na quarta, este treino cabe na quinta de manhã.",
       "cardio": {
-        "modalidade": "escada",
+        "modalidade": "bicicleta",
         "duracaoMin": 20,
-        "intensidade": "moderada"
+        "intensidade": "leve"
       },
       "alongamentoFinal": null,
       "exercicios": [
         {
           "ordem": 1,
-          "exercicioId": "rotacao_cabo_explosiva",
-          "series": 3,
-          "repeticoes": {
-            "min": 5,
-            "max": 5
-          },
-          "rirAlvo": 4,
-          "descansoSegundos": 60,
-          "tempo": "gira rápido · volta devagar",
-          "falhaNaUltimaSerie": false,
-          "potencia": true,
-          "porqueEstaAqui": "Potência de ataque: na cortada, a força das pernas passa pelo tronco girando antes de chegar no braço. Sem medicine ball na academia, a rotação rápida no cabo treina o mesmo gesto. Poucas repetições, todas no máximo de velocidade.",
-          "comoExecutar": "Polia na altura do peito, de lado pra ela, pés na largura dos ombros e joelhos levemente dobrados. Segura o puxador com as duas mãos, braços quase esticados. Gira o tronco o mais rápido possível pro lado de fora, começando pelo quadril, e volta devagar. 5 de um lado, depois 5 do outro — isso é uma série.",
-          "quandoSubirCarga": "Não é pra ficar pesado. Se as 5 saem rápidas e fáceis, sobe um furo; se ficarem lentas, a carga está alta.",
-          "atencao": "Quem gira é o quadril e o tronco, não os braços dobrando. Lombar firme, sem torcer só a coluna."
-        },
-        {
-          "ordem": 2,
           "exercicioId": "remada_serrote_halter",
           "series": 3,
           "repeticoes": {
@@ -346,61 +390,12 @@
             "pausaBase": 0,
             "verboSubida": "puxando",
             "verboDescida": "voltando"
-          }
+          },
+          "cargaDePartida": 18,
+          "seriesCurta": 2
         },
         {
-          "ordem": 3,
-          "exercicioId": "puxada_pegada_fechada",
-          "series": 3,
-          "repeticoes": {
-            "min": 8,
-            "max": 12
-          },
-          "rirAlvo": 1,
-          "descansoSegundos": 120,
-          "tempo": "2s puxando · 3s voltando",
-          "falhaNaUltimaSerie": false,
-          "corte": 1,
-          "porqueEstaAqui": "Entrou no lugar da remada curvada (auditoria 24/09). O dia já abre com uma remada (serrote); a curvada era uma segunda remada, a mais técnica e a que mais carrega a lombar, feita com a pegada cansada e com RIR 3 — pouco estímulo pelo custo. A puxada fechada dobra o trabalho vertical do dorsal na semana (de 3 para 6 séries) sem carga na coluna.",
-          "comoExecutar": "Triângulo ou pegada neutra na polia alta. Antes de puxar, abaixe os ombros (afaste da orelha). Puxe até a parte de cima do peito levando os cotovelos pra baixo, rentes ao corpo, peito pra cima. Volte em 3 segundos deixando o braço esticar e a escápula subir no fim, sem soltar o peso.",
-          "quandoSubirCarga": "Quando as 3 séries fecharem 12 repetições com RIR 1. Sobe 2,5 kg e volta pra 8.",
-          "atencao": "Nada de jogar o tronco pra trás pra vencer o peso. Se precisar balançar, tire carga.",
-          "cadencia": {
-            "concentrica": 2,
-            "pausaTopo": 0,
-            "excentrica": 3,
-            "pausaBase": 0,
-            "verboSubida": "puxando",
-            "verboDescida": "voltando"
-          }
-        },
-        {
-          "ordem": 4,
-          "exercicioId": "pullover_cabo",
-          "series": 3,
-          "repeticoes": {
-            "min": 10,
-            "max": 12
-          },
-          "rirAlvo": 2,
-          "descansoSegundos": 75,
-          "tempo": "2s puxando · 3s voltando",
-          "falhaNaUltimaSerie": false,
-          "cadencia": {
-            "concentrica": 2,
-            "pausaTopo": 0,
-            "excentrica": 3,
-            "pausaBase": 0,
-            "verboSubida": "puxando",
-            "verboDescida": "voltando"
-          },
-          "porqueEstaAqui": "O grande dorsal é o músculo que puxa o braço pra baixo na hora da cortada. O pullover treina esse gesto (braço esticado, de cima pra baixo) de um jeito que a puxada não treina.",
-          "comoExecutar": "De frente pra polia alta, com barra reta ou corda, um passo pra trás e tronco levemente inclinado. Braços quase esticados, cotovelos fixos. Puxa em arco até a barra chegar perto das coxas e volta devagar até sentir a costa alongar.",
-          "quandoSubirCarga": "Quando as 3 séries fecharem 12 repetições com 2 sobrando. Sobe um furo e volta pra 10.",
-          "atencao": "Não dobre os cotovelos no meio: aí vira tríceps."
-        },
-        {
-          "ordem": 5,
+          "ordem": 2,
           "exercicioId": "rosca_direta_barra_w",
           "series": 3,
           "repeticoes": {
@@ -408,10 +403,10 @@
             "max": 12
           },
           "rirAlvo": 1,
-          "descansoSegundos": 90,
+          "descansoSegundos": 60,
           "tempo": "2s subindo · 3s descendo",
           "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Bíceps é prioridade sua. A rosca direta é o exercício de maior carga do grupo e por isso vem primeiro entre os de braço, com você ainda inteiro.",
+          "porqueEstaAqui": "A rosca de maior carga, por isso vem primeiro entre os de braço, com você ainda inteiro.",
           "comoExecutar": "Cotovelos colados ao lado do corpo e FIXOS — eles não vão pra frente. Suba em 1s até pouco antes do bíceps 'descansar' no topo, e desça em 3 segundos completos até esticar o braço. A descida lenta é onde o bíceps cresce; subir jogando e largando é o erro mais comum da academia inteira.",
           "quandoSubirCarga": "Quando as 3 séries fecharem 12 repetições com RIR 1. Sobe 2,5 kg e volta pra 8.",
           "atencao": "Zero balanço de tronco. Se você precisa dar impulso com o quadril, o peso está errado — e o bíceps recebe menos, não mais.",
@@ -422,159 +417,52 @@
             "pausaBase": 0,
             "verboSubida": "subindo",
             "verboDescida": "descendo"
-          }
+          },
+          "cargaDePartida": 17.5,
+          "seriesCurta": 2
         },
         {
-          "ordem": 6,
-          "exercicioId": "rosca_martelo_halteres",
-          "series": 3,
+          "ordem": 3,
+          "exercicioId": "triceps_pulley_corda",
+          "series": 2,
           "repeticoes": {
             "min": 10,
             "max": 15
           },
           "rirAlvo": 1,
-          "descansoSegundos": 75,
-          "tempo": "2s subindo · 3s descendo",
-          "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Pegada neutra pega mais o braquial e o braquiorradial, que ficam junto do bíceps e dão espessura ao braço visto de lado. Agora é a única rosca martelo da semana — a do dia 5 virou rosca inclinada, mais específica pro bíceps.",
-          "comoExecutar": "Palmas viradas uma pra outra o tempo todo, como se segurasse dois martelos. Cotovelos fixos. Pode alternar os braços ou fazer os dois juntos. Desça em 3s até esticar. De brinde, trabalha o antebraço.",
-          "quandoSubirCarga": "Quando as 3 séries chegarem a 15 repetições. Sobe 2 kg por halter e volta pra 10.",
-          "atencao": "Pode ir à falha na última série.",
-          "cadencia": {
-            "concentrica": 2,
-            "pausaTopo": 0,
-            "excentrica": 3,
-            "pausaBase": 0,
-            "verboSubida": "subindo",
-            "verboDescida": "descendo"
-          }
-        }
-      ]
-    },
-    {
-      "numero": 3,
-      "titulo": "Peito (horizontal) + Ombros + Tríceps + Abdômen",
-      "foco": "Peito na porção esternal, deltoide lateral e posterior, e o abdômen da semana",
-      "duracaoEstimadaMin": 50,
-      "totalSeries": 20,
-      "notaDoDia": "O crucifixo inverso veio do dia 1: assim o deltoide posterior é treinado duas vezes na semana, com 48 h entre elas. O desenvolvimento de ombro segue fora — o deltoide anterior já cresce com os supinos. A prancha virou opcional. O lenhador virou explosivo e abre o dia: potência se treina descansado.",
-      "cardio": {
-        "modalidade": "eliptico",
-        "duracaoMin": 20,
-        "intensidade": "moderada"
-      },
-      "alongamentoFinal": "peitoralEPescoco",
-      "exercicios": [
-        {
-          "ordem": 1,
-          "exercicioId": "lenhador_cabo",
-          "series": 3,
-          "repeticoes": {
-            "min": 5,
-            "max": 5
-          },
-          "rirAlvo": 4,
           "descansoSegundos": 60,
-          "tempo": "puxa rápido · volta devagar",
-          "falhaNaUltimaSerie": false,
-          "potencia": true,
-          "porqueEstaAqui": "Potência de ataque, junto com a rotação explosiva do dia 2: a rotação gira na horizontal, o lenhador gira em diagonal, de cima pra baixo — o mesmo caminho do braço e do tronco na cortada. Vem primeiro, com você descansado, porque explosivo cansado vira só exercício lento.",
-          "comoExecutar": "Polia alta, de lado pra ela. Segura o puxador com as duas mãos acima do ombro e puxa em diagonal até o lado oposto do quadril o mais rápido possível, começando pelo quadril e girando o pé de trás junto, braços quase esticados. Volta devagar. 5 de um lado, depois 5 do outro — isso é uma série.",
-          "quandoSubirCarga": "Não é pra ficar pesado. Se as 5 saem rápidas e fáceis, sobe um furo; se ficarem lentas, a carga está alta.",
-          "atencao": "A força sai do quadril e do tronco, não dos braços dobrando. Lombar firme, sem torcer só a coluna. Se a velocidade cair, a série acabou."
-        },
-        {
-          "ordem": 2,
-          "exercicioId": "supino_reto_maquina",
-          "series": 5,
-          "repeticoes": {
-            "min": 8,
-            "max": 12
-          },
-          "rirAlvo": 1,
-          "descansoSegundos": 120,
-          "tempo": "2s empurrando · 3s voltando",
+          "tempo": "2s empurrando · 2s voltando",
           "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Segundo dos três ângulos de peito da semana. O reto concentra o trabalho na porção esternal (peito médio/inferior). Variar o ângulo entre os dias ajuda a crescer o peito por inteiro, não só a parte que um exercício pega melhor (Kassiano 2022).",
-          "comoExecutar": "Ajuste o banco pra que as pegadas fiquem na altura do meio do peito, não do pescoço. Escápulas presas pra trás e pra baixo. Empurre com intenção, sem travar o cotovelo, e volte em 3 segundos até sentir o peito abrir. Não deixe as placas baterem entre as repetições.",
-          "quandoSubirCarga": "Quando as 5 séries chegarem a 12 repetições com RIR 1. Sobe 2,5 kg e volta pra 8.",
-          "atencao": "Por ser máquina, aqui você PODE ir à falha na última série com segurança — é a vantagem de máquina sobre peso livre e o motivo dela estar no programa.",
-          "cadencia": {
-            "concentrica": 2,
-            "pausaTopo": 0,
-            "excentrica": 3,
-            "pausaBase": 0,
-            "verboSubida": "empurrando",
-            "verboDescida": "voltando"
-          }
-        },
-        {
-          "ordem": 3,
-          "exercicioId": "elevacao_lateral_maquina",
-          "series": 3,
-          "repeticoes": {
-            "min": 12,
-            "max": 20
-          },
-          "rirAlvo": 1,
-          "descansoSegundos": 75,
-          "tempo": "2s subindo · 3s descendo",
-          "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Deltoide lateral é o único da cintura escapular que dá largura sem piorar a postura — ele não puxa o ombro pra frente como o anterior. Por isso foi o volume de ombro que ficou quando o desenvolvimento saiu. Substituiu a versão no cabo depois de dificuldade recorrente controlando o movimento sem compensar com o ombro subindo (trapézio assumindo o lugar do deltoide) — a máquina trava o braço no plano certo e tira essa margem de erro.",
-          "comoExecutar": "Ajuste o encosto pra o eixo de rotação da máquina ficar na altura do seu ombro — esse ajuste importa mais que a carga aqui. Suba o braço até a altura do ombro, não mais. Desça em 3s resistindo.",
-          "quandoSubirCarga": "Quando fechar 20 repetições nas 3 séries. Sobe 2 kg e volta pra 12.",
-          "atencao": "Ajuste o encosto antes de cada série — assento errado muda o ângulo de trabalho inteiro. Se ainda sentir o ombro subindo (encolhendo) no início do movimento, reduza a carga: o trapézio ainda está roubando o trabalho do deltoide.",
-          "cadencia": {
-            "concentrica": 2,
-            "pausaTopo": 0,
-            "excentrica": 3,
-            "pausaBase": 0,
-            "verboSubida": "subindo",
-            "verboDescida": "descendo"
-          },
-          "corte": 5
-        },
-        {
-          "ordem": 4,
-          "exercicioId": "crucifixo_inverso_maquina",
-          "series": 3,
-          "repeticoes": {
-            "min": 12,
-            "max": 20
-          },
-          "rirAlvo": 1,
-          "descansoSegundos": 75,
-          "tempo": "2s abrindo · 2s voltando",
-          "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Segunda dose semanal de deltoide posterior, 48 h depois do face pull do dia 1. Antes ficava no dia 1, logo depois do face pull — a mesma função duas vezes seguidas, a segunda rendendo menos. É o exercício com maior ativação do deltoide posterior (Franke 2015).",
-          "comoExecutar": "Peito apoiado no encosto, braços quase estendidos e levemente abaixo da linha do ombro. Abra puxando com os COTOVELOS, não com as mãos — imagine que suas mãos são só ganchos. Pare quando os braços estiverem na linha do corpo. Volte em 2s sem deixar as placas baterem.",
-          "quandoSubirCarga": "Quando as 3 séries chegarem a 20 repetições. Sobe 2,5 kg e volta pra 12.",
-          "atencao": "Ombro longe da orelha o tempo todo. Se o trapézio superior encolher, você trocou o músculo-alvo pelo que já é tenso demais.",
+          "porqueEstaAqui": "O tríceps já trabalha em todo supino. Duas séries aqui e duas no francês completam o que falta.",
+          "comoExecutar": "Cotovelos fixos ao lado do corpo, sem se afastarem. Empurre pra baixo e ABRA a corda no fim do movimento, separando as mãos. Volte em 2s até sentir o tríceps alongar, sem deixar o cotovelo ir pra frente.",
+          "quandoSubirCarga": "Quando as 2 séries fecharem 15 repetições. Sobe o mínimo e volta pra 10.",
+          "atencao": "Pode ir à falha na última série. É isolador em cabo, risco zero.",
           "cadencia": {
             "concentrica": 2,
             "pausaTopo": 0,
             "excentrica": 2,
             "pausaBase": 0,
-            "verboSubida": "abrindo",
+            "verboSubida": "empurrando",
             "verboDescida": "voltando"
           },
+          "cargaDePartida": 38,
           "corte": 3
         },
         {
-          "ordem": 5,
+          "ordem": 4,
           "exercicioId": "triceps_frances_halteres",
-          "series": 3,
+          "series": 2,
           "repeticoes": {
             "min": 10,
             "max": 15
           },
           "rirAlvo": 1,
-          "descansoSegundos": 90,
+          "descansoSegundos": 60,
           "tempo": "2s subindo · 3s descendo",
           "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Carrega o tríceps na posição alongada, que o pulley não faz. Junto com o pulley do dia 1, cobre as duas pontas do músculo com apenas 6 séries diretas na semana. Substituiu a testa com barra W, que exige estabilidade fina de cotovelo em movimento bilateral — o halter permite ajustar cada braço e é mais fácil de controlar perto da posição alongada.",
+          "porqueEstaAqui": "Trabalha o tríceps esticado, que o pulley não faz.",
           "comoExecutar": "Sentado ou em pé, halteres acima da cabeça, cotovelos apontados pro teto e FIXOS. Desça o(s) halter(es) atrás da cabeça em 3 segundos até sentir o tríceps alongar. Suba sem deixar o cotovelo abrir pros lados.",
-          "quandoSubirCarga": "Quando as 3 séries chegarem a 15 repetições. Sobe 2 kg e volta pra 10.",
+          "quandoSubirCarga": "Quando as 2 séries chegarem a 15 repetições. Sobe 2 kg e volta pra 10.",
           "atencao": "Se sentir incômodo no cotovelo, reduza a amplitude (não desça tanto atrás da cabeça) ou troque por corda na polia alta. Nunca insista em dor articular.",
           "cadencia": {
             "concentrica": 2,
@@ -584,338 +472,11 @@
             "verboSubida": "subindo",
             "verboDescida": "descendo"
           },
-          "corte": 4
-        },
-        {
-          "ordem": 6,
-          "exercicioId": "abdominal_polia_alta",
-          "series": 3,
-          "repeticoes": {
-            "min": 12,
-            "max": 20
-          },
-          "rirAlvo": 1,
-          "descansoSegundos": 60,
-          "tempo": "2s flexionando · 2s voltando",
-          "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Abdômen entra como manutenção, 3 séries na semana — e é importante ser honesto: isso NÃO acelera a perda da barriga. Nenhum exercício faz isso. O abdômen está aqui como músculo, o déficit calórico é que trata a gordura. Substituiu a versão na máquina depois de dor na lombar — ajoelhado, o quadril fica livre pra acompanhar o tronco em vez de preso num encosto que pode não bater com a curva natural da sua coluna.",
-          "comoExecutar": "Ajoelhado de frente pra polia alta, segure a corda perto do rosto. Flexione o TRONCO vindo do abdômen, arredondando a coluna, sem puxar com os braços — eles só seguram a corda no lugar. Volte em 2s sem relaxar totalmente.",
-          "quandoSubirCarga": "Quando as 3 séries fecharem 20 repetições. Sobe 2,5 kg e volta pra 12.",
-          "atencao": "Se sentir o pescoço trabalhando mais que a barriga, reduza a carga. Se a lombar incomodar de novo mesmo nessa versão, para e me avisa — não é pra insistir em dor lombar em exercício nenhum de abdômen.",
-          "cadencia": {
-            "concentrica": 2,
-            "pausaTopo": 0,
-            "excentrica": 2,
-            "pausaBase": 0,
-            "verboSubida": "flexionando",
-            "verboDescida": "voltando"
-          },
+          "cargaDePartida": 26,
           "corte": 2
-        }
-      ]
-    },
-    {
-      "numero": 4,
-      "titulo": "Pernas + Impulsão",
-      "foco": "Salto pro vôlei (potência + força) sem perder coxa",
-      "duracaoEstimadaMin": 55,
-      "totalSeries": 23,
-      "notaDoDia": "Os saltos vêm primeiro, com você descansado, e são poucos e no máximo: você já salta muito no vôlei. Se jogou vôlei ou futebol forte nas últimas 48 h, pule os dois primeiros exercícios e faça só a força. Pare uma série de salto se a altura cair ou a aterrissagem ficar barulhenta. Dor no tendão do joelho: tire os saltos e avise.",
-      "cardio": {
-        "modalidade": "bicicleta",
-        "duracaoMin": 10,
-        "intensidade": "leve"
-      },
-      "alongamentoFinal": "coluna",
-      "exercicios": [
-        {
-          "ordem": 1,
-          "exercicioId": "salto_vertical_alcance",
-          "series": 3,
-          "repeticoes": {
-            "min": 3,
-            "max": 3
-          },
-          "rirAlvo": 4,
-          "descansoSegundos": 90,
-          "tempo": "salto máximo · uns 10 s parado entre um salto e outro",
-          "falhaNaUltimaSerie": false,
-          "potencia": true,
-          "porqueEstaAqui": "Impulsão sem precisar de caixote: é o mesmo salto do bloqueio e do levantamento em suspensão. Força pesada + saltos rende mais salto que qualquer um dos dois sozinho (Pagaduan 2020; Cormier 2020). São só 9 saltos, bem menos do que você dá num jogo.",
-          "comoExecutar": "No chão, perto de uma parede ou pilar. Pés na largura do quadril: desce rápido até mais ou menos 1/4 de agachamento, balançando os braços pra trás, e salta o mais alto que conseguir, esticando as duas mãos pro alto como no bloqueio e tentando encostar num ponto alto da parede. Aterrissa suave, primeiro na ponta dos pés e já dobrando o joelho, alinhado com o pé. Para, respira uns 10 s e faz o próximo — um salto de cada vez, sem emendar.",
-          "quandoSubirCarga": "Não tem carga. Marque na parede (fita ou giz) o ponto mais alto que você alcança e tente passar dele com o tempo.",
-          "atencao": "Se o salto cair de altura ou a aterrissagem ficar pesada e barulhenta, pare a série. Jogou forte nas últimas 48 h: pule este exercício."
-        },
-        {
-          "ordem": 2,
-          "exercicioId": "agachamento_salto_smith",
-          "series": 3,
-          "repeticoes": {
-            "min": 4,
-            "max": 4
-          },
-          "rirAlvo": 4,
-          "descansoSegundos": 90,
-          "tempo": "desce rápido · explode pra cima",
-          "falhaNaUltimaSerie": false,
-          "potencia": true,
-          "porqueEstaAqui": "Potência: treina o músculo a produzir força rápido, que é o que decide a altura do salto. A carga é leve de propósito — a potência máxima no salto acontece com pouco ou nenhum peso (Jiménez-Reyes 2015).",
-          "comoExecutar": "No Smith, com só a barra ou até ~25% do peso que você usa no agachamento. Desce rápido até mais ou menos 1/4 de agachamento e salta o mais alto possível, aterrissando suave com o joelho levemente dobrado, e já emenda a próxima.",
-          "quandoSubirCarga": "Não é pra subir carga como nos outros: se todas as repetições saírem rápidas e altas, pode subir um pouco, mas nunca a ponto de o salto ficar lento.",
-          "atencao": "Se a repetição ficar lenta ou baixa, a carga está alta demais. Jogou forte nas últimas 48 h: pule este exercício."
-        },
-        {
-          "ordem": 3,
-          "exercicioId": "agachamento_hack_maquina",
-          "series": 4,
-          "repeticoes": {
-            "min": 5,
-            "max": 6
-          },
-          "rirAlvo": 2,
-          "descansoSegundos": 165,
-          "tempo": "2s subindo · 3s descendo",
-          "falhaNaUltimaSerie": false,
-          "porqueEstaAqui": "A base da impulsão é a força: agachamento pesado melhora o salto mais que outros exercícios de quadril (Asghari 2025) e segura a coxa. Agora com carga mais alta e menos repetições (5–6) do que antes (8–12).",
-          "comoExecutar": "Pés na largura do quadril, um pouco à frente do corpo. Desça em 3 segundos até a coxa passar da paralela, mantendo o lombar colado no apoio. Suba com intenção sem travar o joelho.",
-          "quandoSubirCarga": "Quando as 4 séries fecharem 6 repetições com RIR 2. Sobe 5 kg e volta pra 5.",
-          "atencao": "Descida controlada, subida o mais rápida possível (com intenção de explodir). Não vá à falha: é força, não cansaço.",
-          "cadencia": {
-            "concentrica": 2,
-            "pausaTopo": 0,
-            "excentrica": 3,
-            "pausaBase": 0,
-            "verboSubida": "subindo",
-            "verboDescida": "descendo"
-          }
-        },
-        {
-          "ordem": 4,
-          "exercicioId": "stiff_halteres",
-          "series": 3,
-          "repeticoes": {
-            "min": 6,
-            "max": 8
-          },
-          "rirAlvo": 2,
-          "descansoSegundos": 120,
-          "tempo": "2s subindo · 3s descendo",
-          "falhaNaUltimaSerie": false,
-          "porqueEstaAqui": "Carrega o posterior de coxa alongado, pela extensão do quadril — o melhor estímulo pra cabeça longa do bíceps femoral (Bourne 2017). Subiu pra 2º: antes vinha depois de 8 séries de quadríceps, com glúteo, lombar e pegada já cansados, justamente no exercício do dia com mais risco pra lombar.",
-          "comoExecutar": "Joelhos LEVEMENTE dobrados e travados nessa posição — eles não dobram mais durante o movimento. Empurre o quadril pra trás deixando os halteres deslizarem rente à perna. Desça em 3 segundos até sentir o alongamento atrás da coxa, e suba empurrando o quadril pra frente.",
-          "quandoSubirCarga": "Quando as 3 séries chegarem a 8 repetições com RIR 2. Sobe 2 kg por halter e volta pra 6.",
-          "atencao": "A coluna NÃO arredonda em nenhum momento. Se arredondou, você desceu além da sua mobilidade — pare antes. RIR 2; se a lombar começar a perder a posição antes disso, encerre a série ali.",
-          "cadencia": {
-            "concentrica": 2,
-            "pausaTopo": 0,
-            "excentrica": 3,
-            "pausaBase": 0,
-            "verboSubida": "subindo",
-            "verboDescida": "descendo"
-          }
         },
         {
           "ordem": 5,
-          "exercicioId": "leg_press_45",
-          "series": 2,
-          "repeticoes": {
-            "min": 10,
-            "max": 12
-          },
-          "rirAlvo": 1,
-          "descansoSegundos": 90,
-          "tempo": "2s empurrando · 3s descendo",
-          "falhaNaUltimaSerie": false,
-          "porqueEstaAqui": "Volume de coxa depois da parte de força: é o exercício mais estável e seguro pra ir perto da falha com as pernas já cansadas.",
-          "comoExecutar": "Pés na largura do quadril, no meio da plataforma. Desça em 3 segundos até o joelho chegar perto de 90°, SEM que o quadril saia do banco (é aí que a lombar arredonda). Empurre sem travar o joelho no topo.",
-          "quandoSubirCarga": "Quando as 2 séries fecharem 12 repetições. Sobe 10 kg e volta pra 10.",
-          "atencao": "O ponto onde o quadril começa a rolar pra fora do banco é o seu limite de amplitude. Descer além disso não treina mais perna, só castiga a lombar.",
-          "cadencia": {
-            "concentrica": 2,
-            "pausaTopo": 0,
-            "excentrica": 3,
-            "pausaBase": 0,
-            "verboSubida": "empurrando",
-            "verboDescida": "descendo"
-          },
-          "corte": 2
-        },
-        {
-          "ordem": 6,
-          "exercicioId": "cadeira_flexora_sentada",
-          "series": 3,
-          "repeticoes": {
-            "min": 8,
-            "max": 12
-          },
-          "rirAlvo": 1,
-          "descansoSegundos": 90,
-          "tempo": "2s flexionando · 3s voltando",
-          "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Substituiu a mesa flexora deitada. Sentado, o quadril fica dobrado e os isquiotibiais trabalham alongados: num estudo de 12 semanas a versão sentada fez o posterior crescer ~14% contra ~9% na deitada (Maeo 2021). Se a sua academia não tiver essa máquina, use 'Trocar' e escolha a mesa flexora — ela funciona, só rende um pouco menos.",
-          "comoExecutar": "Ajuste o encosto pra o joelho ficar alinhado com o eixo da máquina e trave a coxa com o apoio de cima. Flexione levando o calcanhar pra baixo e pra trás até o fim e volte em 3 segundos até quase esticar a perna, sem deixar a placa bater.",
-          "quandoSubirCarga": "Quando as 3 séries fecharem 12 repetições. Sobe 2,5 kg e volta pra 8.",
-          "atencao": "Quadril encostado no banco o tempo todo. Pode ir à falha na última série.",
-          "cadencia": {
-            "concentrica": 2,
-            "pausaTopo": 0,
-            "excentrica": 3,
-            "pausaBase": 0,
-            "verboSubida": "flexionando",
-            "verboDescida": "voltando"
-          }
-        },
-        {
-          "ordem": 7,
-          "exercicioId": "panturrilha_em_pe_maquina",
-          "series": 3,
-          "repeticoes": {
-            "min": 8,
-            "max": 10
-          },
-          "rirAlvo": 1,
-          "descansoSegundos": 60,
-          "tempo": "1s subindo · 3s descendo · 1s de pausa embaixo",
-          "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Pesada e lenta pra deixar o tendão de Aquiles mais rígido e forte — é ele que devolve a energia no salto (Bohm 2015). Mais carga e menos repetições do que antes.",
-          "comoExecutar": "Suba na ponta do pé o máximo possível e desça em 3 segundos até o calcanhar ficar abaixo do degrau, com PAUSA DE 2 SEGUNDOS no alongamento embaixo. Essa pausa é o exercício — panturrilha responde à posição alongada muito mais que à contração no topo.",
-          "quandoSubirCarga": "Quando as 3 séries fecharem 10 repetições com a pausa embaixo. Sobe 5 kg e volta pra 8.",
-          "atencao": "Sem pular. Se você quicar pra subir, a panturrilha não trabalha — o tendão trabalha.",
-          "cadencia": {
-            "concentrica": 1,
-            "pausaTopo": 0,
-            "excentrica": 3,
-            "pausaBase": 1,
-            "verboSubida": "subindo",
-            "verboDescida": "descendo"
-          },
-          "corte": 3
-        },
-        {
-          "ordem": 8,
-          "exercicioId": "cadeira_extensora",
-          "series": 2,
-          "repeticoes": {
-            "min": 12,
-            "max": 15
-          },
-          "rirAlvo": 1,
-          "descansoSegundos": 60,
-          "tempo": "2s subindo · 3s descendo · 1s de aperto no topo",
-          "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Fecha o quadríceps com o exercício de menor fadiga sistêmica do grupo, e é o único que trabalha bem o reto femoral — a parte da frente da coxa que o leg press quase não pega (Kinoshita 2026). São 2 séries porque o quadríceps já recebeu 6 do hack e do leg press: 8 por sessão é escolha de tempo e fadiga, não um limite fisiológico.",
-          "comoExecutar": "Se o encosto regular, incline pra trás — com o quadril mais aberto o reto femoral trabalha mais (Larsen 2025). Costas apoiadas, encoste o rolo logo acima do tornozelo. Estenda até quase travar e APERTE 1 segundo no topo. Desça em 3s sem deixar a placa bater.",
-          "quandoSubirCarga": "Quando as 2 séries fecharem 15 repetições. Sobe 2,5 kg e volta pra 12.",
-          "atencao": "Único exercício do programa com RIR 0 nas séries de trabalho — pode e deve chegar bem perto da falha. É seguro e é onde você compra estímulo barato.",
-          "cadencia": {
-            "concentrica": 2,
-            "pausaTopo": 1,
-            "excentrica": 3,
-            "pausaBase": 0,
-            "verboSubida": "subindo",
-            "verboDescida": "descendo"
-          },
-          "corte": 1
-        }
-      ],
-      "regrasImpulsao": {
-        "depoisDeJogo": "Jogou vôlei ou futebol forte nas últimas 48 h: pule o salto vertical e o agachamento com salto; faça só a força.",
-        "qualidade": "Todo salto é no máximo. Se a altura cair ou a aterrissagem ficar barulhenta, a série acabou.",
-        "joelho": "Dor no tendão abaixo da patela: tire os saltos e continue só com a força até passar.",
-        "teste": "A cada 3 semanas, no começo da sessão e depois do aquecimento: 3 saltos com as mãos na cintura no app My Jump, 1 min de pausa, registre o melhor em Evolução → Salto vertical."
-      }
-    },
-    {
-      "numero": 5,
-      "titulo": "Peito (alongado) + Bíceps + Ombro + Antebraço",
-      "foco": "Terceiro ângulo de peito e o fechamento de braço da semana",
-      "duracaoEstimadaMin": 50,
-      "totalSeries": 19,
-      "notaDoDia": "Fecha a rotação de ângulos do peito: inclinado no dia 1, reto no dia 3, alongado hoje. A segunda rosca martelo virou rosca inclinada, mais específica pro bíceps. A rosca de punho virou opcional.",
-      "cardio": {
-        "modalidade": "bicicleta",
-        "duracaoMin": 20,
-        "intensidade": "moderada"
-      },
-      "alongamentoFinal": "peitoralEPescoco",
-      "exercicios": [
-        {
-          "ordem": 1,
-          "exercicioId": "crucifixo_cabo_cross",
-          "series": 5,
-          "repeticoes": {
-            "min": 12,
-            "max": 20
-          },
-          "rirAlvo": 1,
-          "descansoSegundos": 90,
-          "tempo": "2s fechando · 3s abrindo · 1s de aperto no topo",
-          "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Terceiro ângulo do peito na semana. O cabo mantém tensão com o peito ALONGADO, onde o supino fica mais fácil — treinar na posição alongada tende a render igual ou mais que o contrário (Wolf 2023). Completa os dois supinos com um ângulo e um perfil de carga diferentes.",
-          "comoExecutar": "Polias na altura do ombro ou um pouco acima. Braços quase estendidos, cotovelo levemente dobrado e FIXO. Feche em arco cruzando um pouco as mãos à frente e aperte 1 segundo. Abra em 3 segundos até sentir o peito esticar bem — sem deixar o ombro rolar pra frente no fim da abertura.",
-          "quandoSubirCarga": "Quando as 5 séries fecharem 20 repetições com RIR 1. Sobe 1 kg por lado e volta pra 12.",
-          "atencao": "Não deixe o ombro se antecipar. Se o ombro vai pra frente na abertura, você trocou peito por cápsula anterior do ombro — exatamente o que a sua postura não precisa. Amplitude confortável, não máxima.",
-          "cadencia": {
-            "concentrica": 2,
-            "pausaTopo": 1,
-            "excentrica": 3,
-            "pausaBase": 0,
-            "verboSubida": "fechando",
-            "verboDescida": "abrindo"
-          }
-        },
-        {
-          "ordem": 2,
-          "exercicioId": "rosca_scott_maquina",
-          "series": 3,
-          "repeticoes": {
-            "min": 10,
-            "max": 15
-          },
-          "rirAlvo": 1,
-          "descansoSegundos": 90,
-          "tempo": "2s subindo · 3s descendo",
-          "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "O apoio do braço elimina qualquer compensação de corpo, então é o exercício de bíceps onde você chega mais perto da falha com segurança. Também carrega o bíceps alongado, complementando a rosca direta do dia 2.",
-          "comoExecutar": "Axila apoiada na almofada, braço inteiro em contato. Desça em 3 segundos até quase esticar o cotovelo — mas NÃO relaxe totalmente embaixo, mantenha tensão. Suba controlado sem tirar o braço do apoio.",
-          "quandoSubirCarga": "Quando as 3 séries fecharem 15 repetições. Sobe 2 kg e volta pra 10.",
-          "atencao": "Esticar o braço bruscamente embaixo com carga é a forma mais comum de machucar o cotovelo na rosca Scott. Desça devagar sempre.",
-          "cadencia": {
-            "concentrica": 2,
-            "pausaTopo": 0,
-            "excentrica": 3,
-            "pausaBase": 0,
-            "verboSubida": "subindo",
-            "verboDescida": "descendo"
-          }
-        },
-        {
-          "ordem": 3,
-          "exercicioId": "rosca_inclinada_halteres",
-          "series": 3,
-          "repeticoes": {
-            "min": 10,
-            "max": 15
-          },
-          "rirAlvo": 1,
-          "descansoSegundos": 75,
-          "tempo": "2s subindo · 3s descendo",
-          "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Substituiu a segunda rosca martelo da semana. Bíceps é prioridade e o martelo aparecia 2 vezes — 6 das 12 séries diretas no exercício menos específico pro bíceps. Com a palma pra cima o bíceps trabalha mais (Coratella 2023), e com o banco inclinado o braço fica atrás do corpo, alongando a cabeça longa. O martelo continua no dia 2.",
-          "comoExecutar": "Banco a 45–60°, costas apoiadas, braços pendurados atrás da linha do tronco, palmas pra frente. Suba sem trazer o cotovelo pra frente e desça em 3 segundos até esticar o braço. Sem banco livre, faça sentado ou em pé alternando os braços, sempre com a palma pra cima.",
-          "quandoSubirCarga": "Quando as 3 séries fecharem 15 repetições. Sobe 1 kg por halter e volta pra 10.",
-          "atencao": "A carga é bem menor que a da rosca em pé — é normal. Não deixe o ombro rolar pra frente na subida.",
-          "cadencia": {
-            "concentrica": 2,
-            "pausaTopo": 0,
-            "excentrica": 3,
-            "pausaBase": 0,
-            "verboSubida": "subindo",
-            "verboDescida": "descendo"
-          }
-        },
-        {
-          "ordem": 4,
           "exercicioId": "elevacao_lateral_maquina",
           "series": 3,
           "repeticoes": {
@@ -923,11 +484,11 @@
             "max": 20
           },
           "rirAlvo": 1,
-          "descansoSegundos": 75,
+          "descansoSegundos": 60,
           "tempo": "2s subindo · 3s descendo",
           "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Segunda e última dose de deltoide lateral na semana, fechando as 6 séries. Largura de ombro sem custo postural.",
-          "comoExecutar": "Igual ao dia 3: ajuste o encosto pra o eixo da máquina ficar na altura do ombro, sobe até a altura do ombro, desce em 3s resistindo.",
+          "porqueEstaAqui": "A parte do lado do ombro é a que dá largura, e larga em cima faz a cintura parecer menor. São 6 séries por semana, metade hoje e metade na sexta.",
+          "comoExecutar": "Ajuste o encosto pra o eixo da máquina ficar na altura do ombro. Suba o braço até a altura do ombro, não mais, e desça em 3 segundos resistindo.",
           "quandoSubirCarga": "Quando fechar 20 repetições nas 3 séries. Sobe 2 kg e volta pra 12.",
           "atencao": "Ajuste o encosto antes de cada série. Se sentir o ombro subindo (encolhendo) no início do movimento, reduza a carga.",
           "cadencia": {
@@ -938,128 +499,403 @@
             "verboSubida": "subindo",
             "verboDescida": "descendo"
           },
-          "corte": 2
+          "cargaDePartida": 14,
+          "seriesCurta": 2,
+          "corte": 4
         },
         {
-          "ordem": 5,
-          "exercicioId": "rosca_punho_barra",
+          "ordem": 6,
+          "exercicioId": "abdominal_polia_alta",
           "series": 2,
           "repeticoes": {
-            "min": 15,
-            "max": 25
+            "min": 12,
+            "max": 20
           },
           "rirAlvo": 1,
           "descansoSegundos": 60,
-          "tempo": "2s subindo · 2s descendo",
+          "tempo": "2s flexionando · 2s voltando",
           "falhaNaUltimaSerie": true,
-          "porqueEstaAqui": "Opcional. Fortalece a pegada e o antebraço, que já trabalham na rosca martelo e em todas as remadas e puxadas. Primeira a sair se faltar tempo.",
-          "comoExecutar": "Sentado, antebraços apoiados nas coxas ou no banco, punhos pra fora da borda, palmas pra cima. Deixe a barra ROLAR até a ponta dos dedos, feche a mão trazendo de volta e suba só flexionando o punho. Amplitude é pequena — isso é normal.",
-          "quandoSubirCarga": "Quando as 2 séries fecharem 25 repetições. Sobe 1 kg e volta pra 15.",
-          "atencao": "Carga leve e repetições altas. Antebraço é músculo de resistência, não adianta carregar.",
+          "porqueEstaAqui": "Mantém o abdômen forte. Não queima a gordura da barriga: nenhum exercício faz isso, quem faz é a dieta.",
+          "comoExecutar": "Ajoelhado de frente pra polia alta, segure a corda perto do rosto. Flexione o TRONCO vindo do abdômen, arredondando a coluna, sem puxar com os braços — eles só seguram a corda no lugar. Volte em 2s sem relaxar totalmente.",
+          "quandoSubirCarga": "Quando as 2 séries fecharem 20 repetições. Sobe 2,5 kg e volta pra 12.",
+          "atencao": "Se sentir o pescoço trabalhando mais que a barriga, reduza a carga. Se a lombar incomodar de novo mesmo nessa versão, para e me avisa — não é pra insistir em dor lombar em exercício nenhum de abdômen.",
           "cadencia": {
             "concentrica": 2,
             "pausaTopo": 0,
             "excentrica": 2,
             "pausaBase": 0,
+            "verboSubida": "flexionando",
+            "verboDescida": "voltando"
+          },
+          "cargaDePartida": 30,
+          "corte": 1
+        }
+      ],
+      "totalSeries": 15
+    },
+    {
+      "numero": 3,
+      "letra": "C",
+      "diaDaSemana": 5,
+      "titulo": "Treino C · Peito forte, perna forte e costas",
+      "musculos": [
+        "peito",
+        "quadriceps",
+        "posterior_coxa",
+        "costas",
+        "ombro"
+      ],
+      "foco": "Segundo dia forte de peito, 3 dias depois do primeiro, com a perna pesada da semana",
+      "duracaoEstimadaMin": 50,
+      "temPerna": true,
+      "reporSeFaltar": "supino_reto_maquina",
+      "notaDoDia": "A perna pesada fica aqui porque sábado é folga total e o próximo jogo é só no domingo.",
+      "cardio": null,
+      "alongamentoFinal": "coluna",
+      "exercicios": [
+        {
+          "ordem": 1,
+          "exercicioId": "supino_reto_maquina",
+          "series": 5,
+          "repeticoes": {
+            "min": 8,
+            "max": 12
+          },
+          "rirAlvo": 1,
+          "descansoSegundos": 120,
+          "tempo": "2s empurrando · 3s voltando",
+          "falhaNaUltimaSerie": true,
+          "porqueEstaAqui": "Segundo ângulo de peito da semana. Por ser máquina, é o supino mais seguro pra chegar perto do limite.",
+          "comoExecutar": "Ajuste o banco pra que as pegadas fiquem na altura do meio do peito, não do pescoço. Escápulas presas pra trás e pra baixo. Empurre com intenção, sem travar o cotovelo, e volte em 3 segundos até sentir o peito abrir. Não deixe as placas baterem entre as repetições.",
+          "quandoSubirCarga": "Quando as 5 séries chegarem a 12 repetições com RIR 1. Sobe 2,5 kg e volta pra 8.",
+          "atencao": "Por ser máquina, aqui você PODE ir à falha na última série com segurança — é a vantagem de máquina sobre peso livre e o motivo dela estar no programa.",
+          "cadencia": {
+            "concentrica": 2,
+            "pausaTopo": 0,
+            "excentrica": 3,
+            "pausaBase": 0,
+            "verboSubida": "empurrando",
+            "verboDescida": "voltando"
+          },
+          "cargaDePartida": 32.5,
+          "seriesCurta": 3
+        },
+        {
+          "ordem": 2,
+          "exercicioId": "agachamento_hack_maquina",
+          "series": 3,
+          "repeticoes": {
+            "min": 6,
+            "max": 10
+          },
+          "rirAlvo": 2,
+          "descansoSegundos": 120,
+          "tempo": "2s subindo · 3s descendo",
+          "falhaNaUltimaSerie": false,
+          "porqueEstaAqui": "O principal exercício de coxa da semana, e a força dele ajuda no salto.",
+          "comoExecutar": "Pés na largura do quadril, um pouco à frente do corpo. Desça em 3 segundos até a coxa passar da paralela, mantendo o lombar colado no apoio. Suba com intenção sem travar o joelho.",
+          "quandoSubirCarga": "Quando as 3 séries fecharem 10 repetições com 2 sobrando. Sobe 5 kg e volta pra 6.",
+          "atencao": "Desça controlado e não vá ao limite: pare com 2 sobrando.",
+          "cadencia": {
+            "concentrica": 2,
+            "pausaTopo": 0,
+            "excentrica": 3,
+            "pausaBase": 0,
             "verboSubida": "subindo",
             "verboDescida": "descendo"
           },
-          "opcional": true,
-          "corte": 1
+          "cargaDePartida": 35,
+          "seriesCurta": 2,
+          "corte": 4,
+          "notaCarga": "Se sobrarem 3 ou mais repetições, vá pra 40 já na 2ª série."
         },
         {
-          "ordem": 6,
-          "exercicioId": "pinca_anilha",
+          "ordem": 3,
+          "exercicioId": "stiff_halteres",
           "series": 3,
           "repeticoes": {
-            "min": 20,
-            "max": 30
+            "min": 8,
+            "max": 12
+          },
+          "rirAlvo": 2,
+          "descansoSegundos": 120,
+          "tempo": "2s subindo · 3s descendo",
+          "falhaNaUltimaSerie": false,
+          "porqueEstaAqui": "Trabalha a parte de trás da coxa esticada, puxando pelo quadril. Vem antes das puxadas pra você ter a lombar descansada.",
+          "comoExecutar": "Joelhos LEVEMENTE dobrados e travados nessa posição — eles não dobram mais durante o movimento. Empurre o quadril pra trás deixando os halteres deslizarem rente à perna. Desça em 3 segundos até sentir o alongamento atrás da coxa, e suba empurrando o quadril pra frente.",
+          "quandoSubirCarga": "Quando as 3 séries chegarem a 12 repetições com 2 sobrando. Sobe 2 kg por halter e volta pra 8.",
+          "atencao": "A coluna NÃO arredonda em nenhum momento. Se arredondou, você desceu além da sua mobilidade — pare antes. RIR 2; se a lombar começar a perder a posição antes disso, encerre a série ali.",
+          "cadencia": {
+            "concentrica": 2,
+            "pausaTopo": 0,
+            "excentrica": 3,
+            "pausaBase": 0,
+            "verboSubida": "subindo",
+            "verboDescida": "descendo"
+          },
+          "cargaDePartida": 14,
+          "corte": 3
+        },
+        {
+          "ordem": 4,
+          "exercicioId": "puxada_pegada_fechada",
+          "series": 3,
+          "repeticoes": {
+            "min": 8,
+            "max": 12
+          },
+          "rirAlvo": 1,
+          "descansoSegundos": 90,
+          "tempo": "2s puxando · 3s voltando",
+          "falhaNaUltimaSerie": true,
+          "porqueEstaAqui": "Costas na vertical de novo, sem carga na lombar, que já trabalhou no stiff.",
+          "comoExecutar": "Triângulo ou pegada neutra na polia alta. Antes de puxar, abaixe os ombros (afaste da orelha). Puxe até a parte de cima do peito levando os cotovelos pra baixo, rentes ao corpo, peito pra cima. Volte em 3 segundos deixando o braço esticar e a escápula subir no fim, sem soltar o peso.",
+          "quandoSubirCarga": "Quando as 3 séries fecharem 12 repetições com RIR 1. Sobe 2,5 kg e volta pra 8.",
+          "atencao": "Nada de jogar o tronco pra trás pra vencer o peso. Se precisar balançar, tire carga.",
+          "cadencia": {
+            "concentrica": 2,
+            "pausaTopo": 0,
+            "excentrica": 3,
+            "pausaBase": 0,
+            "verboSubida": "puxando",
+            "verboDescida": "voltando"
+          },
+          "cargaDePartida": 32.5,
+          "seriesCurta": 2,
+          "corte": 2
+        },
+        {
+          "ordem": 5,
+          "exercicioId": "elevacao_lateral_maquina",
+          "series": 3,
+          "repeticoes": {
+            "min": 12,
+            "max": 20
           },
           "rirAlvo": 1,
           "descansoSegundos": 60,
-          "tempo": "isometria — segure parado",
-          "falhaNaUltimaSerie": false,
-          "porqueEstaAqui": "Dedo firme pro toque: a pinça fortalece exatamente a ponta dos dedos e o polegar, que seguram e empurram a bola no levantamento.",
-          "comoExecutar": "Junta duas anilhas lisas (lado liso pra fora) e segura só com a ponta dos dedos e o polegar, braço esticado ao lado do corpo. Segura parado e conta os segundos. Faz as duas mãos. AQUI A PROGRESSÃO É TEMPO: registre os segundos.",
-          "quandoSubirCarga": "Quando segurar 30 segundos nas 3 séries, use anilhas mais pesadas ou mais largas e volte pra 20 segundos.",
-          "atencao": "Sem dor nas articulações dos dedos. Se doer, use anilhas mais leves."
+          "tempo": "2s subindo · 3s descendo",
+          "falhaNaUltimaSerie": true,
+          "porqueEstaAqui": "As outras 3 séries de ombro da semana.",
+          "comoExecutar": "Ajuste o encosto pra o eixo da máquina ficar na altura do ombro. Suba o braço até a altura do ombro, não mais, e desça em 3 segundos resistindo.",
+          "quandoSubirCarga": "Quando fechar 20 repetições nas 3 séries. Sobe 2 kg e volta pra 12.",
+          "atencao": "Ajuste o encosto antes de cada série. Se sentir o ombro subindo (encolhendo) no início do movimento, reduza a carga.",
+          "cadencia": {
+            "concentrica": 2,
+            "pausaTopo": 0,
+            "excentrica": 3,
+            "pausaBase": 0,
+            "verboSubida": "subindo",
+            "verboDescida": "descendo"
+          },
+          "cargaDePartida": 14,
+          "corte": 1
         }
-      ]
+      ],
+      "totalSeries": 17
+    },
+    {
+      "numero": 4,
+      "letra": "D",
+      "diaDaSemana": 0,
+      "titulo": "Treino D · Peito leve, costas e bíceps",
+      "musculos": [
+        "peito",
+        "costas",
+        "biceps"
+      ],
+      "foco": "Curto e sem ir ao limite, de manhã, pra não atrapalhar o jogo",
+      "duracaoEstimadaMin": 30,
+      "avisoDoDia": "Hoje tem vôlei: faça este treino de manhã, 4 a 6 horas antes do jogo, e não vá ao limite em nenhuma série.",
+      "notaDoDia": "Sem perna, sem supino e sem tríceps, pra não cansar o seu toque. O peito já teve um dia inteiro de folga e agora só leva um estímulo leve.",
+      "cardio": null,
+      "alongamentoFinal": "peitoralEPescoco",
+      "exercicios": [
+        {
+          "ordem": 1,
+          "exercicioId": "crucifixo_cabo_cross",
+          "series": 4,
+          "repeticoes": {
+            "min": 12,
+            "max": 20
+          },
+          "rirAlvo": 2,
+          "descansoSegundos": 90,
+          "tempo": "2s fechando · 3s abrindo · 1s de aperto no topo",
+          "falhaNaUltimaSerie": false,
+          "porqueEstaAqui": "Trabalha o peito esticado e quase sem tríceps, bom pra você, que sentia mais o tríceps no supino. Estava parado desde 25/11.",
+          "comoExecutar": "Polias na altura do ombro ou um pouco acima. Braços quase estendidos, cotovelo levemente dobrado e FIXO. Feche em arco cruzando um pouco as mãos à frente e aperte 1 segundo. Abra em 3 segundos até sentir o peito esticar bem — sem deixar o ombro rolar pra frente no fim da abertura.",
+          "quandoSubirCarga": "Quando as 4 séries fecharem 20 repetições com 2 sobrando. Sobe o mínimo por lado e volta pra 12.",
+          "atencao": "Não deixe o ombro se antecipar. Se o ombro vai pra frente na abertura, você trocou peito por cápsula anterior do ombro — exatamente o que a sua postura não precisa. Amplitude confortável, não máxima.",
+          "cadencia": {
+            "concentrica": 2,
+            "pausaTopo": 1,
+            "excentrica": 3,
+            "pausaBase": 0,
+            "verboSubida": "fechando",
+            "verboDescida": "abrindo"
+          },
+          "cargaDePartida": 13,
+          "seriesCurta": 3
+        },
+        {
+          "ordem": 2,
+          "exercicioId": "remada_baixa_maquina",
+          "series": 3,
+          "repeticoes": {
+            "min": 10,
+            "max": 15
+          },
+          "rirAlvo": 2,
+          "descansoSegundos": 90,
+          "tempo": "2s puxando · 2s voltando · 1s de aperto no topo",
+          "falhaNaUltimaSerie": false,
+          "porqueEstaAqui": "Puxa o ombro pra trás, exatamente o movimento que a sua postura precisa. Por isso tem a pausa de 1 segundo no fim.",
+          "comoExecutar": "Peito aberto, tronco parado. Puxe com os cotovelos rentes ao corpo até a mão chegar no abdômen e APERTE as escápulas uma contra a outra por 1 segundo antes de voltar. Esse aperto é o exercício — sem ele você fez só um puxão de braço. Volte em 2s deixando a escápula se afastar no fim.",
+          "quandoSubirCarga": "Quando as 3 séries chegarem a 15 repetições mantendo o aperto de 1s. Sobe 2,5 kg e volta pra 10.",
+          "atencao": "Ombro nunca sobe em direção à orelha. Se o trapézio superior tomar conta, alivie a carga.",
+          "cadencia": {
+            "concentrica": 2,
+            "pausaTopo": 1,
+            "excentrica": 2,
+            "pausaBase": 0,
+            "verboSubida": "puxando",
+            "verboDescida": "voltando"
+          },
+          "cargaDePartida": 40,
+          "seriesCurta": 2,
+          "corte": 1
+        },
+        {
+          "ordem": 3,
+          "exercicioId": "rosca_inclinada_halteres",
+          "series": 3,
+          "repeticoes": {
+            "min": 10,
+            "max": 15
+          },
+          "rirAlvo": 2,
+          "descansoSegundos": 60,
+          "tempo": "2s subindo · 3s descendo",
+          "falhaNaUltimaSerie": false,
+          "porqueEstaAqui": "Segundo exercício de bíceps da semana. Com o banco inclinado o braço fica atrás do corpo e o bíceps trabalha esticado.",
+          "comoExecutar": "Banco a 45–60°, costas apoiadas, braços pendurados atrás da linha do tronco, palmas pra frente. Suba sem trazer o cotovelo pra frente e desça em 3 segundos até esticar o braço. Sem banco livre, faça sentado ou em pé alternando os braços, sempre com a palma pra cima.",
+          "quandoSubirCarga": "Quando as 3 séries fecharem 15 repetições. Sobe 1 kg por halter e volta pra 10.",
+          "atencao": "A carga é bem menor que a da rosca em pé — é normal. Não deixe o ombro rolar pra frente na subida.",
+          "cadencia": {
+            "concentrica": 2,
+            "pausaTopo": 0,
+            "excentrica": 3,
+            "pausaBase": 0,
+            "verboSubida": "subindo",
+            "verboDescida": "descendo"
+          },
+          "cargaDePartida": 7,
+          "seriesCurta": 2
+        }
+      ],
+      "totalSeries": 10
     }
   ],
   "mesociclo": {
     "duracaoSemanas": 7,
-    "comoUsar": "Bloco de 7 semanas que recomeça sozinho: 6 de treino e 1 de deload. Os exercícios não mudam. O que muda: na semana 1 o RIR-alvo de cada exercício sobe 1 e ninguém vai à falha; das semanas 4 a 6 peito e bíceps ganham +1 série (se o desempenho não estiver caindo); a semana 7 é deload.",
+    "menosSerieNaEntrada": [
+      "peito"
+    ],
+    "serieExtra": [],
+    "comoUsar": "Bloco de 7 semanas que recomeça sozinho: 6 de treino e 1 de deload. Na semana 1 o peito faz uma série a menos por exercício e todo mundo para com uma repetição a mais sobrando. Da semana 2 à 6, a ficha como está. A semana 7 tem metade das séries.",
     "semanas": [
       {
         "semana": 1,
         "rirAlvo": "do exercício + 1",
-        "volume": "base da ficha",
-        "objetivo": "Semana de entrada. Ache as cargas e registre tudo, sem falha.",
+        "volume": "peito 4, 4 e 3 séries",
+        "objetivo": "Semana de entrada. Ache as cargas e registre tudo.",
         "esperado": "Você vai terminar achando que podia mais. É pra ser assim."
       },
       {
         "semana": 2,
         "rirAlvo": "do exercício",
-        "volume": "base da ficha",
-        "objetivo": "A dupla progressão começa pra valer: tente ganhar repetição em cada exercício.",
-        "esperado": "Alguma dor muscular nos exercícios novos é normal e não indica nada."
+        "volume": "ficha completa",
+        "objetivo": "Comece a ganhar repetição em cada exercício.",
+        "esperado": ""
       },
       {
         "semana": 3,
         "rirAlvo": "do exercício",
-        "volume": "base da ficha",
-        "objetivo": "Continue a progressão.",
+        "volume": "ficha completa",
+        "objetivo": "Continue ganhando repetição, depois carga.",
         "esperado": ""
       },
       {
         "semana": 4,
         "rirAlvo": "do exercício",
-        "volume": "+1 série em peito e bíceps",
-        "objetivo": "Supino inclinado, supino reto e crucifixo vão pra 6 séries; roscas vão pra 4. Se o app detectar queda de desempenho, a série extra não entra.",
-        "esperado": "Sessões dos dias 1, 2, 3 e 5 ficam ~5 min mais longas."
+        "volume": "ficha completa",
+        "objetivo": "Continue ganhando repetição, depois carga.",
+        "esperado": ""
       },
       {
         "semana": 5,
         "rirAlvo": "do exercício",
-        "volume": "+1 série em peito e bíceps",
-        "objetivo": "Mesmo da semana 4.",
+        "volume": "ficha completa",
+        "objetivo": "Continue ganhando repetição, depois carga.",
         "esperado": ""
       },
       {
         "semana": 6,
         "rirAlvo": "do exercício",
-        "volume": "+1 série em peito e bíceps",
-        "objetivo": "Última semana antes do deload — é aqui que costumam sair os melhores números.",
-        "esperado": "Fadiga acumulada real. Se o app sugerir deload antes, aceite."
+        "volume": "ficha completa",
+        "objetivo": "Continue ganhando repetição, depois carga.",
+        "esperado": ""
       },
       {
         "semana": 7,
         "rirAlvo": "do exercício + 2 (mínimo 3)",
         "volume": "metade das séries, arredondando pra cima, mesma carga",
-        "objetivo": "Deload. Mantenha aquecimento postural e cardio normais.",
-        "esperado": "Você vai se sentir bem e querer pular. Não pule — na semana seguinte o bloco recomeça sozinho."
+        "objetivo": "Deload. Descansa a articulação e o sono antes do próximo bloco.",
+        "esperado": "Você vai querer fazer mais. Não faça: na semana seguinte o bloco recomeça."
       }
     ],
     "deloadReativo": "Se o desempenho cair em 2 sessões seguidas (reps ou RIR caindo com a mesma carga) em 2 ou mais exercícios, ou houver dor articular persistente, ou bem-estar baixo por 3 check-ins seguidos — antecipe o deload em Config > Bloco de treino. O app avisa quando isso acontece. Atenção: RIR SUBINDO com a mesma carga é o contrário — é sinal de que você ficou mais forte."
   },
   "quandoTrocarAFicha": {
-    "respostaCurta": "Não troque toda semana. Mantenha estes mesmos exercícios por 8 a 12 semanas.",
-    "porque": "Trocar exercício toda semana impede medir progressão — se o exercício muda, você não sabe se ficou mais forte ou só mudou de movimento. A progressão de carga só existe se houver comparação com a sessão anterior no MESMO exercício. A literatura sustenta manter exercícios por 6 a 12 semanas e variar quando o progresso estagnar.",
-    "oQueMudaSemanalmente": "O RIR na semana de entrada e no deload, e +1 série em peito e bíceps nas semanas 4 a 6. Isso é o mesociclo, e o app aplica sozinho.",
-    "oQueMudaAoFimDoBloco": "Depois da semana 7 (deload), o bloco recomeça sozinho na semana 1 com as cargas novas que você conquistou. Só depois de ~12 semanas vale pensar em trocar exercícios.",
+    "respostaCurta": "Não precisa trocar por calendário. Mantenha os exercícios principais enquanto você estiver subindo carga ou repetição.",
+    "porque": "Num estudo com homens treinados, trocar os exercícios toda sessão deu praticamente o mesmo crescimento que manter os mesmos, só que com mais motivação (Baz-Valle 2019). A revisão do assunto diz que um pouco de variação planejada ajuda, e troca demais atrapalha (Kassiano 2022). O corpo não deixa de responder a um exercício aos 2 ou 3 meses: o que para de dar resultado é parar de progredir.",
+    "oQueMudaSemanalmente": "Na semana 1, uma série a menos em cada exercício de peito e uma repetição a mais sobrando. Na semana 7, metade das séries. O app aplica sozinho.",
+    "oQueMudaAoFimDoBloco": "O bloco recomeça na semana 1 com as cargas que você conquistou. Entre 8 e 12 semanas, olhe exercício por exercício e troque só 1 ou 2, se algum travou, incomodou ou enjoou.",
     "trocarAntesDisso": [
-      "Dor articular persistente em um exercício específico — troque só esse, imediatamente",
-      "Um exercício sem progressão nenhuma por 4 semanas seguidas, com sono e dieta em ordem",
-      "Equipamento indisponível na sua academia"
+      "Dor na articulação em um exercício: troque só esse, na hora",
+      "Nenhuma evolução por 4 semanas seguidas, com sono e dieta em ordem",
+      "Aparelho indisponível na sua academia"
     ],
-    "oQueNuncaMuda": "A estrutura: peito primeiro nos dias 1, 3 e 5, e o aquecimento postural. Isso só muda quando os objetivos mudarem."
+    "oQueNuncaMuda": "Peito primeiro nos treinos A, C e D, com um dia livre entre eles, e perna longe do vôlei."
   },
   "avisos": [
     "Se a sua postura tiver assimetria real entre os lados — um ombro mais alto ou mais à frente que o outro — isso pede avaliação de fisioterapeuta. O treino aqui trata o padrão simétrico (ombros e pescoço pra frente); assimetria estrutural é outra conversa e nenhum app diagnostica isso. A remada serrote unilateral ajuda, mas não substitui avaliação.",
     "Este material é estrutura e lógica, não supervisão profissional. Não substitui nutricionista nem personal trainer.",
-    "O obstáculo maior ao crescimento do peito não é o treino, é o tamanho do déficit calórico. Se a dieta ainda estiver perto de 1.100–1.400 kcal, nenhum ajuste de treino compensa — déficit moderado com proteína alta é o que preserva massa magra.",
-    "A cintura registrada no perfil (62 cm) não bate com 170 cm e 71 kg — o esperado seria algo entre 80 e 90 cm. Remeça na altura do umbigo, com o ar solto no fim da expiração, e registre em Evolução: é a métrica principal do objetivo 1."
+    "Se a carga do peito cair 2 treinos seguidos, tire 1 série do crucifixo de domingo. Se o peito travar por 4 semanas, com sono e dieta em ordem, some 1 série em cada exercício de peito."
   ],
-  "revisao": "2026-10-17b"
+  "revisao": "2027-01-01",
+  "inicioPlano": "2027-01-05",
+  "marcos": [
+    {
+      "de": "2027-01-04",
+      "ate": "2027-01-17",
+      "texto": "Duas primeiras semanas: siga a dieta e só meça, sem mudar as calorias. Seu ponto de partida será a média de peso de 11 a 17/01."
+    },
+    {
+      "de": "2027-02-09",
+      "ate": "2027-02-15",
+      "texto": "Revisão da semana 6: compare a média de peso e a cintura com as de 11 a 17/01 antes de mudar qualquer coisa."
+    },
+    {
+      "de": "2027-03-02",
+      "ate": "2027-03-08",
+      "texto": "Semana de pausa da dieta: coma na manutenção, sem exagero, e mantenha a proteína."
+    },
+    {
+      "de": "2027-03-23",
+      "ate": "2027-03-29",
+      "texto": "Revisão das 12 semanas: novas fotos, peso e cintura. É a hora de subir um pouco as calorias."
+    }
+  ]
 }

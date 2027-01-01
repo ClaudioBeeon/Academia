@@ -338,15 +338,20 @@ export async function trazerRevisoesDoRepositorio(db, fetchImpl = globalThis.fet
     const nova = await fetchImpl(ARQUIVOS_PESSOAIS.ficha).then((r) => r.json());
     if (nova?.revisao && nova.versao === fichaAtual.versao && (fichaAtual.revisao ?? "") < nova.revisao) {
       await put(db, "ficha", nova);
+      // Plano novo com data pra começar: o bloco conta a partir dela.
+      if (nova.inicioPlano && nova.inicioPlano !== fichaAtual.inicioPlano) {
+        await put(db, "config", { chave: "inicioDoBloco", valor: nova.inicioPlano });
+      }
       alterados.push("ficha");
     }
   }
 
   const protocolos = await getAll(db, "protocolo");
-  const protocoloAntigo = protocolos.find((p) => p.notaDaAuditoria && !p.notaDaAuditoria20260924);
+  const protocoloAntigo = protocolos.find((p) => p.notaDaAuditoria);
   if (protocoloAntigo) {
     const novo = await fetchImpl(ARQUIVOS_PESSOAIS.protocolo).then((r) => r.json());
-    if (novo?.notaDaAuditoria20260924 && novo.versao === protocoloAntigo.versao) {
+    const maisNovo = !protocoloAntigo.notaDaAuditoria20260924 || (protocoloAntigo.revisao ?? "") < (novo?.revisao ?? "");
+    if (novo?.notaDaAuditoria20260924 && novo.versao === protocoloAntigo.versao && maisNovo) {
       await put(db, "protocolo", novo);
       alterados.push("protocolo");
     }

@@ -14,7 +14,7 @@ import { calcularEstatisticasSessao } from "../engine/sessao.js";
 import { calcularAtividadeMensal } from "../engine/atividade.js";
 import { getCardioRecente } from "../data/cardio.js";
 import { getFicha, getInicioDoBloco } from "../data/ficha.js";
-import { calcularSemanaDoBloco } from "../engine/fichaFixa.js";
+import { calcularSemanaDoBloco, cardioNaData } from "../engine/fichaFixa.js";
 import { avaliarEstadoDoTreino } from "../engine/estadoTreino.js";
 import { getSessoesVolei, getInicioVolei } from "../data/volei.js";
 import { calcularSemanaVolei } from "../engine/volei.js";
@@ -281,7 +281,7 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
   // Dia de vôlei: o card do jogo entra no lugar do cardio da academia.
   if (hojeTemVolei || voleiDeHoje) carrossel.appendChild(montarCardVoleiDoDia(db, hoje, voleiDeHoje, seriesDeHoje.length > 0));
   const cardioNaoVolei = cardioDeHojeLogado && !/v[oô]lei/i.test(cardioDeHojeLogado.modalidade ?? "") ? cardioDeHojeLogado : null;
-  const cardioPrescrito = hojeTemVolei || folgaHoje || adaptacaoHoje.ativa?.semCardio ? null : diaDaFichaHoje?.cardio;
+  const cardioPrescrito = hojeTemVolei || folgaHoje || adaptacaoHoje.ativa?.semCardio ? null : cardioNaData(diaDaFichaHoje?.cardio, hoje);
   if (cardioNaoVolei || cardioPrescrito) {
     carrossel.appendChild(montarCardCardio(cardioNaoVolei, cardioPrescrito, onIrParaCardio, onIniciarCardio, abrirFluxoNovaAtividade));
   }
@@ -294,7 +294,7 @@ export async function montarTelaTreino(db, { onIrParaCardio, onIniciarCardio, on
       todosExercicios, protocolo, todasAsSeries, hoje, diaInfo: diaFuturoInfo, ficha, semanaDoBloco, fadigaDetectada,
     });
     const diaDaFichaFuturo = ficha?.dias?.find((d) => d.numero === numero) ?? null;
-    carrossel.appendChild(montarCardProximoDia(diaFuturoInfo, exerciciosDoDiaFuturo, diaDaFichaFuturo, () => {
+    carrossel.appendChild(montarCardProximoDia(diaFuturoInfo, exerciciosDoDiaFuturo, diaDaFichaFuturo, hoje, () => {
       if (onAbrirDia) onAbrirDia(numero);
     }));
   }
@@ -733,10 +733,10 @@ function montarCardCardio(cardioLogadoHoje, cardioDeHoje, onIrParaCardio, onInic
 }
 
 // Mostra o cardio do dia junto (só os dias que têm) e usa a duração da ficha.
-function montarCardProximoDia(dia, exerciciosDoDia, diaDaFicha, aoClicar) {
+function montarCardProximoDia(dia, exerciciosDoDia, diaDaFicha, hoje, aoClicar) {
   const totalSeries = exerciciosDoDia.reduce((soma, e) => soma + (e.seriesAlvo ?? 3), 0);
   const minutosEstimados = diaDaFicha?.duracaoEstimadaMin ?? exerciciosDoDia.length * MINUTOS_ESTIMADOS_POR_EXERCICIO;
-  const cardio = diaDaFicha?.cardio;
+  const cardio = cardioNaData(diaDaFicha?.cardio, hoje);
   const nomeCardio = cardio ? (NOME_MODALIDADE_CARDIO[cardio.modalidade] ?? cardio.modalidade) : null;
   const card = document.createElement("section");
   card.className = "plano-hero alt clicavel";

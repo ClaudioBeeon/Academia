@@ -4,18 +4,18 @@
   "nome": "Bloco 1 — Peito, bíceps e postura (4 treinos, 2027)",
   "duracaoSemanas": 7,
   "baseadoEm": "pesquisa de 01/01/2027 (reports/Treino e dieta para 2027.md) · auditorias de 2026-08-23 e 2026-09-24",
-  "porqueEstaFichaExiste": "Quatro treinos com dia certo na semana, no lugar de cinco em rodízio. A ficha antiga pedia 5 treinos e 97 séries; de 24/08 a 30/12/2026 foram feitos 2,9 treinos por semana, e o peito recebeu 8,9 séries em vez de 15. Agora são 60 séries: peito terça, sexta e domingo, sempre com pelo menos um dia livre no meio; perna só terça e sexta, longe do vôlei (segunda, quinta e domingo); sábado de folga total. O vôlei é o cardio do dia.",
+  "porqueEstaFichaExiste": "Quatro treinos com dia certo na semana, no lugar de cinco em rodízio. A ficha antiga pedia 5 treinos e 97 séries; de 24/08 a 30/12/2026 foram feitos 2,9 treinos por semana, e o peito recebeu 8,9 séries em vez de 15. Agora são 56 séries, com menos peito e mais cardio, porque a prioridade é secar: peito terça, sexta e domingo, sempre com pelo menos um dia livre no meio; perna só terça e sexta, longe do vôlei (segunda, quinta e domingo); sábado de folga total. Nos dias de vôlei, o jogo é o cardio.",
   "objetivos": {
-    "prioridade1": "reduzir gordura abdominal: quem resolve é a dieta, o treino protege o músculo",
-    "prioridade2": "crescer o peito: 14 séries por semana, sempre primeiro na sessão (11 na semana 1)",
-    "prioridade3": "manter costas e parte de trás do ombro à altura do peito: 12 e 3 séries diretas",
+    "prioridade1": "secar: perder gordura, principalmente da barriga. Quem decide é a comida; o cardio ajuda e a musculação segura o músculo",
+    "prioridade2": "manter e definir o peito: 10 séries por semana, sempre primeiro na sessão, sem baixar o peso",
+    "prioridade3": "manter costas e parte de trás do ombro: 12 e 3 séries diretas",
     "secundario": "bíceps, ombro lateral e coxa: 6, 6 e 11 séries diretas, mais o que já recebem nos outros exercícios",
     "manutencao": "glúteo, panturrilha e abdômen em volume mínimo, de propósito"
   },
   "balancoEmpurraPuxa": {
-    "empurrar": "14 séries de peito + 4 de tríceps + 6 de elevação lateral",
+    "empurrar": "10 séries de peito + 4 de tríceps + 6 de elevação lateral",
     "puxar": "12 de costas (6 verticais, 6 horizontais) + 3 de ombro de trás + 6 de bíceps",
-    "porque": "São 14 séries de peito pra 15 de costas e ombro de trás. Não existe proporção ideal comprovada; o que importa é cada músculo receber a sua dose."
+    "porque": "São 10 séries de peito pra 15 de costas e ombro de trás, o que também ajuda a postura. Não existe proporção ideal comprovada; o que importa é cada músculo receber a sua dose."
   },
   "regrasGerais": {
     "cadenciaPadrao": "Suba com intenção — rápido, mas controlado (o guia de ritmo marca ~2 s porque é o que dá com carga de verdade). Desça em 2 a 3 segundos, sem largar o peso. Descer controlado é técnica e segurança: alongar a descida além disso não faz o músculo crescer mais (Schoenfeld 2015; Amdi & King 2025).",
@@ -149,7 +149,7 @@
     "intensidade": "Leve: um ritmo em que dê pra conversar.",
     "caminhada": "Caminhada leve é livre, todo dia, inclusive nos dias de descanso. Não interfere em nada e é a melhor ferramenta de gasto calórico pro objetivo da barriga.",
     "avisoImportante": "Se a fadiga acumular ao longo do bloco, corte cardio ANTES de cortar treino. A musculação é o que protege sua massa magra no déficit.",
-    "quando": "O vôlei de segunda, quinta e domingo já é cardio. Na academia, só 20 min na quarta, depois do treino B. Entre as semanas 5 e 8, passe pra 20 min na terça, quarta e sexta só se a cintura não estiver caindo."
+    "quando": "O vôlei de segunda, quinta e domingo já é cardio. Na academia: terça, quarta e sexta, depois da musculação. São 20 min nas duas primeiras semanas e 30 min a partir de 19/01. Faltou tempo? Corte o cardio antes de cortar exercício."
   },
   "dias": [
     {
@@ -166,17 +166,25 @@
         "deltoide_posterior"
       ],
       "foco": "Supino pesado depois da folga do peito, e perna leve porque você vem de dois dias de vôlei",
-      "duracaoEstimadaMin": 50,
+      "duracaoEstimadaMin": 45,
       "temPerna": true,
       "reporSeFaltar": "supino_inclinado_halteres",
       "notaDoDia": "Terça é livre de vôlei, mas vem depois de duas noites de jogo. Por isso a perna de hoje é a leve, e a pesada fica na sexta.",
-      "cardio": null,
+      "cardio": {
+        "modalidade": "bicicleta",
+        "duracaoMin": 20,
+        "intensidade": "leve",
+        "mudaEm": {
+          "data": "2027-01-19",
+          "duracaoMin": 30
+        }
+      },
       "alongamentoFinal": "peitoralEPescoco",
       "exercicios": [
         {
           "ordem": 1,
           "exercicioId": "supino_inclinado_halteres",
-          "series": 5,
+          "series": 4,
           "repeticoes": {
             "min": 8,
             "max": 12
@@ -187,7 +195,7 @@
           "falhaNaUltimaSerie": false,
           "porqueEstaAqui": "Peito é prioridade e abre o dia com você descansado. O banco a 30° puxa o trabalho pra parte de cima do peito, que pode crescer mais com o inclinado (Chaves 2020, estudo pequeno com iniciantes).",
           "comoExecutar": "Banco entre 30 e 35°, não mais que isso — acima de 45° o ombro rouba o exercício. Escápulas presas pra trás e pra baixo no banco o tempo todo, peito aberto. Desça em 3 segundos até sentir o peito alongar, sem bater os halteres. Suba com intenção em 1 segundo, sem travar o cotovelo no topo e sem encostar os halteres um no outro — pare antes, mantendo tensão.",
-          "quandoSubirCarga": "Quando as 5 séries chegarem a 12 repetições com RIR 2. Aí sobe 2 kg por halter e volta pra 8 repetições.",
+          "quandoSubirCarga": "Quando as 4 séries chegarem a 12 repetições com RIR 2. Aí sobe 2 kg por halter e volta pra 8 repetições.",
           "atencao": "Não vá à falha aqui. É composto com halteres — falhar significa halter caindo perto do seu rosto. Pare com 2 sobrando.",
           "cadencia": {
             "concentrica": 2,
@@ -340,7 +348,7 @@
           "corte": 2
         }
       ],
-      "totalSeries": 18
+      "totalSeries": 17
     },
     {
       "numero": 2,
@@ -363,7 +371,11 @@
       "cardio": {
         "modalidade": "bicicleta",
         "duracaoMin": 20,
-        "intensidade": "leve"
+        "intensidade": "leve",
+        "mudaEm": {
+          "data": "2027-01-19",
+          "duracaoMin": 30
+        }
       },
       "alongamentoFinal": null,
       "exercicios": [
@@ -546,17 +558,25 @@
         "ombro"
       ],
       "foco": "Segundo dia forte de peito, 3 dias depois do primeiro, com a perna pesada da semana",
-      "duracaoEstimadaMin": 50,
+      "duracaoEstimadaMin": 45,
       "temPerna": true,
       "reporSeFaltar": "supino_reto_maquina",
       "notaDoDia": "A perna pesada fica aqui porque sábado é folga total e o próximo jogo é só no domingo.",
-      "cardio": null,
+      "cardio": {
+        "modalidade": "bicicleta",
+        "duracaoMin": 20,
+        "intensidade": "leve",
+        "mudaEm": {
+          "data": "2027-01-19",
+          "duracaoMin": 30
+        }
+      },
       "alongamentoFinal": "coluna",
       "exercicios": [
         {
           "ordem": 1,
           "exercicioId": "supino_reto_maquina",
-          "series": 5,
+          "series": 4,
           "repeticoes": {
             "min": 8,
             "max": 12
@@ -567,7 +587,7 @@
           "falhaNaUltimaSerie": true,
           "porqueEstaAqui": "Segundo ângulo de peito da semana. Por ser máquina, é o supino mais seguro pra chegar perto do limite.",
           "comoExecutar": "Ajuste o banco pra que as pegadas fiquem na altura do meio do peito, não do pescoço. Escápulas presas pra trás e pra baixo. Empurre com intenção, sem travar o cotovelo, e volte em 3 segundos até sentir o peito abrir. Não deixe as placas baterem entre as repetições.",
-          "quandoSubirCarga": "Quando as 5 séries chegarem a 12 repetições com RIR 1. Sobe 2,5 kg e volta pra 8.",
+          "quandoSubirCarga": "Quando as 4 séries chegarem a 12 repetições com RIR 1. Sobe 2,5 kg e volta pra 8.",
           "atencao": "Por ser máquina, aqui você PODE ir à falha na última série com segurança — é a vantagem de máquina sobre peso livre e o motivo dela estar no programa.",
           "cadencia": {
             "concentrica": 2,
@@ -692,7 +712,7 @@
           "corte": 1
         }
       ],
-      "totalSeries": 17
+      "totalSeries": 16
     },
     {
       "numero": 4,
@@ -705,7 +725,7 @@
         "biceps"
       ],
       "foco": "Curto e sem ir ao limite, de manhã, pra não atrapalhar o jogo",
-      "duracaoEstimadaMin": 30,
+      "duracaoEstimadaMin": 25,
       "avisoDoDia": "Hoje tem vôlei: faça este treino de manhã, 4 a 6 horas antes do jogo, e não vá ao limite em nenhuma série.",
       "notaDoDia": "Sem perna, sem supino e sem tríceps, pra não cansar o seu toque. O peito já teve um dia inteiro de folga e agora só leva um estímulo leve.",
       "cardio": null,
@@ -714,7 +734,7 @@
         {
           "ordem": 1,
           "exercicioId": "crucifixo_cabo_cross",
-          "series": 4,
+          "series": 2,
           "repeticoes": {
             "min": 12,
             "max": 20
@@ -725,7 +745,7 @@
           "falhaNaUltimaSerie": false,
           "porqueEstaAqui": "Trabalha o peito esticado e quase sem tríceps, bom pra você, que sentia mais o tríceps no supino. Estava parado desde 25/11.",
           "comoExecutar": "Polias na altura do ombro ou um pouco acima. Braços quase estendidos, cotovelo levemente dobrado e FIXO. Feche em arco cruzando um pouco as mãos à frente e aperte 1 segundo. Abra em 3 segundos até sentir o peito esticar bem — sem deixar o ombro rolar pra frente no fim da abertura.",
-          "quandoSubirCarga": "Quando as 4 séries fecharem 20 repetições com 2 sobrando. Sobe o mínimo por lado e volta pra 12.",
+          "quandoSubirCarga": "Quando as 2 séries fecharem 20 repetições com 2 sobrando. Sobe o mínimo por lado e volta pra 12.",
           "atencao": "Não deixe o ombro se antecipar. Se o ombro vai pra frente na abertura, você trocou peito por cápsula anterior do ombro — exatamente o que a sua postura não precisa. Amplitude confortável, não máxima.",
           "cadencia": {
             "concentrica": 2,
@@ -736,7 +756,7 @@
             "verboDescida": "abrindo"
           },
           "cargaDePartida": 13,
-          "seriesCurta": 3
+          "seriesCurta": 2
         },
         {
           "ordem": 2,
@@ -794,21 +814,19 @@
           "seriesCurta": 2
         }
       ],
-      "totalSeries": 10
+      "totalSeries": 8
     }
   ],
   "mesociclo": {
     "duracaoSemanas": 7,
-    "menosSerieNaEntrada": [
-      "peito"
-    ],
+    "menosSerieNaEntrada": [],
     "serieExtra": [],
-    "comoUsar": "Bloco de 7 semanas que recomeça sozinho: 6 de treino e 1 de deload. Na semana 1 o peito faz uma série a menos por exercício e todo mundo para com uma repetição a mais sobrando. Da semana 2 à 6, a ficha como está. A semana 7 tem metade das séries.",
+    "comoUsar": "Bloco de 7 semanas que recomeça sozinho: 6 de treino e 1 de deload. Na semana 1, todo exercício para com uma repetição a mais sobrando. Da semana 2 à 6, a ficha como está. A semana 7 tem metade das séries.",
     "semanas": [
       {
         "semana": 1,
         "rirAlvo": "do exercício + 1",
-        "volume": "peito 4, 4 e 3 séries",
+        "volume": "ficha completa",
         "objetivo": "Semana de entrada. Ache as cargas e registre tudo.",
         "esperado": "Você vai terminar achando que podia mais. É pra ser assim."
       },
@@ -860,7 +878,7 @@
   "quandoTrocarAFicha": {
     "respostaCurta": "Não precisa trocar por calendário. Mantenha os exercícios principais enquanto você estiver subindo carga ou repetição.",
     "porque": "Num estudo com homens treinados, trocar os exercícios toda sessão deu praticamente o mesmo crescimento que manter os mesmos, só que com mais motivação (Baz-Valle 2019). A revisão do assunto diz que um pouco de variação planejada ajuda, e troca demais atrapalha (Kassiano 2022). O corpo não deixa de responder a um exercício aos 2 ou 3 meses: o que para de dar resultado é parar de progredir.",
-    "oQueMudaSemanalmente": "Na semana 1, uma série a menos em cada exercício de peito e uma repetição a mais sobrando. Na semana 7, metade das séries. O app aplica sozinho.",
+    "oQueMudaSemanalmente": "Na semana 1, uma repetição a mais sobrando em tudo. Na semana 7, metade das séries. O app aplica sozinho.",
     "oQueMudaAoFimDoBloco": "O bloco recomeça na semana 1 com as cargas que você conquistou. Entre 8 e 12 semanas, olhe exercício por exercício e troque só 1 ou 2, se algum travou, incomodou ou enjoou.",
     "trocarAntesDisso": [
       "Dor na articulação em um exercício: troque só esse, na hora",
@@ -874,7 +892,7 @@
     "Este material é estrutura e lógica, não supervisão profissional. Não substitui nutricionista nem personal trainer.",
     "Se a carga do peito cair 2 treinos seguidos, tire 1 série do crucifixo de domingo. Se o peito travar por 4 semanas, com sono e dieta em ordem, some 1 série em cada exercício de peito."
   ],
-  "revisao": "2027-01-01",
+  "revisao": "2027-01-01b",
   "inicioPlano": "2027-01-05",
   "marcos": [
     {
@@ -883,9 +901,14 @@
       "texto": "Duas primeiras semanas: siga a dieta e só meça, sem mudar as calorias. Seu ponto de partida será a média de peso de 11 a 17/01."
     },
     {
+      "de": "2027-01-18",
+      "ate": "2027-01-24",
+      "texto": "Compare a média de 11 a 17/01 com a de 4 a 10/01. Não caiu e você seguiu a dieta quase todos os dias, fim de semana incluído? Tire 150 kcal por dia. Não seguiu? Não corte nada: siga primeiro."
+    },
+    {
       "de": "2027-02-09",
       "ate": "2027-02-15",
-      "texto": "Revisão da semana 6: compare a média de peso e a cintura com as de 11 a 17/01 antes de mudar qualquer coisa."
+      "texto": "Revisão da semana 6: a meta é a média de peso 1,5 a 2 kg abaixo da de 11 a 17/01, com a cintura menor."
     },
     {
       "de": "2027-03-02",
@@ -895,7 +918,7 @@
     {
       "de": "2027-03-23",
       "ate": "2027-03-29",
-      "texto": "Revisão das 12 semanas: novas fotos, peso e cintura. É a hora de subir um pouco as calorias."
+      "texto": "Revisão das 12 semanas: novas fotos, peso e cintura. Chegou onde queria? Suba um pouco as calorias. Ainda falta? Siga igual."
     }
   ]
 }

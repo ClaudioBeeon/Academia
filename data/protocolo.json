@@ -1,7 +1,7 @@
 {
   "versao": "1.1",
   "dataAtualizacao": "2027-01-01",
-  "revisao": "2027-01-01",
+  "revisao": "2027-01-01b",
   "baseadoEm": "base-cientifica-hipertrofia-forca.md (documento completo, especialmente seções 21 e 22) + auditoria 2026-08-23",
 
   "notaDaAuditoria": "A partir da versão 1.1 os exercícios da sessão vêm de data/ficha.json (ficha prescrita), não do gerador automático. O gerador segue como fallback. As faixas abaixo continuam valendo para os alertas de volume — e três delas foram corrigidas: glúteo, panturrilha e abdômen estavam na faixa 'padrão' (10-16 séries) quando são manutenção deliberada, o que fazia o app tratá-los como deficientes sem que ninguém tivesse decidido isso.",
@@ -18,7 +18,7 @@
 
   "volumeSemanalPorFase": {
     "definicao": {
-      "obs": "fase atual: reduzir gordura abdominal com a dieta e crescer o peito. Costas acompanham o peito pela postura; bíceps, ombros, tríceps e coxa recebem dose de crescimento sem prioridade; glúteo, panturrilha e abdômen só mantêm.",
+      "obs": "fase atual: secar, principalmente a barriga, com dieta e cardio. O peito vem primeiro no treino, em dose de manter e definir. Costas acompanham o peito pela postura; bíceps, ombros, tríceps e coxa recebem dose de crescimento sem prioridade; glúteo, panturrilha e abdômen só mantêm.",
       "musculoPriorizadoCrescimento": ["peito"],
       "musculoEmManutencao": ["gluteo", "panturrilha", "abdomen", "antebraco", "ombro_anterior"],
       "musculoEmRecomposicao": ["costas"],
@@ -54,12 +54,12 @@
         "obs": "costas e deltoide posterior — em crescimento pela correção postural. Faixa mais larga que a padrão porque a fase de correção pede volume de puxar igual ou maior que o de empurrar."
       },
       "faixasPriorizado": {
-        "min": 10,
-        "alvo_min": 11,
-        "alvo_max": 17,
-        "max": 20,
-        "seriesPorExercicio": 5,
-        "obs": "peito: 14 séries por semana em 3 dias (5, 5 e 4), 11 na semana 1 e até 17 se travar por 4 semanas. Mais que isso não cabe na recuperação de quem corta calorias e joga vôlei 3 vezes."
+        "min": 8,
+        "alvo_min": 10,
+        "alvo_max": 14,
+        "max": 17,
+        "seriesPorExercicio": 4,
+        "obs": "peito: 10 séries por semana em 3 dias (4, 4 e 2). Em dieta, 3 ou 5 séries por exercício seguraram o músculo igual em 38 homens treinados (estudo de 2023, PMID 36114738); o tempo que sobra vai pro cardio."
       }
     },
     "hipertrofia_peito": {

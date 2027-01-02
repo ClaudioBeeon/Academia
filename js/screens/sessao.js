@@ -11,7 +11,7 @@ import { getUltimoDiaRegistrado, registrarDiaDaSessao, getDiasVolei, getTreinoAb
 import { obterDiaPorNumero, determinarDiaDaSessao, ehDiaDeVolei, temAgenda, DIA_PERNAS } from "../engine/sequenciaSemanal.js";
 import { prepararSessaoDoDia } from "../engine/contextoSessao.js";
 import { getFicha, getInicioDoBloco, definirInicioDoBloco } from "../data/ficha.js";
-import { calcularSemanaDoBloco, aplicarVersaoCurta } from "../engine/fichaFixa.js";
+import { calcularSemanaDoBloco, aplicarVersaoCurta, cardioNaData } from "../engine/fichaFixa.js";
 import { treinoDeHoje } from "../engine/sessao.js";
 import { aplicarAdaptacao, contarSeriesPorExercicio } from "../engine/adaptacao.js";
 import { obterAdaptacaoDoDia, escolherAdaptacao, baixarAdaptacoes } from "../data/adaptacoes.js";
@@ -168,7 +168,7 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
   // pra hoje e ainda não registrado.
   async function irParaRelatorioOuPerguntarCardio() {
     // Dia de vôlei: o jogo é o cardio do dia, sem cobrar o da academia.
-    const cardioDeHoje = adaptacao?.ativa?.semCardio || ehDiaDeVolei(hoje, diasVolei) ? null : diaDaFicha?.cardio;
+    const cardioDeHoje = adaptacao?.ativa?.semCardio || ehDiaDeVolei(hoje, diasVolei) ? null : cardioNaData(diaDaFicha?.cardio, hoje);
     if (cardioDeHoje) {
       const jaFeito = (await getCardioDoDia(db, hoje)).length > 0;
       if (!jaFeito) {
@@ -332,7 +332,7 @@ export async function montarFluxoSessao(db, { onVoltarParaHoje, onMinimizar, dia
       }
 
       if (estadoAtual === "cardio") {
-        const cardioDeHoje = diaDaFicha.cardio;
+        const cardioDeHoje = cardioNaData(diaDaFicha.cardio, hoje);
         return montarTelaCardio(db, {
           hoje,
           modalidade: cardioDeHoje.modalidade,

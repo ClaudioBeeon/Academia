@@ -64,6 +64,13 @@ export const DURACAO_BLOCO_SEMANAS = 7;
 const MUSCULOS_PRIORIZADOS = new Set(["peito", "biceps"]);
 const PRIMEIRA_SEMANA_COM_SERIE_EXTRA = 4;
 
+// Cardio do dia com a duração que vale em `data` (`mudaEm` = aumento marcado
+// pra uma data, não pra semana do bloco, que recomeça).
+export function cardioNaData(cardio, data) {
+  if (!cardio?.mudaEm || data < cardio.mudaEm.data) return cardio ?? null;
+  return { ...cardio, duracaoMin: cardio.mudaEm.duracaoMin };
+}
+
 function comPrescricao(e, patch) {
   if (!e.prescricao) return e;
   return { ...e, prescricao: { ...e.prescricao, ...patch } };

@@ -155,6 +155,8 @@ Vale desde 05/01/2027. Cada treino tem dia certo na semana, não existe mais rod
 - 3: Treino C, sexta. Peito forte, perna forte e costas
 - 4: Treino D, domingo de manhã. Peito leve, costas e bíceps
 
+O objetivo dele é secar e definir, não ficar com músculo grande. O peito tem 10 séries por semana (4, 4 e 2): não aumente. Terça, quarta e sexta têm cardio leve depois da musculação (20 min, e 30 min a partir de 19/01); mantenha, a não ser que ele peça pra tirar.
+
 Segunda e quinta são só vôlei, e sábado é folga total. No domingo, o vôlei vem depois do treino.
 
 Ao adaptar, respeite: peito nunca em dois dias seguidos; perna só na terça e na sexta; nunca dois treinos no mesmo dia. Quem faltou na terça ou na sexta já recebe o supino daquele dia no treino seguinte: o app põe sozinho, então não repita isso na adaptação.

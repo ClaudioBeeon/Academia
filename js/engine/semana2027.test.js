@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { agendaDeHoje, determinarDiaDaSessao, diasDaFicha, obterDiaPorNumero, tituloDaSessao, pernasRestritas, temAgenda } from "./sequenciaSemanal.js";
 import { prepararSessaoDoDia } from "./contextoSessao.js";
-import { aplicarVersaoCurta, calcularSemanaDoBloco, descreverSemana } from "./fichaFixa.js";
+import { aplicarVersaoCurta, calcularSemanaDoBloco, cardioNaData, descreverSemana } from "./fichaFixa.js";
 import { cargaDePartidaDoPlano } from "./progressao.js";
 import { calcularCoberturaMuscular } from "./cobertura.js";
 import { expandirContribuicoes } from "./volume.js";
@@ -24,9 +24,9 @@ const sessao = (hoje, numero, series = [], semanaDoBloco = 2) => prepararSessaoD
 const SEMANA = ["2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08", "2027-01-09", "2027-01-10"];
 const treinada = [serie("2027-01-05", "supino_inclinado_halteres"), serie("2027-01-06", "rosca_direta_barra_w"), serie("2027-01-08", "supino_reto_maquina")];
 
-test("a ficha tem 4 treinos, 60 séries, e todo exercício existe no catálogo", () => {
+test("a ficha tem 4 treinos, 56 séries, e todo exercício existe no catálogo", () => {
   assert.equal(temAgenda(ficha), true);
-  assert.deepEqual(ficha.dias.map((d) => d.exercicios.reduce((s, e) => s + e.series, 0)), [18, 15, 17, 10]);
+  assert.deepEqual(ficha.dias.map((d) => d.exercicios.reduce((s, e) => s + e.series, 0)), [17, 15, 16, 8]);
   for (const d of ficha.dias) {
     assert.equal(d.totalSeries, d.exercicios.reduce((s, e) => s + e.series, 0));
     for (const e of d.exercicios) {
@@ -76,7 +76,7 @@ test("faltou na quarta: o B aparece na quinta; treinou na quarta: quinta é folg
 test("faltou no dia forte: o supino entra no começo do treino seguinte, uma vez só", () => {
   const quarta = sessao("2027-01-06", 2);
   assert.equal(quarta.exerciciosHoje[0].id, "supino_inclinado_halteres");
-  assert.equal(quarta.exerciciosHoje[0].seriesAlvo, 5);
+  assert.equal(quarta.exerciciosHoje[0].seriesAlvo, 4);
   assert.equal(quarta.reposicao.diaDaSemana, 2);
   assert.equal(quarta.exerciciosHoje.length, 7);
   // Reposto na quarta, não volta na quinta; e a sexta, que já é forte, não acumula.
@@ -111,9 +111,9 @@ test("ficha sem dia da semana continua no rodízio, com os títulos dela", () =>
 const pecas = (semana) => ficha.dias.flatMap((d) => sessao("2027-06-01", d.numero, [], semana).exerciciosHoje);
 const somaPeito = (semana) => pecas(semana).filter((e) => e.musculoPrimario === "peito").reduce((s, e) => s + e.seriesAlvo, 0);
 
-test("peito: 11 séries na semana 1, 14 da 2 à 6, sem série extra; 7 é metade", () => {
-  assert.deepEqual([1, 2, 3, 4, 5, 6].map(somaPeito), [11, 14, 14, 14, 14, 14]);
-  assert.equal(somaPeito(7), 8);
+test("peito: 10 séries da semana 1 à 6, sem série extra; 7 é metade", () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map(somaPeito), [10, 10, 10, 10, 10, 10]);
+  assert.equal(somaPeito(7), 5);
   assert.equal(descreverSemana(5, ficha.mesociclo), "base");
   assert.equal(calcularSemanaDoBloco(ficha.inicioPlano, "2027-02-16"), 7);
 });
@@ -168,4 +168,24 @@ test("sessão do plano novo leva o nome do treino novo; as antigas ficam como er
   assert.match(titulo("2027-01-08", "elevacao_lateral_maquina", "supino_reto_maquina"), /^Treino C/);
   assert.match(titulo("2027-01-06", "supino_inclinado_halteres", "rosca_direta_barra_w", "triceps_pulley_corda"), /^Treino B/);
   assert.equal(titulo("2026-12-19", "agachamento_hack_maquina"), "Pernas + Impulsão");
+});
+
+test("cardio na terça, quarta e sexta: 20 min até 18/01 e 30 min depois, nunca em dia de vôlei", () => {
+  const com = ficha.dias.filter((d) => d.cardio);
+  assert.deepEqual(com.map((d) => d.diaDaSemana), [2, 3, 5]);
+  for (const d of com) {
+    assert.ok(!VOLEI.includes(d.diaDaSemana));
+    assert.equal(cardioNaData(d.cardio, "2027-01-15").duracaoMin, 20);
+    assert.equal(cardioNaData(d.cardio, "2027-01-19").duracaoMin, 30);
+    assert.equal(cardioNaData(d.cardio, "2027-03-02").duracaoMin, 30);
+  }
+  assert.equal(cardioNaData(null, "2027-01-19"), null);
+  assert.equal(cardioNaData({ duracaoMin: 15 }, "2027-01-19").duracaoMin, 15);
+});
+
+test("avisos de peso por data não se sobrepõem", () => {
+  ficha.marcos.forEach((m, i) => {
+    assert.ok(m.de <= m.ate);
+    if (i) assert.ok(ficha.marcos[i - 1].ate < m.de);
+  });
 });
